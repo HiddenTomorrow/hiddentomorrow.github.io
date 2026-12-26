@@ -1,0 +1,29 @@
+/* Local colour reflected by the active artwork. Keep overlaid lights registered to the source. */
+#projects .collection {transition:background-color .85s ease}
+#projects .collection[data-lit="joi"] {background-color:#a144ff0e}
+#projects .collection[data-lit="nexus"] {background-color:#078cff0d}
+#projects .collection[data-lit="offline"] {background-color:#78bcff14}
+#projects .collection[data-lit="afterlife"] {background-color:#8c9fb61b}
+#projects .collection[data-lit="rainpunk"] {background-color:#ff263909}
+#projects a[href="#joi"] {--hue:#d293ff}
+#projects a[href="#nexus"] {--hue:#4cd8ff}
+#projects a[href="#offline"] {--hue:#a7d6ff}
+#projects a[href="#afterlife"] {--hue:#e5edf5}
+#projects a[href="#rainpunk"] {--hue:#ff4258}
+#projects .covers>a:hover>img,#projects .flag:hover>img {transform:none}
+#projects .poster-motion {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s}
+#projects .poster-live>.poster-motion {opacity:1}
+#projects .covers>a>h3,#projects .covers h3 {position:relative}
+#projects .covers h3:before {content:'';position:absolute;left:1px;bottom:-.1em;background:var(--hue);
+  height:2px;width:.95em;transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.15,.55,.3,1)}
+#projects .covers .poster-live h3:before {transform:scaleX(1)}
+#projects a:focus-visible {outline-color:var(--hue);outline-offset:-3px}
+#projects .covers>a:focus-visible .launch,#projects .covers>a:hover .launch {background-color:var(--hue);border-color:transparent;color:#101419}
+.dx-afterlife.cts-dossier {--dx-ink:#0c1016;--dx-hue:#e3edf6}
+body[data-motion="off"] #projects .poster-motion {display:none}
+@media (prefers-reduced-motion:reduce) {
+  #projects .poster-motion {display:none}
+  #projects .covers h3:before,#projects .collection {transition:none}
+}
+#projects .covers>a[href="#joi"]>img {object-position:77% 50%}
+.dx-afterlife.cts-dossier .dx-art:before {top:38%;background:radial-gradient(#e9fcff91,transparent 71%);animation-duration:5.6s}

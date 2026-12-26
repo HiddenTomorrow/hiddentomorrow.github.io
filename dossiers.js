@@ -49,7 +49,7 @@
     },
     afterlife: {
       kind:['Science fiction', 'Science fiction'],
-      hook:['Ile z ciebie zostaje po śmierci?', 'How much of you survives death?'],
+      hook:['A jeśli śmierć jest tylko przejściem?', 'What if death was only a transition?'],
       source:['Symulacja   /   01', 'Simulation   /   01'],
       opening:['Czy chcesz, by twoja cyfrowa kopia żyła dalej?', 'Do you want your digital copy to live on?'],
       choices:[
@@ -224,7 +224,7 @@
       if (nexus) drawCore();
       else {
         const snow = p.id === 'offline', joy = p.id === 'joi';
-        ctx.fillStyle = snow ? '#edffff' : joy ? '#f5dcff' : '#fff1be';
+        ctx.fillStyle = snow ? '#edffff' : joy ? '#f5dcff' : '#e4f8ff';
         for(const pt of points) {
           const vel = time*(pt.w+.2), phase = pt.u*44 + vel*.5;
           let u = pt.u, v = pt.v;
@@ -234,9 +234,20 @@
           } else if (joy) {
             u = .33+pt.u*.42;
             v = .38 + Math.sin(4*u+time*.67+pt.v*.75)*.085 + (pt.w-.5)*.11;
-          } else {
-            u = .23+.54*u+.022*Math.sin(phase);
-            v = .9 - ((v+vel*.038)%1)*.86;
+          } else if (p.id === 'afterlife') {
+            // Return the fragments to the projected body when the visitor chooses to continue.
+            const answers = page.dataset.scene;
+            const path = (pt.u + vel * .14) % 1;
+            const travel = answers==='1' ? 1-path : path;
+            u = .50 + travel*(.36+pt.w*.20) + .032*travel*Math.sin(phase*3);
+            v = .39 + pt.v*.25 - travel*(.08+pt.v*.18) + travel*.04*Math.cos(phase);
+            if(answers==='2') v += travel*travel*.66;
+            const radius=.0011+.0036*pt.w;
+            ctx.globalAlpha=Math.sin(path*Math.PI)*.79;
+            ctx.fillStyle=pt.w>.87 ? '#ebfbff' : '#102535';
+            const left=radius*Math.cos(phase*4), right=radius*Math.sin(phase*4);
+            ctx.beginPath();ctx.moveTo(u+left,v+right);ctx.lineTo(u-right,v+left);ctx.lineTo(u-left,v-right);ctx.fill();
+            continue;
           }
           ctx.globalAlpha = (.18+pt.w*.6)*(.65+.35*Math.sin(phase+time));
           ctx.beginPath(); ctx.arc(u,v,.0009+pt.w*.0026,0,Math.PI*2); ctx.fill();
@@ -246,7 +257,7 @@
     }
 
     function tick(now) {
-      if (now-last > 32) {
+      if (now-last > (document.body.dataset.quality==='eco'?62:32)) {
         time += Math.min(.08,(now-last)/1000);
         last = now;
         x += (dx-x)*.075;
@@ -279,7 +290,7 @@
     const resize = new ResizeObserver(refresh);
     resize.observe(art);
     const preferences = new MutationObserver(refresh);
-    for(const el of [document.documentElement, document.body]) preferences.observe(el,{attributes:true,attributeFilter:['class','data-motion']});
+    for(const el of [document.documentElement, document.body]) preferences.observe(el,{attributes:true,attributeFilter:['class','data-motion','data-quality']});
     on(motion,'change',refresh);
     on(document,'visibilitychange',refresh);
     refresh();

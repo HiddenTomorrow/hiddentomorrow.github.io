@@ -31,6 +31,8 @@ window.CTS.worlds = {
   ocean: {name:'Deep Ocean', center:[.763,.556,.30], color:'#50e5f7', sky:'#02141f'}
 };
 window.CTS.notes = [
+  {date:'2026-12-26', title:['Genesis po zmroku','Genesis after dark'],category:'CTS 2.1 · Living Cinema',link:'home',
+  body:['Kiedy słońce znika pod chmurami, w oknach po drugiej stronie mostu zapalają się światła. W menu Genesis wybierz „Noc” i dotknij ikony pełnego ekranu. W CTS Observatory możesz zostać tu na dłużej albo co kilka minut przenosić się do innego świata. Każdy ma swoją muzykę.','When the sun dips below the clouds, windows light up across the bridge. Choose Night in the Genesis menu and tap the fullscreen icon. In CTS Observatory you can stay here as long as you like or travel to another world every few minutes. Each has its own soundtrack.']},
   {date:'2026-12-26', title:['Jeden pierścień, trzy światy','One ring, three worlds'],category:'CTS',link:'home',
   body:['W Genesis można przejść po moście przez złoty łuk. W Singularity ten sam kształt wyznacza granicę czarnej dziury. W Deep Ocean stoi na dnie oceanu. Chciałem sprawdzić, czy jeden kształt wystarczy, żeby połączyć tak odległe miejsca. Wybierz motyw w menu i zobacz, gdzie trafisz.','In Genesis, a bridge takes you through a golden arch. In Singularity, the same shape marks the edge of a black hole. In Deep Ocean, it rests on the seabed. I wanted to see if one shape could connect three places so far apart. Pick a theme in the menu to take the trip.']},
   {date:'2026-12-25', title:['Widok z 42. piętra','The view from floor 42'],category:'RAINPUNK 2091',link:'rainpunk',

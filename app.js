@@ -15,7 +15,28 @@ function pref(k,value,session=false){
 const saved=pref('appearance:v2'), motion=matchMedia('(prefers-reduced-motion: reduce)');
 let theme=Object.hasOwn(worlds,saved)?saved:cfg.theme, en=pref('lang')==='en',
     quiet=motion.matches||pref('motion')==='off'||!!navigator.connection?.saveData,
-    sound=false, cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
+    sound=pref("music")==="on", cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
+const qualities=['auto','eco','balanced','cinematic'], lighting=['classic','auto','dawn','day','dusk','night'];
+let quality=qualities.includes(pref('quality'))?pref('quality'):cfg.quality,
+    daylight=lighting.includes(pref('light'))?pref('light'):'classic',
+    volume=Math.max(0,Math.min(100,Number(pref('volume')??15))),
+    refreshScene, endObservatory, backTo, transit, audioError=false;
+ambience.volume(volume/100);
+function resolvedQuality(){
+  if(quality!=='auto')return quality;
+  if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)return 'eco';
+  return navigator.deviceMemory>=8&&navigator.hardwareConcurrency>=8&&innerWidth>1000?'cinematic':'balanced';
+}
+function lightFor(key){
+  if(key!=='genesis')return 'classic';
+  if(daylight!=='auto')return daylight;
+  const h=new Date().getHours();
+  return h<6||h>=21?'night':h<9?'dawn':h<17?'day':'dusk';
+}
+function panorama(key){
+  const light=lightFor(key);
+  return ''+(['night','dusk'].includes(light)?light:key)+'.webp';
+}
 const t=(pl,eng)=>en?eng:pl, tr=a=>esc(a?.[+en]);
 const paths={
   up:'M5 19 19 5M5 5h14v14',down:'M12 2v19M4 13l8 8 8-8',
@@ -34,7 +55,8 @@ function chrome(){
   html.lang=t('pl','en');
   head.innerHTML=`<a href="#home" class="brand" aria-label="${esc(cfg.brand)}">${logo()}</a>
   <nav id="nav" aria-label="${t('Główne','Main')}">${link('projects',t('Projekty','Projects'))}${link('studio','Studio')}${link('journal',t('Dziennik','Journal'))}${link('contact',t('Kontakt','Contact'))}</nav>
-  <button id="pickTheme" data-action="settings" aria-haspopup="dialog" aria-controls="settings" title="${t('Zmień motyw','Change theme')}" aria-label="${t('Zmień motyw','Change theme')}"><i></i><span>${worlds[theme].name}</span>${icon('chevron')}</button>
+  <button data-action="sound" class="quickSound" hidden></button>
+  <button id="pickTheme" data-action="settings" aria-haspopup="dialog" aria-controls="settings" title="${t('Motywy i ustawienia','Themes and settings')}" aria-label="${t('Motywy i ustawienia','Themes and settings')}"><i></i><span>${worlds[theme].name}</span>${icon('chevron')}</button>
   <div class="langs"><button data-lang="pl" aria-pressed="${!en}">PL</button><span>/</span><button data-lang="en" aria-pressed="${en}">EN</button></div>
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-action="menu">${icon('menu')}</button>`;
   foot.innerHTML=`<div class="footTop"><div><p class="kicker">${t('Kontakt','Contact')} &nbsp; / &nbsp; ${esc(cfg.author)}</p>
@@ -42,7 +64,7 @@ function chrome(){
   <div class="footBottom"><button class="brand" data-action="intro" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)}</small>
   <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
-  motionUI();
+  motionUI();soundUI();
 }
 function apply(){
   body.dataset.theme=html.dataset.theme=theme;
@@ -52,10 +74,8 @@ function apply(){
   html.style.setProperty('--sky',w.sky);
   $('meta[name=theme-color]').content=w.sky;
   if($('#pickTheme'))$('#pickTheme span').textContent=w.name;
-  if(cfg.daylight){
-    const hour=new Date().getHours();
-    body.style.setProperty('--warm',hour<6||hour>=21?.085:hour<9||hour>=17?.05:0);
-  }
+  body.dataset.light=lightFor(theme);
+  if(!cinema)body.dataset.quality=resolvedQuality();
 }
 function home(){
   const titles={
@@ -65,19 +85,20 @@ function home(){
     afterlife:t('Co po tobie zostanie?','What will remain of you?')
   };
   return `<section id="home">
-  <div class="vista"><img class="sceneArt" src="${theme}.webp" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
+  <div class="vista"><img class="sceneArt" src="${panorama(theme)}" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
   <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
   <div class="heroCopy"><h1>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
-  <div class="sceneTools">${btn('sound',t('Dźwięk otoczenia','Ambient sound'),'muted')}${btn('cinema',t('Tryb filmowy','Cinema mode'),'eye')}</div>
+  <div class="sceneTools">${btn('sound',t('Muzyka','Music'),'muted')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
   </section>
   <section id="projects">
-  ${game?`<a class="flag" href="#rainpunk"><img src="rain.webp" alt=""><canvas aria-hidden="true"></canvas>
-  <div><p class="kicker">${tr(game.status)}</p><h2>${esc(game.name)}</h2></div><span class="launch">${icon('up')}</span></a>`:''}
   <div class="collection"><div class="sectionHead"><h2>${t('Projekty','Projects')}<span>.</span></h2>
   <a href="#journal" class="pulse"><i></i>Studio Pulse ${icon('down')}</a></div>
-  <div class="covers">${projects.filter(p=>p!==game).map(p=>`<a href="#${esc(p.id)}"><img loading="lazy" src="${esc(p.image)}" alt="">
-  <div><p class="kicker">${tr(p.status)}</p><h3>${esc(p.name)}</h3><span>${titles[p.id]||''}</span></div><span class="launch">${icon('up')}</span></a>`).join('')}</div></div></section>
+  <div class="covers">${projects.filter(p=>p!==game).map(p=>`<a data-project="${esc(p.id)}" href="#${esc(p.id)}"><img loading="lazy" src="${esc(p.image)}" alt="">
+  <div><p class="kicker">${tr(p.status)}</p><h3>${esc(p.name)}</h3><span>${titles[p.id]||''}</span></div><span class="launch">${icon('up')}</span></a>`).join('')}</div></div>
+  ${game?`<a class="flag" href="#rainpunk"><img src="rain.webp" alt=""><canvas aria-hidden="true"></canvas>
+  <div><p class="kicker">${tr(game.status)}</p><h2>${esc(game.name)}</h2></div><span class="launch">${icon('up')}</span></a>`:''}
+  </section>
   <section id="studio"><div class="sculpt"><img loading="lazy" src="ring.webp" alt=""><canvas aria-hidden="true"></canvas><button data-action="portal" class="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
   <div class="bio"><p class="kicker">${esc(cfg.author)} &nbsp; / &nbsp; ${t('Założyciel','Founder')}</p><h2>${t('O studiu','The studio')}<span>.</span></h2><p>${tr(cfg.about)}</p><a class="explore" href="#contact">${t('Kontakt','Contact')} ${icon('down')}</a></div></section>
   <section id="journal"><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><span class="pulse"><i></i>Studio Pulse</span></div>
@@ -101,40 +122,100 @@ function startHome(){
   }
   fit();
   const ro=new ResizeObserver(fit);ro.observe(vista);
-  layer=window.atmosphere($('.vista canvas'),theme,()=>point);
+  refreshScene=()=>{
+    layer?.();
+    art.src=panorama(theme);
+    fit();
+    layer=window.atmosphere($('.vista canvas'),theme,()=>point);
+  };
+  refreshScene();
+  const stopPosters=window.startPosters();
   const rain=game?window.atmosphere($('.flag canvas'),'rain'):null;
   const canvas=$('.sculpt canvas');
   function mountRing(){
     if(ring||quiet)return;
-    try{ring=window.createRing(canvas,{color:[1,3,5].map(i=>Math.pow(parseInt(worlds[theme].color.slice(i,i+2),16)/255,1.8)),motion:.87,speed:1,scale:1.5,detail:false,fps:30})}catch{}
+    try{ring=window.createRing(canvas,{color:[1,3,5].map(i=>Math.pow(parseInt(worlds[theme].color.slice(i,i+2),16)/255,1.8)),motion:.87,speed:1,scale:body.dataset.quality==='eco'?1:1.5,detail:body.dataset.quality==='cinematic',fps:body.dataset.quality==='eco'?18:30})}catch{}
   }
   const watch=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)mountRing()},{rootMargin:'160px'});
   watch.observe(canvas);
-  return ()=>{ro.disconnect();watch.disconnect();layer();rain?.();ring?.destroy()};
+  const hero=$('#home');
+  function parallax(e){
+    if(quiet||cinema||body.dataset.quality==='eco'||e.pointerType!=='mouse')return;
+    const rect=hero.getBoundingClientRect();
+    vista.style.setProperty('--shift-x',((e.clientX-rect.left)/rect.width-.5)*-10+'px');
+    vista.style.setProperty('--shift-y',((e.clientY-rect.top)/rect.height-.5)*-7+'px');
+  }
+  function neutral(){vista.style.removeProperty('--shift-x');vista.style.removeProperty('--shift-y')}
+  hero.addEventListener('pointermove',parallax);hero.addEventListener('pointerleave',neutral);
+  return ()=>{refreshScene=null;stopPosters();ro.disconnect();watch.disconnect();layer();rain?.();ring?.destroy()};
+}
+function updateWallpaper(){
+  const link=$('[data-skin=genesis]+a');
+  if(!link)return;
+  link.href=panorama('genesis');
+  link.download='CTS-'+link.href.split('/').pop();
 }
 function showSettings(){
   settings.setAttribute('aria-labelledby','themeHeading');
   settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat','Choose a world')}</h2>${btn('close',t('Zamknij','Close'),'close')}</div>
   <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${id}.webp" alt=""><strong>${w.name}</strong>${id===theme?icon('check'):''}</button>
   <a download="CTS-${id}.webp" href="${id}.webp" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
-  <div class="preferences"><button data-action="motion"></button><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
-  motionUI();settings.showModal();
+  <div class="prefRows">
+  <label for="lightSelect">Genesis · ${t('Światło','Light')}</label>
+  <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i])}</option>`).join('')}</select>
+  <label for="qualitySelect">${t('Jakość','Quality')}</label>
+  <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto','Eco','Balanced','Cinematic'][i]}</option>`).join('')}</select>
+  <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu','System setting'):''}</span>
+  <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność','Volume')}"><output for="volume">${volume}%</output></div>
+  </div><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
+  updateWallpaper();motionUI();soundUI();settings.showModal();
 }
+settings.addEventListener('input',e=>{
+  if(e.target.id!=='volume')return;
+  volume=+e.target.value;pref('volume',volume);ambience.volume(volume/100);
+  $('#settings output').value=volume+'%';
+  if(volume>0&&!sound){sound=true;audio()}
+  if(volume===0&&sound){sound=false;audio()}
+});
+settings.addEventListener('change',e=>{
+  if(e.target.id==='lightSelect'){
+    daylight=e.target.value;pref('light',daylight);apply();updateWallpaper();if(theme==='genesis')refreshScene?.();
+  }
+  if(e.target.id==='qualitySelect'){
+    quality=e.target.value;pref('quality',quality);apply();
+  }
+});
 function motionUI(){
   $$('[data-action=motion]').forEach(b=>{
     b.textContent=t('Animacje','Motion')+' · '+(quiet?t('wył.','off'):t('wł.','on'));
     b.setAttribute('aria-pressed',String(!quiet));b.disabled=motion.matches;
   });
 }
+function quickMute(){
+  const quick=$('.quickSound');
+  if(quick)quick.hidden=!sound||((route==='home'||route==='rainpunk')&&scrollY<=60);
+}
 function soundUI(){
-  const b=$('.sceneTools [data-action=sound]');
-  if(b){b.innerHTML=icon(sound?'audio':'muted');b.setAttribute('aria-pressed',sound)}
+  const blocked=ambience.blocked;
+  const label=blocked?t('Wznów muzykę','Resume music'):sound?t('Wycisz muzykę','Mute music'):t('Włącz muzykę','Play music');
+  $$('[data-action=sound]').forEach(b=>{
+    b.innerHTML=icon(sound&&!blocked?'audio':'muted')+(b.classList.contains('musicSwitch')?' '+t('Muzyka','Music'):'');
+    b.title=label;b.setAttribute('aria-label',label);
+    b.setAttribute('aria-pressed',String(sound&&!blocked));
+  });
+  quickMute();
+  const info=$('#audioInfo');
+  if(info)info.textContent=audioError?t('Błąd odtwarzania','Playback error'):blocked?label:
+    (sound?({genesis:'Above the Clouds',singularity:'Beyond Time',ocean:'Abyss',rain:'Warsaw After Dark'})[route==='rainpunk'?'rain':theme]:t('Muzyka wyłączona','Music off'));
 }
 function audio(){
+  pref('music',sound?'on':'off');
+  audioError=false;
+  if(!sound)ambience.stop();
+  else ambience.play(route==='rainpunk'?'rain':theme).catch(()=>{sound=false;audioError=true;soundUI()});
   soundUI();
-  if(!sound){ambience.stop();return}
-  ambience.play(route==='rainpunk'?'rain':theme).catch(()=>{sound=false;soundUI()});
 }
+window.addEventListener('cts-audio',soundUI);
 function cinematic(value){
   if(route!=='home')return;
   cinema=value;body.classList.toggle('cinema',value);
@@ -143,7 +224,11 @@ function cinematic(value){
   b.innerHTML=icon(value?'close':'eye');
   b.title=value?t('Zakończ pokaz','Exit cinema'):t('Tryb filmowy','Cinema mode');
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',value);
-  if(value)window.scrollTo(0,0);
+  if(value){
+    window.scrollTo(0,0);
+    endObservatory=window.observatory({en,theme,worlds,change:changeWorld,exit:()=>cinematic(false)});
+  }else{endObservatory?.();endObservatory=null}
+  b.focus({preventScroll:true});
 }
 function portal(){
   clearTimeout(ringTimer);
@@ -160,55 +245,122 @@ function navigate(force=false,keep=false){
   if(id==='joy')id='joi';
   const p=projects.find(x=>x.id===id)||(legacy.includes(id)?game:null);
   const next=p?.id||'home', changed=route!==next, y=scrollY;
+  const leaving=route==='home'&&!!p;
+  const card=leaving?bounds($('#projects a[href="#'+p.id+'"]')):null;
+  const returning=changed&&next==='home'&&backTo&&(id==='projects'||history.state?.restore===true);
+  if(leaving){
+    backTo={id:p.id,y:scrollY,width:innerWidth,fromLink:!!card};
+
+  }
+  transit?.cancel();
   const opened=keep&&!changed?$$('.notes details').map(d=>d.open):[];
   if(changed||force){
     cleanup?.();route=next;body.dataset.route=route;
     main.innerHTML=p?(p===game?rainHTML(p,en):dossierHTML(p,en)):home();
     if(p===game&&game){
-      const label=t('Odgłosy deszczu','Rain sounds');
+      const label=t('Muzyka i deszcz','Music and rain');
       $('.rp-hero').insertAdjacentHTML('beforeend','<div class="sceneTools" style="top:22px;bottom:auto">'+btn('sound',label,'muted')+'</div>');
     }
     $$('.notes details').forEach((el,i)=>el.open=!!opened[i]);
     cleanup=p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
     document.title=(p?p.name+' • ':'')+cfg.brand;
-    if(changed&&sound){sound=false;audio()}
+    if(changed&&sound)audio()
     soundUI();
     if(changed&&!quiet)main.animate([{opacity:.32},{opacity:1}],{duration:390});
   }
   const dest=document.getElementById(id);
   const top=(id==='home'||!dest||id===route)?0:dest.getBoundingClientRect().top+scrollY-head.offsetHeight-(legacy.includes(id)?$('.rp-index')?.offsetHeight||0:0);
-  scrollTo({top:keep?y:top,behavior:force||changed||quiet?'instant':'smooth'});
-  if((changed||force)&&!settings.open)main.focus({preventScroll:true});
+  const target=returning?$('#projects a[href="#'+backTo.id+'"]'):null;
+  const returnY=returning?(backTo.width===innerWidth?backTo.y:(target?.getBoundingClientRect().top??top)+scrollY-head.offsetHeight-25):0;
+  scrollTo({top:returning?returnY:keep?y:top,behavior:force||changed||quiet?'instant':'smooth'});
+  if((changed||force)&&!settings.open)(target||main).focus({preventScroll:true});
+  if(card)sceneTransition(card,bounds($('.dx-scene,.rp-hero')),false);
+  if(target&&backTo.fromLink){
+    const small=bounds(target);
+    if(small)sceneTransition(small,small,true);
+  }
+  if(changed&&next==='home')backTo=null;
+  track();
 }
+// Fly through the optical centre of the current artwork. The layers swap under the veil.
 async function changeWorld(key){
-  settings.close();if(theme===key||switching)return;
+  settings.close();if(theme===key||switching||!Object.hasOwn(worlds,key))return;
   switching=true;
-  const art=new Image();art.src=''+key+'.webp';
-  try{await art.decode()}catch{}
-  const stage=$('.vista'), mask=$('#jump');
-  const animated=!quiet&&stage&&scrollY<100&&!cinema;
-  function zoom(el,scale){
-    const [x,y]=el.style.transformOrigin.split(' ').map(parseFloat);
-    return 'translate('+(el.clientWidth/2-x)+'px,'+(el.clientHeight/2-y)+'px) scale('+scale+')';
-  }
-  if(animated){
-    mask.classList.add('jumping');
-    const a=stage.animate([{transform:'scale(1)'},{transform:zoom(stage,4.5),filter:'brightness(1.7)'}],{duration:560,easing:'cubic-bezier(.71,0,.91,.39)',fill:'forwards'});
-    await a.finished.catch(()=>{});
-  }
-  theme=key;pref('appearance:v2',key);apply();
-  if(route==='home')navigate(true,true);
-  if(sound)audio();
-  if(animated){
-    $('.vista')?.animate([{transform:zoom($('.vista'),2.6)},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.13,.74,.24,1)'});
-    setTimeout(()=>mask.classList.remove('jumping'),780);
-  }else if(!quiet)body.animate([{opacity:.45},{opacity:1}],{duration:450});
-  switching=false;
+  const mask=$('#jump');
+  try{
+    const art=new Image();art.src=panorama(key);
+    try{await art.decode()}catch{return}
+    const stage=$('.vista'), animated=!quiet&&stage&&scrollY<100;
+    function zoom(el,scale){
+      const [x,y]=el.style.transformOrigin.split(' ').map(parseFloat);
+      return 'translate('+(el.clientWidth/2-x)+'px,'+(el.clientHeight/2-y)+'px) scale('+scale+')';
+    }
+    const before=theme;
+    if(animated){
+      mask.dataset.to=key;mask.dataset.from=before;mask.dataset.light=lightFor(key);
+      mask.classList.add('jumping');
+      const fly=stage.animate([{transform:'scale(1)'},{transform:zoom(stage,4.1)}],{
+        duration:570,easing:'cubic-bezier(.68,0,.91,.39)',fill:'forwards'});
+      await fly.finished.catch(()=>{});fly.cancel();
+    }
+    theme=key;pref('appearance:v2',key);apply();
+    refreshScene?.();
+    if(sound)audio();
+    if(animated&&stage.isConnected){
+      await stage.animate([{transform:zoom(stage,2.1)},{transform:'scale(1)'}],{
+        duration:755,easing:'cubic-bezier(.13,.74,.24,1)'}).finished.catch(()=>{});
+    }else if(!quiet)main.animate([{opacity:.63},{opacity:1}],{duration:380});
+  }finally{mask.classList.remove('jumping');switching=false}
 }
+function sceneTransition(from,to,reverse){
+  if(quiet||body.dataset.quality==='eco'||!from||!to||!from.width||!to.width)return;
+  const el=document.createElement('img');
+  el.alt='';el.src=from.src;el.className='transitionArt';
+  const frame=(box,opacity)=>({left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px',opacity});
+  const outer=frame({left:0,top:head.offsetHeight,width:innerWidth,height:innerHeight-head.offsetHeight},.94);
+  const small=frame(reverse?to:from,1);
+  document.body.append(el);
+  const sequence=[small,{...outer,offset:reverse?.28:.72},{...outer,opacity:0}];
+  transit=el.animate(reverse?sequence.reverse():sequence,{duration:550,easing:'cubic-bezier(.25,.68,.26,1)'});
+  transit.finished.catch(()=>{}).finally(()=>el.remove());
+}
+function bounds(el){
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  if(r.bottom<head.offsetHeight||r.top>innerHeight)return;
+  return {top:r.top,left:r.left,width:r.width,height:r.height,src:el.querySelector('img')?.src};
+}
+function scrollState(){
+  const home=$('#home');
+  if(!home||cinema||quiet||body.dataset.quality==='eco')return;
+  const f=Math.min(1,Math.max(0,scrollY/home.clientHeight));
+  home.style.setProperty('--progress',f);
+}
+let scrollFrame=0;
+function track(){
+  if(scrollFrame)return;
+  scrollFrame=requestAnimationFrame(()=>{
+    scrollFrame=0;scrollState();
+    let active='projects';
+    const y=head.offsetHeight+innerHeight*.28;
+    if(scrollY+innerHeight>=html.scrollHeight-4)active='contact';
+    else for(const id of ['studio','journal','contact']){
+      if(document.getElementById(id)?.getBoundingClientRect().top<=y)active=id;
+    }
+    for(const a of $$('#nav a')){
+      if(a.hash==='#'+active)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+    head.classList.toggle('scrolled',scrollY>60);
+    quickMute();
+  });
+}
+window.addEventListener('scroll',track,{passive:true});
+window.addEventListener('resize',track);
 function skip(){clearTimeout(introTimer);if(intro.open)intro.close()}
 function opening(){
   intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span><p>${esc(cfg.brand)}</p></div><button type="button">${t('Pomiń','Skip')} ${icon('up')}</button>`;
-  intro.showModal();introTimer=setTimeout(skip,quiet?900:1840);pref('intro2','1',true);
+  intro.showModal();if(sound)ambience.logo();introTimer=setTimeout(skip,quiet?900:1840);pref('intro2','1',true);
 }
 function menu(open){
   head.classList.toggle('expanded',open);
@@ -218,7 +370,7 @@ function menu(open){
 function motionChange(){
   if(cinema)cinematic(false);
   quiet=motion.matches||pref('motion')==='off';
-  apply();motionUI();navigate(true,true);
+  apply();motionUI();if(route==='home')navigate(true,true);
 }
 document.addEventListener('click',event=>{
   if(event.target===settings||event.target===vault){event.target.close();return}
@@ -233,7 +385,10 @@ document.addEventListener('click',event=>{
   }
   if(b.matches('a[href^="#"]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
     event.preventDefault();
-    if(location.hash!==b.hash)history.pushState(null,'',b.hash);
+    if(location.hash!==b.hash){
+      if(route==='home'&&projects.some(p=>b.hash==='#'+p.id))history.replaceState({restore:true},'');
+      history.pushState(null,'',b.hash);
+    }
     navigate();return;
   }
   switch(d.action){
@@ -243,7 +398,13 @@ document.addEventListener('click',event=>{
     case 'portal':portal();break;
     case 'intro':opening();break;
     case 'motion':pref('motion',quiet?'on':'off');motionChange();break;
-    case 'sound':sound=!sound;audio();break;
+    case 'sound':
+      sound=ambience.blocked||!sound;
+      if(sound&&!volume){
+        volume=15;pref('volume',15);ambience.volume(.15);
+        if($('#volume')){$('#volume').value=15;$('#settings output').value='15%'}
+      }
+      audio();break;
     case 'cinema':cinematic(!cinema);break;
     case 'top':scrollTo({top:0,behavior:quiet?'instant':'smooth'});break;
   }
@@ -260,5 +421,7 @@ history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();settings.close();vault.close();menu(false);navigate()});
 apply();chrome();navigate();
 if(cfg.intro&&!quiet&&!pref('intro2',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
-if(cfg.daylight)setInterval(apply,600000);
+setInterval(()=>{
+  if(lightFor(theme)!==body.dataset.light){apply();updateWallpaper();refreshScene?.()}
+},60000);
 })();
