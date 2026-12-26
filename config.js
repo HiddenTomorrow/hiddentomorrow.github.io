@@ -1,12 +1,12 @@
 window.CTS = {
- version:"2.3.1",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
+ version:"2.3.2",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
  github:"https://github.com/ctshq",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{
   role:['Założyciel i dyrektor kreatywny','Founder & creative director'],
   bio:['Piszę historie, projektuję gry i buduję światy, do których chcę wracać.','I write stories, design games and build worlds I want to return to.'],
   ai:['Wspierają mnie Astra i Neon, moi asystenci AI.','I work with two AI assistants, Astra and Neon.'],
-  desktop:'apartment.webp',mobile:'apartment-m.webp',finale:'horizon.webp'
+  desktop:'apartment.webp?v=232',mobile:'apartment-m.webp?v=232',finale:'horizon.webp'
  },
  tour:{first:23000,step:16660},
  about:["Tworzę gry i aplikacje w jednoosobowym studiu. Sam piszę historie i wyznaczam kierunek artystyczny. AI pomaga mi programować, projektować obrazy i pracować nad dźwiękiem.\n\nChcę budować światy, do których warto wracać, i opowiadać historie, które zostają z tobą po wyłączeniu ekranu.","I run a one-person studio making games and apps. I write the stories and set the creative direction. I use AI to help me code, design visuals and shape the sound.\n\nI want to build worlds worth revisiting and tell stories that stay with you long after the screen goes dark."],
@@ -65,7 +65,7 @@ window.CTS.notes = [
   {date:'2026-12-26',title:['Jak brzmi światło?','What does light sound like?'],category:'CTS 2.3 · Cinematic Experience',link:'home',
    body:['Najpierw był biały most w Genesis. Potem zacząłem się zastanawiać, co słychać na jego drugim końcu. Dziś każdy z czterech światów ma własną muzykę. Włącz dźwięk, uruchom pokaz i spróbuj zamknąć oczy na czas jednego przejścia. Po czym poznasz, gdzie jesteś?','It started with a white bridge in Genesis. Then I began to wonder what I might hear at the other end. Each of the four worlds now has its own score. Turn on the sound, start the tour and close your eyes through one transition. What tells you where you are?']},
   {date:'2026-12-26',title:['Biurko z widokiem na Warszawę','A desk overlooking Warsaw'],category:'CTS 2.2 · Living Universe',link:'studio',
-   body:['W Rainpunku można wyjść na balkon i spojrzeć na miasto oczami Nery. Tym razem usiadłem po drugiej stronie ulicy. Na moim biurku stoi pierścień CTS, a w terminalu schowałem kilka wspomnień z pracy nad studiem. Spróbuj wpisać ARCHIVE.','In Rainpunk you can step out onto the balcony and see the city through Nera’s eyes. This time I took a seat across the street. The CTS ring sits on my desk, and I tucked a few memories of building the studio inside the terminal. Try typing ARCHIVE.']},
+   body:['W Rainpunku można wyjść na balkon i spojrzeć na miasto oczami Nery. Tym razem usiadłem po drugiej stronie ulicy. Na moim biurku stoi znak CTS, a w terminalu schowałem kilka wspomnień z pracy nad studiem. Spróbuj wpisać ARCHIVE.','In Rainpunk you can step out onto the balcony and see the city through Nera’s eyes. This time I took a seat across the street. The CTS emblem sits on my desk, and I tucked a few memories of building the studio inside the terminal. Try typing ARCHIVE.']},
   {date:'2026-12-26', title:['Genesis po zmroku','Genesis after dark'],category:'CTS 2.1 · Living Cinema',link:'home',
   body:['Kiedy słońce znika pod chmurami, w oknach po drugiej stronie mostu zapalają się światła. W menu Genesis wybierz „Noc” i dotknij ikony pełnego ekranu. W CTS Observatory możesz zostać tu na dłużej albo co kilka minut przenosić się do innego świata. Każdy ma swoją muzykę.','When the sun dips below the clouds, windows light up across the bridge. Choose Night in the Genesis menu and tap the fullscreen icon. In CTS Observatory you can stay here as long as you like or travel to another world every few minutes. Each has its own soundtrack.']},
   {date:'2026-12-26', title:['Jeden pierścień, trzy światy','One ring, three worlds'],category:'CTS',link:'home',

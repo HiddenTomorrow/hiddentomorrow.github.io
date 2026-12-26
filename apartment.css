@@ -5,7 +5,7 @@
 .apt-wall img{object-fit:cover}
 .apt-wall:after{content:'';background:linear-gradient(90deg,#0304067d 25%,#03040642 31%,transparent 36%)}
 .apt-wall .portal,.apt-dot,.apt-window{position:absolute;z-index:2}
-.apt-wall .portal{left:37.2%;top:65%;width:5.5%;aspect-ratio:.86}
+.apt-wall .portal{left:38%;top:70.1%;width:7.6%;height:max(6.6%,44px);border-radius:8px}
 .apt-window{left:65%;top:2%;width:28%;height:40%;cursor:zoom-in}
 .apt-dot{top:54%;left:73%;width:clamp(44px,4vw,82px);aspect-ratio:1;border-radius:100%;transform:translate(-50%,-50%);display:grid;place-items:center}
 .apt-holo{top:58%;left:90.9%}
@@ -52,7 +52,7 @@
   .apt-monitor{left:55%;top:44%}
   .apt-holo{left:85%;top:41%}
   .apt-window{left:41%;width:44%;height:30%}
-  .apt-wall .portal{left:78%;top:53%;width:max(9%,32px)}
+  .apt-wall .portal{left:78.3%;top:57%;width:max(11%,44px);height:max(6%,44px)}
 }
 @media(max-width:350px){.apt-actions{gap:8px}.apt-actions button{gap:.28em}}
 

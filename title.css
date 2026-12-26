@@ -1,0 +1,39 @@
+/* Hand-drawn CTS display subset. The editable title remains real text.
+   Other studio names keep the standard site typeface. */
+@font-face {
+  font-family: "CTS Silver";
+  src: url("cts-silver.woff2") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+#home .heroCopy h1.silver-title {
+  font-family: "CTS Silver", Inter, sans-serif;
+  font-weight: 200;
+  font-size: 5.85vw;
+  font-synthesis: none;
+  line-height: .9;
+  letter-spacing: 0;
+  margin-left: -.042em;
+  text-shadow: 0 1px .07em #020219b0, 0 0 .30em #02021970;
+}
+body[data-theme=genesis]:not([data-light=night]) #home .silver-title {
+  text-shadow: 0 1px .15em #fff8dfc7;
+}
+/* Keep fine lines legible at smaller sizes and in high contrast. */
+@media(max-width: 1000px) {
+  #home h1.silver-title { -webkit-text-stroke: .35px }
+}
+#home .portrait + .heroCopy h1.silver-title {
+  font-size: clamp(36px, min(11.25vw, 7.1cqh), 68px);
+  line-height: .95;
+}
+@media(max-height:520px) and (orientation:landscape) {
+  #home .heroCopy h1.silver-title { font-size: min(5.6vw, 9.5svh) }
+}
+@media(prefers-contrast: more) {
+  #home h1.silver-title { -webkit-text-stroke: .018em }
+}
+/* Backlighting can cross the call to action in shallow windows. */
+body[data-theme=singularity] #home .silver-title + .explore {
+  text-shadow: 0 1px 3px #100703, 0 0 11px #0e0804;
+}

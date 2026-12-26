@@ -1,0 +1,60 @@
+/* Eclipse Silver. One optical unit equals the height of the disc. */
+.silver-logo{
+  --halo:color-mix(in srgb,var(--accent,#ccbaff) 65%,white);
+  font-size:clamp(29px,3.55vw,72px);
+  display:inline-flex;align-items:center;gap:.22em;flex:none;
+  color:#fff;filter:drop-shadow(0 .04em .07em #0005);
+}
+.silver-logo .disc{
+  display:block;width:1em;height:1em;background:url(mark.svg?v=232) center/contain no-repeat;
+  position:relative;
+}
+.silver-logo .disc:before{
+  content:"";position:absolute;inset:2% 6% 6% 2%;border-radius:50%;
+  box-shadow:inset 0 0 .07em var(--halo),0 0 .21em -.025em var(--halo);
+}
+.silver-logo .letters{
+  display:block;width:3.34em;aspect-ratio:340/60;
+  background:url(cts.svg) center/contain no-repeat;
+  position:relative;overflow:hidden;
+}
+#mast .brand,.footBottom .brand{min-height:44px}
+#mast .brand{min-width:0}
+#mast.scrolled .silver-logo{font-size:clamp(25px,2.3vw,49px)}
+.footBottom .silver-logo{font-size:clamp(27px,2vw,45px)}
+#intro .silver-logo{font-size:min(15.5vw,14dvh,145px)}
+#intro .wordmark:has(.silver-logo){animation:none}
+#intro .brand:has(.silver-logo){display:flex;justify-content:center;margin:0}
+#intro .wordmark:has(.silver-logo) p{font-size:clamp(10px,1.04vw,21px);line-height:1.55}
+body[data-theme=genesis]:not([data-light=night]) #mast.floating .letters{filter:brightness(.18)}
+body[data-theme=genesis] #mast.floating .disc{--halo:#bd7919}
+@media(max-width:1020px){
+  #mast .silver-logo{font-size:25px}
+}
+@media(max-width:760px){
+  #mast .brand .silver-logo{font-size:clamp(20px,7vw,29px)}
+}
+@media(min-width:420px) and (max-width:510px){
+  #mast .quickSound .aud-label{display:none}
+}
+@media(max-width:370px){
+  #mast .brand .silver-logo{font-size:clamp(18px,6.35vw,23px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  body[data-motion=on] .brand:is(:hover,:focus-visible) .disc:before{box-shadow:0 0 .24em var(--halo)}
+  body[data-motion=on] #intro[open] .disc{animation:corona .85s both}
+  body[data-motion=on] #intro[open] .letters{animation:silver-rise .72s .29s both}
+  body[data-motion=on] #intro[open] .wordmark p{animation:open .7s .46s both}
+  body[data-motion=on]:not([data-quality=eco]) .silver-logo .letters:after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(112deg,transparent 42%,#fff 49%,#fff 51%,transparent 58%) 100% 0/300% 100% no-repeat;
+    -webkit-mask:url(cts.svg) center/contain no-repeat;mask:url(cts.svg) center/contain no-repeat;
+    animation:silver-glint 16s 3s infinite;
+  }
+  body[data-motion=on] #intro .silver-logo .letters:after{animation:silver-glint 12s .45s 1}
+}
+@keyframes silver-glint{0%{background-position:100% 0}9%,100%{background-position:0 0}}
+@keyframes corona{0%{opacity:0;transform:scale(.84)}70%{filter:brightness(1.38)}}
+@keyframes silver-rise{from{opacity:0;transform:translateX(-.15em);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+/* Backlit water can pass underneath the tour controls at night. */
+body[data-light=night] #home .vista:before{background:linear-gradient(0deg,#020812cf,transparent 25%)}

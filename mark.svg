@@ -1,9 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs>
-<linearGradient id="t" x1="0" x2=".82" y1="0" y2="1">
-<stop stop-color="#333336"/><stop offset=".18" stop-color="#fafafa"/><stop offset=".32" stop-color="#a9a7a5"/><stop offset=".6" stop-color="#3c3936"/><stop offset=".7" stop-color="#0b0908"/><stop offset=".91" stop-color="#b3b0ae"/><stop offset="1" stop-color="#302d2a"/></linearGradient>
-<linearGradient id="r" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#7c0406"/><stop offset=".5" stop-color="#fc241e"/><stop offset=".95" stop-color="#fa5330"/></linearGradient>
-</defs>
-<circle cx="50" cy="50" r="41.5" stroke="url(#t)" stroke-width="16" fill="none"/>
-<circle cx="50" cy="50" r="33.5" stroke="url(#r)" stroke-width="4" fill="none"/>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".22" stop-color="#fffdf8"/>
+      <stop offset=".56" stop-color="#817f8a"/><stop offset=".84" stop-color="#ebebf4"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <radialGradient id="umbra" cx=".62" cy=".53" r=".65">
+      <stop stop-color="#080810"/><stop offset=".7" stop-color="#09090e"/><stop offset=".86" stop-color="#1b1b21"/><stop offset="1" stop-color="#aaa"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#ffefe2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#umbra)" stroke="url(#rim)" stroke-width="2.8"/>
+  <circle cx="79" cy="79" r="21" fill="url(#flare)"/>
+  <path d="M60 60Q79 77 79 74L81 69Q79 78 83 77L99 70Q81 79 82 81L98 98Q79 81 78 84L76 93Q78 80 74 81L60 87Q79 79 76 77Z" fill="#fff"/>
 </svg>

@@ -36,7 +36,7 @@
         <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
         <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
         <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="Hologram · ${process}" aria-haspopup="dialog" title="${process}"></button>
-        <button type="button" class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button>
+        <button type="button" class="portal" data-action="portal" aria-label="${t('Znak CTS','CTS emblem')}"></button>
       </div>
       <p class="apt-clock">${t('Czas lokalny','Local time')} <time></time></p>
       <div class="apt-copy">

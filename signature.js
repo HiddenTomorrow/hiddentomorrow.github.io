@@ -1,4 +1,4 @@
-/* CTS 2.3.1 · utilities shared between the project dossiers and the studio. */
+/* CTS 2.3.2 · utilities shared between the project dossiers and the studio. */
 window.Signature=(()=>{
   'use strict';
   const $=s=>document.querySelector(s), cfg=window.CTS;
@@ -28,7 +28,7 @@ window.Signature=(()=>{
   function icon(color){
     if(accent===color)return;
     accent=color;
-    const ring=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="l" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#777987"/><stop offset=".65" stop-color="#262933"/><stop offset="1" stop-color="#eef1ff"/></linearGradient></defs><circle cx="16" cy="16" r="13" fill="#06080e" stroke="url(#l)" stroke-width="5"/><circle cx="16" cy="16" r="10" stroke="${color}" stroke-width="2"/></svg>`;
+    const ring=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="l" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle cx="15" cy="15" r="13.8" fill="#06080e" stroke="url(#l)" stroke-width="2.3"/><path d="M25 17Q26 24 32 25Q26 26 25 32Q24 26 17 25Q24 24 25 17" fill="#fff"/></svg>`;
     $('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(ring);
   }
   const glyph=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;

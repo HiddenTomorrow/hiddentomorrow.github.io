@@ -72,7 +72,9 @@ const paths={
   check:'M4 12l5 5L20 6',chevron:'M5 9l7 7 7-7'
 };
 const icon=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
-const logo=()=>`<img src="${esc(cfg.logo||'mark.svg')}" alt="">${esc(cfg.short)}`;
+const logo=()=>cfg.logo || cfg.short!=='CTS'
+  ? `<img src="${esc(cfg.logo||'mark.svg?v=232')}" alt="">${esc(cfg.short)}`
+  : '<span class="silver-logo" aria-hidden="true"><span class="disc"></span><span class="letters"></span></span>';
 const link=(id,text)=>`<a href="#${id}">${text}</a>`;
 const btn=(action,title,graphic,cls='tool')=>`<button type="button" class="${cls}" data-action="${action}" title="${title}" aria-label="${title}">${icon(graphic)}</button>`;
 let stopFinale;
@@ -91,7 +93,7 @@ function chrome(){
   <h2>${tr(cfg.motto)}</h2></div><div class="links"><button type="button" class="send-icon" data-action="share" aria-label="${t('Udostępnij','Share')}" title="${t('Udostępnij','Share')}">${icon('share')}<span>${t('Udostępnij','Share')}</span></button>${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
   ${finaleHTML(en)}
   <p class="studio-signature" lang="en">One human. Multiple intelligences. Infinite worlds.</p>
-  <div class="footBottom"><button class="brand" data-action="intro" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
+  <div class="footBottom"><button class="brand" data-action="intro" aria-label="${t('Powtórz intro','Replay intro')} · ${esc(cfg.short)}" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
   <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
   Signature.footer(en);
@@ -113,7 +115,7 @@ function apply(){
   html.style.setProperty('--sky',w.sky);
   $('meta[name=theme-color]').content=w.sky;
   if($('#pickTheme'))$('#pickTheme span').textContent=w.name;
-  body.dataset.light=lightFor(theme);
+  html.dataset.light=body.dataset.light=lightFor(theme);
   Signature.icon(w.color);
   updateDock();
   if(!cinema)body.dataset.quality=resolvedQuality();
@@ -122,7 +124,7 @@ function home(){
   return `<section id="home">
   <div class="vista"><img class="sceneArt" src="${panorama(theme)}" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
   <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
-  <div class="heroCopy"><h1>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
+  <div class="heroCopy"><h1${cfg.brand==='Creative Technology Studio'?' class="silver-title"':''}>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
   ${worldDock()}
   <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić','Cinema mode · tap to return'),'film')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
