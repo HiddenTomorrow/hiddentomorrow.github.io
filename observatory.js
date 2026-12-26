@@ -17,10 +17,11 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
   const labels = {
     left: t('Poprzedni świat','Previous world'), right: t('Następny świat','Next world'),
     clock: t('Zegar','Clock'), timer: t('Automatyczna zmiana świata','Rotate worlds every'),
-    eco: t('Oszczędzanie energii','Power saving')
+    eco: t('Oszczędzanie energii','Power saving'), play:t('Pokaz światów','World tour')
   };
   const art = {
     left:'M14 5l-7 7 7 7', right:'M10 5l7 7-7 7',
+    play:'M8 5L19 12L8 19Z', pause:'M8 5V19M16 5V19',
     clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
     timer:'M20 5V2m0 3h-4M4 19v3m0-3h4M3 11A9 9 0 0 1 19.8 5M21 13A9 9 0 0 1 4.2 19',
     eco:'M5 18C-2 4 14 7 21 3c-1 18-11 19-16 15Zm-2 3 12-11'
@@ -33,12 +34,21 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
     <div class="obs-id obs-hide">CTS <i></i> Observatory</div>
     <div class="obs-face" hidden><time></time><span></span></div>
     <div class="obs-dock obs-hide" role="group" aria-label="CTS Observatory">
-      <div class="obs-row">${button('left')}<span class="obs-name" aria-live="polite"></span>${button('right')}</div>
+      <div class="obs-row obs-player">
+        <img class="obs-cover" alt="">
+        <div class="obs-titles"><span class="obs-name" aria-live="polite"></span><span class="obs-track"></span></div>
+        <div class="obs-cues">${button('left')}${button('play')}${button('right')}</div>
+        <canvas aria-hidden="true" width="300" height="66" class="aud-eq"></canvas>
+        <div class="obs-audio"><button data-action="sound" data-speaker></button>
+          <input type="range" min="0" max="100" step="1" data-level aria-label="${t('Głośność','Volume')}">
+        </div>
+      </div>
       <div class="obs-row">
         ${button('clock')}
         <label title="${labels.timer}">${icon('timer')}<span aria-hidden="true"></span>
           <select aria-label="${labels.timer}">
-            <option value="0">${t('Wył.','Off')}</option>
+            <option value="0.5">30 s</option>
+            <option value="1">1 min</option>
             ${[5,15,30].map(m=>`<option value="${m}">${m} min</option>`).join('')}
           </select>
         </label>
@@ -51,8 +61,11 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
   const name = get('.obs-name');
   let showClock = pref('clock') === 'true';
   let save = pref('eco') === 'true' || oldQuality === 'eco';
-  const minutes = Number(pref('minutes'));
-  timer.value = [5,15,30].includes(minutes) ? String(minutes) : '0';
+  const play=get('[data-obs=play]');
+  const minutes=Number(pref('minutes'));
+  timer.value=[.5,1,5,15,30].includes(minutes)?String(minutes):'0.5';
+  let rotating=pref('rotating')===null?pref('minutes')!=='0'&&body.dataset.motion!=='off':pref('rotating')==='true';
+  let remaining=0, deadline=0;
   let idleID, clockID, rotateID, keyboard = false, disposed = false, busy = false;
   function refreshName() {
     const key = body.dataset.theme;
@@ -81,28 +94,41 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
     eco.setAttribute('aria-pressed', save);
     eco.disabled = oldQuality === 'eco';
   }
-  function schedule() {
+  function schedule(reset=false){
     clearTimeout(rotateID);
-    get('label span').textContent = timer.selectedOptions[0].textContent;
-    if (!disposed && !document.hidden && +timer.value > 0 && ids.length > 1)
-      rotateID = setTimeout(() => step(1), +timer.value * 60000);
+    if(reset||!remaining)remaining=+timer.value*60000;
+    get('label span').textContent=timer.selectedOptions[0].textContent;
+    play.title=rotating?t('Zatrzymaj pokaz','Pause tour'):t('Wznów pokaz','Resume tour');
+    play.setAttribute('aria-label',play.title);
+    play.setAttribute('aria-pressed',String(rotating));
+    play.innerHTML=icon(rotating?'pause':'play');
+    deadline=0;
+    if(disposed||document.hidden||!rotating||ids.length<2||busy)return;
+    deadline=performance.now()+remaining;
+    rotateID=setTimeout(()=>step(1,true),remaining);
   }
-  async function step(by) {
+  function retain(){
+    if(deadline)remaining=Math.max(200,deadline-performance.now());
+  }
+  async function step(by,automatic=false) {
     if (busy || disposed) return;
-    busy = true;
+    busy=true;deadline=0;
     clearTimeout(rotateID);
     try {
-      await change(ids[(ids.indexOf(theme) + by + ids.length) % ids.length]);
+      await change(ids[(ids.indexOf(theme)+by+ids.length)%ids.length],automatic);
     } finally {
-      busy = false;
-      if (!disposed) { refreshName(); schedule(); }
+      busy=false;
+      if(!disposed){refreshName();schedule(true)}
     }
   }
+  on(play,'click',()=>{
+    retain();rotating=!rotating;pref('rotating',rotating);schedule();
+  });
   on(get('[data-obs=left]'),'click',()=>step(-1));
   on(get('[data-obs=right]'),'click',()=>step(1));
   on(eco,'click',()=>{ save=!save; pref('eco',save); applyEco(); });
   on(clock,'click',()=>{ showClock=!showClock; pref('clock',showClock); tick(); });
-  on(timer,'change',()=>{ pref('minutes',timer.value); schedule(); });
+  on(timer,'change',()=>{ pref('minutes',timer.value); schedule(true); });
   function wake() {
     home.classList.remove('obs-idle');
     clearTimeout(idleID);
@@ -111,6 +137,8 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
   function pointer() { keyboard=false; wake(); }
   on(home,'pointermove',pointer);
   on(home,'pointerdown',pointer);
+  on(get('input'),'input',wake);
+  on(timer,'change',wake);
   on(home,'focusin',wake);
   on(document,'keydown',event=>{
     if (event.key === 'Escape' || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog[open]')) return;
@@ -122,7 +150,7 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
       step(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  on(document,'visibilitychange',()=>{tick(); schedule(); wake()});
+  on(document,'visibilitychange',()=>{retain(); tick(); schedule(); wake()});
   tick(); applyEco(); schedule(); wake();
 
   // Browsers without the Fullscreen API retain the edge-to-edge CSS layout.

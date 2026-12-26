@@ -1,0 +1,82 @@
+/* A return to the original mountain pass. The glow and hit area are
+   positioned on the source plate, including the portrait crop. */
+#contact{--coals:#050b10;--ember:#ff6257;background:var(--coals);color:#fff;isolation:isolate;position:relative;padding:0;overflow:clip;--line:#fff5}
+#contact .footTop{position:absolute;inset:0 var(--pad) auto;z-index:1;display:flex;padding-top:clamp(23px,3vw,60px);flex-wrap:wrap}
+#contact .footTop h2{display:none}
+#contact .footTop .kicker{color:#d9e3ec}
+#contact .links{display:flex;gap:1.75em;flex-wrap:wrap}
+#contact .links a{height:44px;font-size:clamp(18px,1.56vw,34px);letter-spacing:-.03em}
+#contact .links svg{transition:transform .35s}
+#contact .links a:hover svg{transform:translate(3px,-3px)}
+#contact .footBottom{position:relative;margin:0 var(--pad);padding:clamp(16px,1.7vw,34px) 0 calc(clamp(16px,1.7vw,34px) + env(safe-area-inset-bottom));border-color:#fff3;font-size:clamp(13px,1vw,20px)}
+#contact .footBottom small{color:#bec6ce}
+#contact .footBottom button:hover:not(.brand){color:#ffc7c3}
+.end-frame{position:relative;display:grid;align-items:center;min-height:max(455px,43vw);padding:clamp(115px,9vw,320px) var(--pad) clamp(36px,4vw,82px);isolation:isolate;overflow:hidden}
+.end-visual{position:absolute;z-index:-1;pointer-events:none;top:51%;right:0;width:max(100%,890px);aspect-ratio:1672/941;transform:translateY(-42%);mask-image:linear-gradient(transparent 0%,black 13%,black 70%,transparent 94%)}
+.end-visual img,.end-visual:after{width:100%;height:100%;position:absolute;inset:0}
+.end-visual:after{content:'';background:linear-gradient(90deg,#050b109e,#050b10a8 39%,transparent 68%)}
+.end-visual img{opacity:.9}
+.end-frame:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--coals),transparent 30%,transparent 75%,var(--coals))}
+.end-gate{position:absolute;left:77%;top:40.7%;width:26%;height:54%;transform:translate(-50%,-50%);pointer-events:auto;border-radius:50%;display:grid;place-items:center}
+.end-gate i{position:absolute;inset:-12% 0 0 -7%;background:radial-gradient(ellipse,#ff231000 36%,#ff3e285c 51%,transparent 67%);transition:opacity .55s;opacity:.18}
+.end-gate:after{content:'';width:14px;height:14px;background:#ffe4dc;border-radius:50%;box-shadow:0 0 6px #fff,0 0 18px var(--ember),0 0 48px 10px #fa483d;position:absolute;left:15%;bottom:16%;transform:translate(-50%,50%);opacity:.5}
+.in-shot.has-signal .end-gate:after{animation:end-beacon 5s ease-in-out infinite}
+@keyframes end-beacon{0%,55%,100%{opacity:.1;scale:.35}64%,78%{opacity:.88;scale:1}72%,86%{opacity:.36;scale:.5}}
+.end-frame:has(button:is(:hover,:focus-visible)) .end-gate i{opacity:1}
+.end-caption{width:fit-content;max-width:57%;text-wrap:balance}
+.end-caption h2{font-size:clamp(33px,4.35vw,130px);letter-spacing:-.068em;line-height:1.07}
+.end-caption h2 span{color:var(--ember)}
+.end-maker,.end-credit,.end-signal{display:flex;align-items:center}
+.end-maker{letter-spacing:.18em;font-size:clamp(10px,.87vw,22px);text-transform:uppercase;color:#ced5de;margin-bottom:1.6em}
+.end-credit{font-size:clamp(15px,1.3vw,28px);margin-top:1.65em;color:#e3eaf3;gap:.32em;flex-wrap:wrap}
+.end-credit span{font-weight:bold}
+.end-credit b{margin:0 .25em}
+.end-signal{gap:1em;font-size:clamp(14px,1.08vw,24px);letter-spacing:-.01em;min-height:44px;margin-top:clamp(15px,3.8vw,95px);transition:color .25s}
+.end-signal span:first-child{display:flex;align-items:center;gap:3px}
+.end-signal i{width:2px;background:#dae1eb;transform-origin:center;border-radius:3px}
+.has-signal .end-signal i{background:var(--ember)}
+.in-shot.has-signal .end-signal i{animation:end-wave 3.2s cubic-bezier(.5,0,.4,1) infinite}
+.in-shot.has-signal .end-signal i:nth-child(odd){animation-delay:.19s}
+.in-shot.has-signal .end-signal i:nth-child(3n){animation-delay:.3s}
+@keyframes end-wave{0%,18%,34%,100%{transform:scaleY(.5)}8%,25%{transform:scaleY(1.1)}}
+.end-signal:hover{color:#ffc7c3}
+.end-channel{background:#080e15;color:#fff;color-scheme:dark;max-height:90dvh;width:min(92vw,660px);border:1px solid #fff3;box-shadow:0 16px 70px #000b;border-radius:16px;overscroll-behavior:contain}
+.end-channel::backdrop{background:#010609ae;backdrop-filter:blur(5px)}
+.end-channel[open]{animation:apt-open .45s ease-out}
+.end-channel>div{padding:clamp(19px,4vw,42px);background:radial-gradient(ellipse at 70% 0%,#24426250,transparent 67%)}
+.end-channel header,.end-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.end-channel header{font-size:clamp(23px,3vw,32px);font-weight:bold;letter-spacing:-.05em}
+.end-channel .tool{width:44px;height:44px;font-size:22px;border-color:#fff5}
+.end-channel .tool:disabled{opacity:.28;background:none}
+.end-reader{border-top:1px solid #fff3;border-bottom:1px solid #fff3;margin:1.55em 0;padding:1.8em 0 2.2em}
+.end-reader .kicker{font-size:13px;color:#ff948b;font-variant-numeric:tabular-nums;margin-bottom:1.8em}
+.end-body{font-size:clamp(19px,2.1vw,26px);line-height:1.45;letter-spacing:-.035em;text-wrap:pretty}
+.end-controls span{font-size:clamp(14px,1.4vw,17px);color:#d5dce3;text-align:center;text-wrap:balance}
+@media(max-width:890px){
+ .end-visual{right:calc((100% - 890px)*.39)}
+ .end-caption{max-width:54%}
+}
+@media(max-width:760px){
+ #contact .footTop{gap:10px;justify-content:space-between}
+ #contact .footTop .kicker{font-size:clamp(10px,2.85vw,14px)}
+ #contact .links a{font-size:17px}
+ .end-frame{padding-top:calc(65px + 83vw);min-height:0;padding-bottom:24px}
+ .end-visual{width:183%;top:48px;right:0;transform:none;mask-image:linear-gradient(transparent,black 16%,black 68%,transparent 90%)}
+ .end-visual:after{background:linear-gradient(90deg,var(--coals),transparent 52%)}
+ .end-frame:after{display:none}
+ .end-caption{text-align:center;width:auto;max-width:none}
+ .end-caption h2{font-size:clamp(26px,7.8vw,58px)}
+ .end-maker,.end-credit,.end-signal{justify-content:center}
+ .end-signal{margin:1em auto 0}
+ .end-credit{font-size:clamp(13px,3.55vw,20px);margin-top:1.3em}
+ .end-maker{font-size:clamp(10px,2.72vw,16px);letter-spacing:.16em}
+ #contact .footBottom{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px}
+ #contact .footBottom .brand{margin:0;grid-column:1/3;font-size:26px}
+ #contact .footBottom button:not(.brand){justify-self:start}
+ #contact .footBottom .tool{grid-area:1/3;width:44px;height:44px}
+ #contact .footBottom small{grid-column:1/-1;font-size:12px}
+}
+@media(max-width:345px){
+ #contact .footBottom{gap:4px}
+ #contact .footBottom button{letter-spacing:-.035em}
+}

@@ -17,30 +17,38 @@
     help:t('Wpisz polecenie lub wybierz je z listy.','Type a command or choose one from the list.'),
     warsaw:t('Pierwsza Warszawa','The first Warsaw'),
     origins:t('Narodziny CTS','The birth of CTS'),
+    echo:t('Drugi brzeg','The far shore'),
+    scene:t('Próba sceny','Scene study'),
     eclipse:'Eclipse'
   });
-  const commands = ['archive','projects','whoami','rainpunk','city','future','exit'];
-  const commandButton = (id,label=id) => `<button type="button" data-apt-cmd="${id}">${label}</button>`;
+  const commands = ['archive','projects','whoami','scene','rainpunk','city','future','exit'];
+  const commandButton = (id,label=id) => `<button type="button" data-apt-cmd="${html(id)}">${label}</button>`;
   window.apartmentHTML = function apartmentHTML(en){
-    const t = translate(en), process = panes(t).whoami;
+    const t = translate(en), process = panes(t).whoami, studio=window.CTS.studio;
     const terminal = t('Otwórz terminal','Open terminal');
     const city = t('Zobacz panoramę Warszawy','View the Warsaw skyline');
     const dismiss = t('Zamknij','Close');
     return `<section class="apt" id="studio" aria-labelledby="apt-title">
       <div class="apt-wall">
-        <picture><source media="(max-width:760px)" srcset="apartment-m.webp">
-        <img loading="lazy" decoding="async" draggable="false" alt="${t('Agent K przy biurku z widokiem na nocną Warszawę','Agent K at his desk overlooking Warsaw at night')}" src="apartment.webp"></picture>
+        <picture><source media="(max-width:760px)" srcset="${html(studio.mobile)}">
+        <img loading="lazy" decoding="async" draggable="false" alt="${t('Agent K przy biurku z widokiem na nocną Warszawę','Agent K at his desk overlooking Warsaw at night')}" src="${html(studio.desktop)}"></picture>
         <canvas aria-hidden="true"></canvas>
         <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
         <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
         <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="Hologram · ${process}" aria-haspopup="dialog" title="${process}"></button>
         <button type="button" class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button>
       </div>
+      <p class="apt-clock">${t('Czas lokalny','Local time')} <time></time></p>
       <div class="apt-copy">
-        <p class="apt-over">${t('Za kulisami CTS','Behind the scenes at CTS')}</p>
+        <p class="apt-over">02 &nbsp; / &nbsp; ${t('Za kulisami CTS','Inside CTS')}
+          <svg viewBox="0 0 124 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path pathLength="1" d="M4 35Q33 18 42 5C35 14 29 30 29 40M9 29Q27 22 48 22C29 20 48 43 53 24Q49 29 48 27Q45 23 50 22Q54 22 46 37C44 42 35 46 37 40C42 34 57 29 59 22C47 27 57 32 64 22L60 28C70 16 62 38 79 11L69 31Q68 35 84 21M54 19L88 14M93 8Q79 28 76 41M112 6Q104 10 84 22C95 24 92 43 120 31"/>
+            <path pathLength="1" d="M21 45Q39 34 108 29Q62 34 41 41" stroke-width="1.1"/>
+          </svg>
+        </p>
         <h2 id="apt-title">${author()}<span>.</span></h2>
-        <p class="apt-role">${t('Założyciel i dyrektor kreatywny','Founder & creative director')}</p>
-        <p class="apt-intro">${t('Piszę historie, projektuję gry i buduję światy, do których chcę wracać.','I write stories, design games and build worlds I want to return to.')} <span>${t('W pracy wspierają mnie Astra i Neon.','Astra and Neon help me along the way.')}</span></p>
+        <p class="apt-role">${html(studio.role[+en])}</p>
+        <p class="apt-intro">${html(studio.bio[+en])} <span>${html(studio.ai[+en])}</span></p>
         <div class="apt-actions">
           <button type="button" data-apt-cmd="archive" aria-haspopup="dialog">${terminal} ${ne}</button>
           <button type="button" data-apt-cmd="whoami" aria-haspopup="dialog">${process} ${down}</button>
@@ -73,7 +81,7 @@
     </section>`;
   };
 
-  function terminalContent(command,t,titles) {
+  function terminalContent(command,t,titles,en) {
     const back = commandButton('archive',t('← Archiwum','← Archive'));
     const photo = (image,alt='') => `<img src="${image}.webp" alt="${alt}">`;
     const tile = (k,i,file) => commandButton(k,`${photo(file)}<span>0${i+1}</span> ${titles[k]}`);
@@ -81,6 +89,15 @@
     const links = (id,label) => `<a href="#${id}">${label} ${ne}</a>`;
     const credit = (name,body) => `<div class="apt-credit"><strong>${name}</strong><p>${body}</p></div>`;
     switch(command) {
+      case 'echo':
+        return story('horizon',t('Zdejmij czerwoną kurtkę. Powieś ją na krześle. Widzisz teraz jezioro za oknem? Dobrze. To znaczy, że już jesteś w domu. Tylko proszę, nie gaś lampy. Ktoś po drugiej stronie wciąż szuka drogi.','Take off the red jacket. Hang it on the chair. Can you see the lake through the window now? Good. That means you’re home. Please leave the lamp on. Someone across the water is still looking for a way back.'),links('contact',t('Wróć nad jezioro','Return to the lake')));
+      case 'scene':
+        return `<article class="apt-story">${photo('city')}
+          ${credit(t('Szkic sceny','Scene sketch'),t('Telefon dzwoni o 2.17. Nera rozpoznaje numer. Jak mogłaby wyglądać ta noc? Z Neonem mogę rozważyć dwie wersje.','The phone rings at 2:17 am. Nera recognises the number. How might the night unfold? I can explore two versions with Neon.'))}
+          ${credit(t('A · Odbiera','A · Pick up'),t('„Podejdź do okna”. W budynku naprzeciwko gasną wszystkie światła naraz.','“Go to the window.” Every light in the building across the street goes out at once.'))}
+          ${credit(t('B · Czeka','B · Wait'),t('Dzwonek milknie. Teraz słychać go w szufladzie.','The phone goes quiet. Now the ringing is coming from the drawer.'))}
+          <p>${t('Gdybym wybrał drugi wariant, z Astrą sprawdziłbym w prototypie, jak długo powinna trwać cisza między dzwonkami.','If I picked the second version, I’d work with Astra on a prototype to test how long the silence between rings should last.')}</p>
+          <div>${commandButton('whoami',titles.whoami)}${links('rainpunk','Rainpunk 2091')}</div></article>`;
       case 'archive':
         return `<div class="apt-memories">${tile('warsaw',0,'city')}${tile('origins',1,'horizon')}${tile('eclipse',2,'eclipse')}</div>`;
       case 'warsaw':
@@ -104,11 +121,11 @@
       case 'whoami':
         return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.','I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.'))}
         ${credit('Astra · AI',t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.','With Astra I turn ideas into code, design visuals and shape the sound of each world.'))}
-        ${credit('Neon · AI',t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?','I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?'))}</div>`;
+        ${credit('Neon · AI',t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?','I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?'))}<div class="apt-story">${commandButton('scene',t('Sprawdź oba warianty →','Explore both versions →'))}</div></div>`;
       case 'future':
         return story('cover3',t('2091. W skrzynce czeka nagranie z jutrzejszą datą. Rozpoznajesz swój głos. „Jeśli ktoś po drugiej stronie pamięta ten dzień inaczej, poproś o drugie zdjęcie”.','2091. There’s a recording in your inbox dated tomorrow. You recognise your voice. “If someone on the other side remembers this day differently, ask for the second photograph.”'),links('afterlife','AFTERLIFE'));
       case 'projects':
-        return `<div class="apt-files">${window.CTS.projects.filter(p=>p.visible&&/^[a-z0-9-]+$/.test(p.id)).map(p=>links(p.id,html(p.name))).join('')}</div>`;
+        return `<div class="apt-files">${window.CTS.projects.filter(p=>p.visible&&/^[a-z0-9-]+$/.test(p.id)).map(p=>commandButton(p.id==='joi'?'joy':p.id,html(p.name)+' '+ne)).join('')}</div>`;
       case 'help': {
         const labels = {...titles,rainpunk:'Rainpunk 2091',city:t('Widok z okna','Window view'),exit:t('Zamknij','Close')};
         return `<div class="apt-help">${commands.map(k=>commandButton(k,`<b>${k}</b> ${labels[k]}`)).join('')}</div>`;
@@ -126,26 +143,55 @@
     const status = terminal.querySelector('[role=status]');
     const panel = terminal.querySelector('.apt-panel');
     const stopEffects = effects(root);
+    const clock = root.querySelector('.apt-clock time');
+    const format = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    let clockTask;
+    function tick(){
+      clearTimeout(clockTask);
+      if (document.hidden) return;
+      clock.dateTime=clock.textContent=format.format(new Date());
+      clockTask=setTimeout(tick,60000-Date.now()%60000+50);
+    }
+    tick();
+    document.addEventListener('visibilitychange',tick);
     let history=[], pos=0, ring, endCity;
     function dismissRing(){ring?.destroy();ring=null}
     terminal.addEventListener('close',dismissRing);
     function dismissCity(){endCity?.();endCity=null}
     city.addEventListener('close',dismissCity);
     function run(command) {
+      if(command==='ai')command='whoami';
+      if(command==='status')command='projects';
       if(command==='exit') {if(city.open)city.close();else terminal.close();return}
       if(command==='city'){
         city.showModal();
         endCity=window.atmosphere?.(city.querySelector('canvas'),'rain');
         return;
       }
-      if(command==='rainpunk'){terminal.close();document.querySelector('#projects a[href="#rainpunk"]')?.click();return}
+      const project=window.CTS.projects.find(p=>p.visible&&p.id===(command==='joy'?'joi':command));
+      if(project){
+        if(!terminal.open)terminal.showModal();
+        dismissRing();
+        const title=html(project.name), href=html(project.id);
+        const progress=Number.isFinite(project.progress)?' · '+project.progress+'%':'';
+        const label=html(project.status[+en])+progress;
+        status.innerHTML=`<p>${title}</p><span>${label}</span>`;
+        panel.innerHTML=`<article class="apt-story"><img src="${html(project.image)}" alt="">
+          <p>${html((project.hook||project.description)[+en])}</p>
+          <div>${commandButton('projects',titles.projects)}
+          <a href="#${href}">${t('Zobacz projekt','Explore project')} ${ne}</a></div></article>`;
+        panel.scrollTop=terminal.scrollTop=0;
+        if(document.activeElement===document.body)terminal.querySelector('[autofocus]').focus({preventScroll:true});
+        terminal.querySelectorAll('footer button').forEach(b=>b.setAttribute('aria-pressed','false'));
+        return;
+      }
       if(!terminal.open)terminal.showModal();
       const known=Object.hasOwn(titles,command);
       const label=known?titles[command]:t('Nieznane polecenie. Wybierz z listy.','Unknown command. Choose one from the list.');
       const key=known?command:'help';
       dismissRing();
       status.innerHTML=`<p>${key.toUpperCase()}</p><span>${label}</span>`;
-      panel.innerHTML=terminalContent(key,t,titles);
+      panel.innerHTML=terminalContent(key,t,titles,en);
       if(key==='origins'&&document.body.dataset.motion!=='off'&&document.body.dataset.quality!=='eco'){
         try{ring=window.createRing?.(panel.querySelector('canvas'),{
           color:[1,.025,.05],motion:.8,scale:1.55,speed:1,detail:false,fps:24
@@ -187,6 +233,8 @@
       dismissCity();
       city.removeEventListener('close',dismissCity);
       terminal.removeEventListener('close',dismissRing);
+      clearTimeout(clockTask);
+      document.removeEventListener('visibilitychange',tick);
       stopEffects();
       window.removeEventListener('hashchange',closeAll);
       root.removeEventListener('click',click);

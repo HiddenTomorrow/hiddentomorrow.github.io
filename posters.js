@@ -286,7 +286,7 @@
     const cards=[];
     const visible=new IntersectionObserver(entries=>{
       for(const entry of entries){
-        const c=cards.find(o=>o.el===entry.target);if(!c)continue;
+        const c=cards.find(o=>o.art===entry.target);if(!c)continue;
         c.visible=entry.isIntersecting;
         if(!c.revealed&&c.visible){
           c.revealed=true;
@@ -300,7 +300,7 @@
       sync();
     });
     function fit(c){
-      const w=c.el.clientWidth,h=c.el.clientHeight,style=getComputedStyle(c.img);
+      const w=c.art.clientWidth,h=c.art.clientHeight,style=getComputedStyle(c.img);
       if(!w||!h)return;
       const [x,y]=style.objectPosition.split(' ').map(s=>parseFloat(s)/100);
       const quality=document.body.dataset.quality;
@@ -313,7 +313,7 @@
     }
     const size=new ResizeObserver(entries=>{
       for(const entry of entries){
-        const c=cards.find(o=>o.el===entry.target);
+        const c=cards.find(o=>o.art===entry.target);
         if(c?.running) fit(c);
       }
     });
@@ -355,7 +355,17 @@
         }
         c.running=active;
       }
-      const lit=selected?.visible?selected:auto?onscreen[0]:null;
+      // On touch the row closest to the centre comes into focus after scrolling settles.
+      let lit=selected?.visible?selected:null;
+      if(auto&&onscreen.length){
+        const distance=c=>{const r=c.art.getBoundingClientRect();return Math.abs(r.top+r.height/2-innerHeight/2)};
+        lit=onscreen.reduce((a,b)=>distance(a)<distance(b)?a:b);
+      }
+      for(const c of cards){
+        const center=auto&&!pause&&lit&&!lit.rain&&c.visible&&
+          Math.abs(c.art.getBoundingClientRect().top-lit.art.getBoundingClientRect().top)<2;
+        c.el.classList.toggle('poster-center',!!center);
+      }
       if(lit&&!pause)collection.dataset.lit=lit.id;
       else delete collection.dataset.lit;
       if(!dynamic){cancelAnimationFrame(frame);frame=0;last=0}
@@ -366,9 +376,11 @@
       if(!Object.hasOwn(render,id)||!img)continue;
       const layer=document.createElement('canvas'), ctx=layer.getContext('2d');
       if(!ctx) continue;
-      layer.setAttribute('aria-hidden','true');layer.className='poster-motion';el.append(layer);
-      const c={el,id,img,layer,ctx,visible:false,running:false,time:0,rain:id==='rainpunk'};
-      cards.push(c);size.observe(el);visible.observe(el);
+      layer.setAttribute('aria-hidden','true');layer.className='poster-motion';
+      const art=el.querySelector('.poster')||el;
+      art.append(layer);
+      const c={el,art,id,img,layer,ctx,visible:false,running:false,time:0,rain:id==='rainpunk'};
+      cards.push(c);size.observe(art);visible.observe(art);
       on(el,'pointerenter',ev=>{if(ev.pointerType!=='touch'){hover=c;sync()}});
       on(el,'pointerleave',()=>{if(hover===c){hover=null;sync()}});
       on(el,'focus',()=>{if(el.matches(':focus-visible')){focus=c;sync()}});
@@ -389,7 +401,7 @@
     return ()=>{
       clean.abort();visible.disconnect();size.disconnect();prefs.disconnect();
       clearTimeout(dwell);cancelAnimationFrame(frame);delete collection.dataset.lit;
-      for(const c of cards){c.intro?.cancel();c.layer.remove();c.el.classList.remove('poster-live','poster-idle')}
+      for(const c of cards){c.intro?.cancel();c.layer.remove();c.el.classList.remove('poster-live','poster-idle','poster-center')}
     };
   };
 })();

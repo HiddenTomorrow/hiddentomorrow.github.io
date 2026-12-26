@@ -13,7 +13,13 @@ function pref(k,value,session=false){
   }catch{}
 }
 const saved=pref('appearance:v2'), motion=matchMedia('(prefers-reduced-motion: reduce)');
-let theme=Object.hasOwn(worlds,saved)?saved:cfg.theme, en=pref('lang')==='en',
+// Manual world choice survives updates. Auto uses the visitor's device clock only.
+function localWorld(){
+  const h=new Date().getHours();
+  return Object.entries(worlds).find(([,w])=>w.hours?.some(([start,end])=>h>=start&&h<end))?.[0]||cfg.theme;
+}
+let autoWorld=!Object.hasOwn(worlds,saved), lastHourWorld=localWorld();
+let theme=autoWorld?lastHourWorld:saved, en=pref('lang')==='en',
     quiet=motion.matches||pref('motion')==='off'||!!navigator.connection?.saveData,
     sound=pref("music")==="on", cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
 const qualities=['auto','eco','balanced','cinematic'], lighting=['classic','auto','dawn','day','dusk','night'];
@@ -39,12 +45,13 @@ function narrow(){
   return v ? v.clientWidth/v.clientHeight < (cinema?1.12:1.48) : innerWidth<=760&&innerWidth<innerHeight*1.1;
 }
 function panorama(key,portrait=narrow()){
-  if(key==='eclipse'&&portrait)return 'eclipse-m.webp';
+  if(portrait&&worlds[key].mobile)return worlds[key].mobile;
   const light=lightFor(key);
-  return ''+(['night','dusk'].includes(light)?light:key)+'.webp';
+  return worlds[key].lights?.[light]||worlds[key].image||key+'.webp';
 }
 const t=(pl,eng)=>en?eng:pl, tr=a=>esc(a?.[+en]);
 const paths={
+  clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   up:'M5 19 19 5M5 5h14v14',down:'M12 2v19M4 13l8 8 8-8',
   back:'M12 22V3M4 11l8-8 8 8',close:'M5 5l14 14M19 5 5 19',
   eye:'M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5',
@@ -57,8 +64,12 @@ const icon=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 const logo=()=>`<img src="${esc(cfg.logo||'mark.svg')}" alt="">${esc(cfg.short)}`;
 const link=(id,text)=>`<a href="#${id}">${text}</a>`;
 const btn=(action,title,graphic,cls='tool')=>`<button type="button" class="${cls}" data-action="${action}" title="${title}" aria-label="${title}">${icon(graphic)}</button>`;
+let stopFinale;
 function chrome(){
+  stopFinale?.();
+  head.classList.remove('expanded');
   html.lang=t('pl','en');
+  head.classList.toggle('floating',(!route||route==='home')&&scrollY<75);
   head.innerHTML=`<a href="#home" class="brand" aria-label="${esc(cfg.brand)}">${logo()}</a>
   <nav id="nav" aria-label="${t('Główne','Main')}">${link('projects',t('Projekty','Projects'))}${link('studio','Studio')}${link('journal',t('Dziennik','Journal'))}${link('contact',t('Kontakt','Contact'))}</nav>
   <button data-action="sound" class="quickSound" hidden></button>
@@ -67,9 +78,18 @@ function chrome(){
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-action="menu">${icon('menu')}</button>`;
   foot.innerHTML=`<div class="footTop"><div><p class="kicker">${t('Kontakt','Contact')} &nbsp; / &nbsp; ${esc(cfg.author)}</p>
   <h2>${tr(cfg.motto)}</h2></div><div class="links">${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
-  <div class="footBottom"><button class="brand" data-action="intro" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)}</small>
+  ${finaleHTML(en)}
+  <div class="footBottom"><button class="brand" data-action="intro" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
   <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
+  stopFinale=startFinale(en);
+  const nav=$('#nav');
+  const focusLink=e=>{
+    if(!e.target.matches('a'))return;
+    nav.style.setProperty('--pin',Array.from(nav.children).indexOf(e.target));
+  };
+  nav.onpointerover=nav.onfocusin=focusLink;
+  nav.onpointerleave=nav.onfocusout=()=>nav.style.removeProperty('--pin');
   motionUI();soundUI();
 }
 function apply(){
@@ -85,30 +105,25 @@ function apply(){
   if(!cinema)body.dataset.quality=resolvedQuality();
 }
 function home(){
-  const titles={
-    joi:t('Minuta rozmowy bez sieci.','A minute of conversation offline.'),
-    nexus:t('Gdzie maszyna trzyma wspomnienia?','Where does a machine keep its memories?'),
-    offline:t('Trzy dni bez sieci. Jedna wiadomość.','Three days offline. One message.'),
-    afterlife:t('Co po tobie zostanie?','What will remain of you?')
-  };
   return `<section id="home">
   <div class="vista"><img class="sceneArt" src="${panorama(theme)}" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
   <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
   <div class="heroCopy"><h1>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
   ${worldDock()}
-  <div class="sceneTools">${btn('sound',t('Muzyka','Music'),'muted')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
+  <div class="sceneTools">${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
   </section>
+  <nav class="chapterRail" aria-label="${t('Sekcje strony','Page chapters')}">
+    ${[['home',t('Światy','Worlds')],['projects',t('Projekty','Projects')],...(game?[['production','Rainpunk']]:[]),['studio','Agent K'],['journal',t('Dziennik','Journal')],['contact',t('Kontakt','Contact')]].map(([id,label])=>`<a href="#${id}" aria-label="${label}"><span>${label}</span></a>`).join('')}
+  </nav>
   <section id="projects">
-  <div class="collection"><div class="sectionHead"><h2>${t('Projekty','Projects')}<span>.</span></h2>
-  <a href="#journal" class="pulse"><i></i>Studio Pulse ${icon('down')}</a></div>
-  <div class="covers">${projects.filter(p=>p!==game).map(p=>`<a data-project="${esc(p.id)}" href="#${esc(p.id)}"><img loading="lazy" src="${esc(p.image)}" alt="">
-  <div><p class="kicker">${tr(p.status)}</p><h3>${esc(p.name)}</h3><span>${titles[p.id]||''}</span></div><span class="launch">${icon('up')}</span></a>`).join('')}</div></div>
-  ${game?`<a class="flag" href="#rainpunk"><img src="rain.webp" alt=""><canvas aria-hidden="true"></canvas>
+  ${collectionHTML(en)}
+  ${game?`<a id="production" class="flag" href="#rainpunk"><img src="${esc(game.banner||'rain.webp')}" alt=""><canvas aria-hidden="true"></canvas>
   <div><p class="kicker">${tr(game.status)}</p><h2>${esc(game.name)}</h2></div><span class="launch">${icon('up')}</span></a>`:''}
+  ${game?rainProgressHTML(en):''}
   </section>
   ${apartmentHTML(en)}
-  <section id="journal"><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><span class="pulse"><i></i>Studio Pulse</span></div>
+  <section id="journal"><div class="kicker logLabel">03 &nbsp; / &nbsp; ${t("Zapiski ze studia","Studio notes")}</div><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><button class="pulse" data-pulse aria-haspopup="dialog"><i></i>Studio Pulse</button></div>
   <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz','Explore')} ${icon('up')}</a></details>`).join('')}</div>
   <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji','In development'):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
 }
@@ -117,13 +132,14 @@ function startHome(){
   let point, layer;
   function fit(){
     const w=vista.clientWidth,h=vista.clientHeight, mobile=!cinema&&w/h<1.48;
-    const portrait=theme==='eclipse'&&narrow();
-    const [u,v,r]=portrait?worlds.eclipse.portrait:worlds[theme].center;
+    head.style.setProperty('--heroHeight',h+'px');
+    const portrait=worlds[theme].portrait&&narrow();
+    const [u,v,r]=portrait?worlds[theme].portrait:worlds[theme].center;
     const source=panorama(theme);
     if(art.getAttribute('src')!==source)art.src=source;
-    const ratio=portrait?1:2.4;
+    const ratio=portrait?(worlds[theme].portraitRatio||1):(worlds[theme].ratio||2.4);
     const height=Math.max(w/ratio,h*(mobile?(portrait?.68:.615):1)),width=height*ratio;
-    const x=Math.min(0,Math.max(w-width,(portrait?.50:cinema&&w<h?.51:mobile?.59:.723)*w-u*width));
+    const x=Math.min(0,Math.max(w-width,(portrait?.50:cinema&&w<h?.51:mobile?.59:w>=981?.663:.707)*w-u*width));
     const y=mobile?h-height:(h-height)*.49;
     Object.assign(art.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
     vista.classList.toggle('portrait',mobile);
@@ -136,9 +152,10 @@ function startHome(){
   refreshScene=()=>{
     layer?.();
     fit();
-    layer=window.atmosphere($('.vista canvas'),theme,()=>point);
+    layer=window.atmosphere($('.vista canvas'),worlds[theme].effect||theme,()=>point);
   };
   refreshScene();
+  const stopCollection=startCollection(en);
   const stopPosters=window.startPosters();
   const rain=game?window.atmosphere($('.flag canvas'),'rain'):null;
   const stopApartment=startApartment(en);
@@ -152,7 +169,7 @@ function startHome(){
   }
   function neutral(){vista.style.removeProperty('--shift-x');vista.style.removeProperty('--shift-y')}
   hero.addEventListener('pointermove',parallax);hero.addEventListener('pointerleave',neutral);
-  return ()=>{refreshScene=null;stopPosters();ro.disconnect();stopApartment();stopDock();layer();rain?.()};
+  return ()=>{refreshScene=null;stopPosters();stopCollection?.();ro.disconnect();stopApartment();stopDock();layer();rain?.()};
 }
 function updateWallpaper(){
   const link=$('[data-skin=genesis]+a');
@@ -166,14 +183,22 @@ function updateWallpaper(){
   const current=$('[data-skin=genesis] img');
   current.src=link.href;
   $('#nowLight').textContent=lightName();
+  $('.localTime time').textContent=new Date().toLocaleTimeString(en?'en-GB':'pl',{hour:'2-digit',minute:'2-digit'});
+  for(const button of $$('.skins [data-skin]')){
+    const active=button.dataset.skin===theme;
+    button.setAttribute('aria-pressed',String(active));
+    button.querySelector('svg')?.remove();
+    if(active)button.insertAdjacentHTML('beforeend',icon('check'));
+  }
   link.download='CTS-'+link.href.split('/').pop();
 }
 function showSettings(){
   stopTour();
   settings.setAttribute('aria-labelledby','themeHeading');
   settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat','Choose a world')}</h2>${btn('close',t('Zamknij','Close'),'close')}</div>
-  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${id}.webp" alt=""><strong>${w.name}</strong>${id===theme?icon('check'):''}</button>
-  <a download="CTS-${id}.webp" href="${id}.webp" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
+  <button type="button" class="localTime" data-action="automatic" aria-pressed="${autoWorld}">${icon('clock')} <span>${t('Świat według godziny','Match local time')}</span><time></time><i></i></button>
+  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}</strong>${id===theme?icon('check'):''}</button>
+  <a download="CTS-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
   <div class="prefRows">
   <label for="lightSelect">Genesis · ${t('Światło','Light')}<small id="nowLight"></small></label>
   <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i])}</option>`).join('')}</select>
@@ -184,12 +209,11 @@ function showSettings(){
   </div><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
   updateWallpaper();motionUI();soundUI();settings.showModal();
 }
-settings.addEventListener('input',e=>{
-  if(e.target.id!=='volume')return;
+document.addEventListener('input',e=>{
+  if(!e.target.matches('#volume,[data-level]'))return;
   volume=+e.target.value;pref('volume',volume);ambience.volume(volume/100);
-  $('#settings output').value=volume+'%';
-  if(volume>0&&!sound){sound=true;audio()}
-  if(volume===0&&sound){sound=false;audio()}
+  if((volume>0)!==sound||ambience.blocked){sound=volume>0;audio()}
+  else soundUI();
 });
 settings.addEventListener('change',e=>{
   if(e.target.id==='lightSelect'){
@@ -205,29 +229,26 @@ function motionUI(){
     b.setAttribute('aria-pressed',String(!quiet));b.disabled=motion.matches;
   });
 }
-function quickMute(){
-  const quick=$('.quickSound');
-  if(quick)quick.hidden=!sound||((route==='home'||route==='rainpunk')&&scrollY<=60);
-}
 function soundUI(){
-  const blocked=ambience.blocked;
-  const label=blocked?t('Wznów muzykę','Resume music'):sound?t('Wycisz muzykę','Mute music'):t('Włącz muzykę','Play music');
-  $$('[data-action=sound]').forEach(b=>{
-    b.innerHTML=icon(sound&&!blocked?'audio':'muted')+(b.classList.contains('musicSwitch')?' '+t('Muzyka','Music'):'');
-    b.title=label;b.setAttribute('aria-label',label);
-    b.setAttribute('aria-pressed',String(sound&&!blocked));
-  });
-  quickMute();
-  const info=$('#audioInfo');
-  if(info)info.textContent=audioError?t('Błąd odtwarzania','Playback error'):blocked?label:
-    (sound?({genesis:'Above the Clouds',singularity:'Beyond Time',ocean:'Abyss',eclipse:'Umbra',rain:'Warsaw After Dark'})[route==='rainpunk'?'rain':theme]:t('Muzyka wyłączona','Music off'));
+  const blocked=ambience.blocked, gameAudio=route==='rainpunk';
+  CTSPlayer.update({t,icon,volume,blocked,playing:sound&&!blocked,muted:pref('music')==='off',
+    key:gameAudio?'rain':theme,world:gameAudio?'Rainpunk 2091':worlds[theme].name,
+    title:gameAudio?'Warsaw After Dark':worlds[theme].track||worlds[theme].name,error:audioError});
 }
 function audio(){
   pref('music',sound?'on':'off');
   audioError=false;
+  ambience.focus(route==='home'||route==='rainpunk'?1:.38);
   if(!sound)ambience.stop();
   else ambience.play(route==='rainpunk'?'rain':theme).catch(()=>{sound=false;audioError=true;soundUI()});
   soundUI();
+}
+function musicChoice(on){
+  sound=on;
+  if(sound&&!volume){
+    volume=15;pref('volume',15);ambience.volume(.15);
+  }
+  audio();
 }
 window.addEventListener('cts-audio',soundUI);
 function cinematic(value){
@@ -241,9 +262,10 @@ function cinematic(value){
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',value);
   if(value){
     window.scrollTo(0,0);
+    CTSPlayer.close();
     endObservatory=window.observatory({en,theme,worlds,change:changeWorld,exit:()=>cinematic(false)});
   }else{endObservatory?.();endObservatory=null}
-  b.focus({preventScroll:true});
+  soundUI();b.focus({preventScroll:true});
 }
 function portal(point){
   clearTimeout(ringTimer);
@@ -271,6 +293,10 @@ function navigate(force=false,keep=false){
   if(changed||force){
     cleanup?.();route=next;body.dataset.route=route;
     main.innerHTML=p?(p===game?rainHTML(p,en):dossierHTML(p,en)):home();
+    if(p){
+      const anchor=$(p===game?'#rp-log':'.dx-about');
+      anchor.insertAdjacentHTML('afterend',projectRoadmap(p,en));
+    }
     if(p===game&&game){
       const label=t('Muzyka i deszcz','Music and rain');
       $('.rp-hero').insertAdjacentHTML('beforeend','<div class="sceneTools" style="top:22px;bottom:auto">'+btn('sound',label,'muted')+'</div>');
@@ -278,7 +304,7 @@ function navigate(force=false,keep=false){
     $$('.notes details').forEach((el,i)=>el.open=!!opened[i]);
     cleanup=p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
     document.title=(p?p.name+' • ':'')+cfg.brand;
-    if(changed&&sound)audio()
+    if(changed&&sound)audio();
     soundUI();
     if(changed&&!quiet)main.animate([{opacity:.32},{opacity:1}],{duration:390});
   }
@@ -304,9 +330,9 @@ function lightName(){
 }
 function worldDock(){
   return `<div class="worldDock" role="group" aria-label="${t('Odkryj światy','Explore worlds')}">
-  ${ids.map(id=>`<button type="button" class="worldKey" aria-pressed="${theme===id}" data-world="${id}" aria-label="${worlds[id].name}" title="${worlds[id].name}"><img alt="" src="thumb-${id}.webp" width="46" height="46"></button>`).join('')}
-  <button type="button" data-action="tour" class="tour" ${quiet?'hidden':''}></button>
-  <span class="worldName" aria-live="polite"></span></div>`;
+  ${ids.map(id=>`<button type="button" class="worldKey" aria-pressed="${theme===id}" data-world="${id}" aria-label="${worlds[id].name}" title="${worlds[id].name}"><img alt="" src="${esc(worlds[id].thumb||'thumb-'+id+'.webp')}" width="46" height="46"></button>`).join('')}
+  <span class="worldName" aria-live="polite"></span>
+  <button type="button" data-action="tour" class="tour"></button></div>`;
 }
 function updateDock(){
   const dock=$('.worldDock');if(!dock)return;
@@ -316,17 +342,24 @@ function updateDock(){
   toggle.setAttribute('aria-label',toggle.title);
   toggle.setAttribute('aria-pressed',String(touring));
   toggle.innerHTML=touring?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
+  toggle.insertAdjacentHTML('beforeend',`<span class="full">${touring?t('Zatrzymaj','Stop tour'):t('Pokaz światów','World tour')}</span><span class="brief">${touring?'Stop':t('Pokaz','Tour')}</span>`);
   dock.querySelector('.worldName').textContent=worlds[theme].name;
 }
+let progressAnim;
 function stopTour(){
   if(!touring)return;
-  clearTimeout(tourTimer);touring=false;remaining=0;tourVersion++;
+  progressAnim?.cancel();clearTimeout(tourTimer);touring=false;remaining=0;tourVersion++;
   updateDock();
 }
 function scheduleTour(ms){
   clearTimeout(tourTimer);remaining=ms;
   if(!touring||document.hidden)return;
   deadline=performance.now()+ms;
+  if(progressAnim?.playState==='paused')progressAnim.play();
+  else{
+    progressAnim?.cancel();
+    progressAnim=$('.tour')?.animate([{'--sweep':'0%'},{'--sweep':'100%'}],{duration:ms,fill:'forwards'});
+  }
   tourTimer=setTimeout(async()=>{
     remaining=0;
     if(document.hidden||scrollY>5||cinema||route!=='home'||$('dialog[open]'))return stopTour();
@@ -335,13 +368,13 @@ function scheduleTour(ms){
     await changeWorld(next,true);
     if(version!==tourVersion)return;
     if(++tourIndex>=ids.length||next!==theme)stopTour();
-    else scheduleTour(16660);
+    else scheduleTour(cfg.tour.step);
   },ms);
 }
 function beginTour(first=false){
-  if(quiet||cinema||switching||route!=='home')return;
+  if(cinema||switching||route!=='home')return;
   touring=true;tourIndex=0;tourVersion++;
-  scheduleTour(first?20000:600);
+  scheduleTour(first?cfg.tour.first:1100);
   updateDock();
 }
 function startDock(){
@@ -366,11 +399,11 @@ function startDock(){
   },{signal:ctrl.signal});
   document.addEventListener('visibilitychange',()=>{
     if(!touring||!remaining)return;
-    if(document.hidden){clearTimeout(tourTimer);remaining=Math.max(200,deadline-performance.now())}
+    if(document.hidden){progressAnim?.pause();clearTimeout(tourTimer);remaining=Math.max(200,deadline-performance.now())}
     else scheduleTour(remaining);
   },options);
   window.addEventListener('scroll',()=>{if(scrollY>5)stopTour()},options);
-  const first=!pref('universe:tour')&&!saved&&!quiet&&(!location.hash||location.hash==='#home');
+  const first=!pref('universe:tour')&&autoWorld&&!quiet&&(!location.hash||location.hash==='#home');
   if(first){
     pref('universe:tour','seen');dock.classList.add('discover');
     beginTour(true);
@@ -380,7 +413,11 @@ function startDock(){
 }
 async function changeWorld(key,automatic=false){
   if(!Object.hasOwn(worlds,key))return;
-  if(!automatic){stopTour();settings.close();pref('universe:tour','seen')}
+  if(!automatic){
+    stopTour();settings.close();pref('universe:tour','seen');
+    autoWorld=false;
+    if(theme!==key&&!quiet&&matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(9);
+  }
   if(switching){if(!automatic)requested=key;return}
   if(theme===key){if(!automatic)pref('appearance:v2',key);return}
   const version=tourVersion;
@@ -418,12 +455,13 @@ function sceneTransition(from,to,reverse){
   const outer=frame({left:0,top:head.offsetHeight,width:innerWidth,height:innerHeight-head.offsetHeight},.94);
   const small=frame(reverse?to:from,1);
   document.body.append(el);
-  const sequence=[small,{...outer,offset:reverse?.28:.72},{...outer,opacity:0}];
-  transit=el.animate(reverse?sequence.reverse():sequence,{duration:550,easing:'cubic-bezier(.25,.68,.26,1)'});
+  const sequence=[small,{...outer,offset:reverse?.32:.68},{...outer,opacity:0,transform:'scale(1.055)'}];
+  transit=el.animate(reverse?sequence.reverse():sequence,{duration:690,easing:'cubic-bezier(.25,.68,.26,1)'});
   transit.finished.catch(()=>{}).finally(()=>el.remove());
 }
 function bounds(el){
   if(!el)return;
+  el=el.querySelector('.poster')||el;
   const r=el.getBoundingClientRect();
   if(r.bottom<head.offsetHeight||r.top>innerHeight)return;
   return {top:r.top,left:r.left,width:r.width,height:r.height,src:el.querySelector('img')?.src};
@@ -434,38 +472,106 @@ function scrollState(){
   if(!home||cinema||quiet||body.dataset.quality==='eco')return;
   const f=Math.min(1,Math.max(0,scrollY/home.clientHeight));
   home.style.setProperty('--progress',f);
+  for(const area of [$('.collection'),$('#journal')]){
+    const r=area.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight)area.style.setProperty('--drift',Math.round((r.top-innerHeight)/(innerHeight+r.height)*58)+'px');
+  }
 }
 let scrollFrame=0;
 function track(){
   if(scrollFrame)return;
   scrollFrame=requestAnimationFrame(()=>{
     scrollFrame=0;scrollState();
-    let active='projects';
+    let active=route==='home'?'home':'projects';
     const y=head.offsetHeight+innerHeight*.28;
     if(scrollY+innerHeight>=html.scrollHeight-4)active='contact';
-    else for(const id of ['studio','journal','contact']){
+    else for(const id of ['projects','production','studio','journal','contact']){
       if(document.getElementById(id)?.getBoundingClientRect().top<=y)active=id;
     }
+    const ratio=scrollY/Math.max(1,html.scrollHeight-innerHeight);
+    head.style.setProperty('--read',Math.min(1,Math.max(0,ratio)));
+    const rail=$('.chapterRail');
+    if(rail){
+      rail.inert=cinema||scrollY<90;
+      rail.classList.toggle('visible',!rail.inert);
+      for(const a of rail.children){
+        if(a.hash==='#'+active)a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      }
+    }
+    if(active==='production')active='projects';
     for(const a of $$('#nav a')){
       if(a.hash==='#'+active)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     }
-    head.classList.toggle('scrolled',scrollY>60);
-    quickMute();
+    const floating=route==='home'&&scrollY<75;
+    head.classList.toggle('scrolled',!floating);
+    head.classList.toggle('floating',floating);
+
   });
 }
 window.addEventListener('scroll',track,{passive:true});
 window.addEventListener('resize',track);
-function skip(){clearTimeout(introTimer);if(intro.open)intro.close()}
-function opening(){
-  intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span><p>${esc(cfg.brand)}</p></div><button type="button">${t('Pomiń','Skip')} ${icon('up')}</button>`;
-  intro.showModal();if(sound)ambience.logo();introTimer=setTimeout(skip,quiet?900:1840);pref('intro2','1',true);
+function skip(){
+  clearTimeout(introTimer);
+  if(intro.open){
+    intro.close();
+    if(ambience.blocked||!sound)CTSPlayer.suggest();
+  }
 }
+function opening(){
+  const ask=pref('music')===null;
+  intro.classList.toggle('aud-invite',ask);
+  intro.classList.remove('aud-hold');
+  intro.style.setProperty('--intro-view','url("'+panorama(theme)+'")');
+  intro.setAttribute('aria-label',cfg.brand);
+  intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span><p>${esc(cfg.brand)}</p>
+    ${ask?`<div class="aud-choice">
+      <small>${t('Najlepiej w słuchawkach','Best with headphones')}</small>
+      <button type="button" data-intro="on">${icon('audio')} ${t('Wejdź z muzyką','Enter with music')}</button>
+      <button type="button" data-intro="off">${t('Kontynuuj bez dźwięku','Continue without sound')}</button>
+      </div>`:''}</div><button type="button">${t('Pomiń','Skip')} ${icon('up')}</button>`;
+  intro.showModal();if(sound)ambience.logo();
+  introTimer=setTimeout(skip,ask?5700:quiet?900:1840);pref('intro2','1',true);
+}
+intro.onkeydown=e=>{
+  if(e.key==='Tab'&&intro.classList.contains('aud-invite')){
+    clearTimeout(introTimer);intro.classList.add('aud-hold');
+  }
+};
 function menu(open){
   head.classList.toggle('expanded',open);
   $('#menu').setAttribute('aria-expanded',open);
   $('#menu').innerHTML=icon(open?'close':'menu');
+  if(open){
+    stopTour();
+    $('#nav a').focus({preventScroll:true});
+  }
 }
+document.addEventListener('focusin',e=>{
+  if(head.classList.contains('expanded')&&!head.contains(e.target))menu(false);
+});
+// Preserve the native pointer. Only draw a thin light around interactive art.
+const pointerLight=document.createElement('i');
+pointerLight.className='pointerLight';
+pointerLight.setAttribute('aria-hidden','true');
+body.append(pointerLight);
+let litTarget;
+function clearLight(){
+  litTarget=null;
+  pointerLight.classList.remove('lit');
+}
+document.addEventListener('pointermove',ev=>{
+  if(ev.pointerType!=='mouse'||quiet||cinema||body.dataset.quality==='eco')return clearLight();
+  const el=ev.target.closest('.poster,.flag,.end-gate,.vista .portal');
+  if(!el){if(litTarget)clearLight();return}
+  pointerLight.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0)';
+  if(el!==litTarget){litTarget=el;pointerLight.classList.add('lit')}
+},{passive:true});
+document.addEventListener('pointerleave',clearLight);
+document.addEventListener('pointerdown',clearLight);
+window.addEventListener('scroll',clearLight,{passive:true});
+window.addEventListener('blur',clearLight);
 function motionChange(){
   if(cinema)cinematic(false);
   quiet=motion.matches||pref('motion')==='off';
@@ -474,7 +580,7 @@ function motionChange(){
 document.addEventListener('click',event=>{
   if(event.target===settings||event.target===vault){event.target.close();return}
   const b=event.target.closest('button,a');
-  if(!b){if(head.classList.contains('expanded')&&!head.contains(event.target))menu(false);return}
+  if(!b){if(head.classList.contains('expanded'))menu(false);return}
   const d=b.dataset;
   if(d.action!=='menu'&&head.classList.contains('expanded'))menu(false);
   if(d.skin||d.world){changeWorld(d.skin||d.world);return}
@@ -484,13 +590,26 @@ document.addEventListener('click',event=>{
   }
   if(b.matches('a[href^="#"]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
     event.preventDefault();
+    if(b.closest('#nav,.chapterRail')&&route==='home')document.getElementById(b.hash.slice(1))?.setAttribute('tabindex','-1');
     if(location.hash!==b.hash){
       if(route==='home'&&projects.some(p=>b.hash==='#'+p.id))history.replaceState({restore:true},'');
       history.pushState(null,'',b.hash);
     }
-    navigate();return;
+    navigate();
+    if(b.closest('#nav,.chapterRail'))document.getElementById(b.hash.slice(1))?.focus({preventScroll:true});
+    return;
   }
   switch(d.action){
+    case 'automatic':
+      autoWorld=!autoWorld;
+      pref('appearance:v2',autoWorld?'auto':theme);
+      b.setAttribute('aria-pressed',String(autoWorld));
+      if(autoWorld){
+        lastHourWorld=localWorld();
+        settings.close();
+        changeWorld(lastHourWorld,true);
+      }
+      break;
     case 'menu':menu(!head.classList.contains('expanded'));break;
     case 'settings':showSettings();break;
     case 'close':b.closest('dialog')?.close();break;
@@ -499,17 +618,21 @@ document.addEventListener('click',event=>{
     case 'intro':opening();break;
     case 'motion':pref('motion',quiet?'on':'off');motionChange();break;
     case 'sound':
-      sound=ambience.blocked||!sound;
-      if(sound&&!volume){
-        volume=15;pref('volume',15);ambience.volume(.15);
-        if($('#volume')){$('#volume').value=15;$('#settings output').value='15%'}
-      }
-      audio();break;
+      if(b.classList.contains('quickSound')){
+        if(!sound||ambience.blocked)musicChoice(true);
+        CTSPlayer.toggle(b);
+      }else musicChoice(ambience.blocked||!sound);
+      break;
     case 'cinema':cinematic(!cinema);break;
     case 'top':scrollTo({top:0,behavior:quiet?'instant':'smooth'});break;
   }
 });
-intro.onclick=skip;intro.onwheel=skip;intro.ontouchmove=skip;
+intro.onclick=e=>{
+  const choice=e.target.closest('button')?.dataset.intro;
+  if(choice)musicChoice(choice==='on');
+  skip();
+};
+intro.onwheel=skip;intro.ontouchmove=skip;
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('dialog[open]')){
     if(cinema)cinematic(false);
@@ -521,7 +644,12 @@ history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();settings.close();vault.close();menu(false);navigate()});
 apply();chrome();navigate();
 if(cfg.intro&&!quiet&&!pref('intro2',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
+else if(!sound)CTSPlayer.suggest();
 function tick(){
+  if(autoWorld&&!touring&&!switching&&!cinema&&!document.hidden&&!$('dialog[open]')&&localWorld()!==lastHourWorld){
+    lastHourWorld=localWorld();
+    changeWorld(lastHourWorld,true);
+  }
   if(lightFor(theme)!==body.dataset.light){apply();refreshScene?.()}
   if(settings.open)updateWallpaper();
 }

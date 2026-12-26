@@ -1,0 +1,42 @@
+/* A compact meter doubles as the entrance to the soundtrack controls. */
+#mast .quickSound{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.55em;width:auto;min-width:30px;color:inherit;font-size:.92em;letter-spacing:-.03em;white-space:nowrap;transition:opacity .2s}
+#mast .quickSound:hover{opacity:.79}
+.aud-eq{width:24px;height:20px;flex:none}
+.aud-label{white-space:nowrap}
+@media(max-width:1020px){.quickSound .aud-label{display:none}}
+#aud-panel,.aud-hint{position:fixed;z-index:90;color:white;background:linear-gradient(130deg,#171820e3,#0b0c11ee);box-shadow:0 12px 45px #0003,inset 0 0 0 1px #fff3;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-radius:20px}
+#aud-panel{width:min(310px,100vw - 20px);padding:16px 14px 6px;max-height:calc(100dvh - var(--header) - 16px);overflow-y:auto;animation:open .24s both}
+#aud-panel button{display:grid;place-items:center;flex:none;width:40px;height:42px}
+#aud-panel button:hover{opacity:.75}
+#aud-panel button svg{width:18px}
+.aud-meta{display:flex;align-items:center;gap:12px;padding-left:4px;margin-bottom:5px}
+.aud-meta img{width:42px;height:42px;object-fit:cover;object-position:85% center;border-radius:50%;box-shadow:0 0 0 1px #fff5}
+.aud-meta small,.aud-meta strong{display:block}
+.aud-meta small{opacity:.72;font-size:12px}
+.aud-meta strong{font-size:15px;line-height:1.13;letter-spacing:-.035em;margin-top:3px}
+.aud-close{margin-left:auto}
+#aud-panel output{padding-right:5px}
+#aud-panel input{accent-color:#fff}
+.aud-info:not(:empty){display:block;font-size:13px;margin:0 0 9px 10px}
+.aud-hint{padding:4px 11px;font-size:12px;animation:aud-hint 4.1s both}
+@keyframes aud-hint{0%,100%{opacity:0;transform:translateY(-8px)}10%,85%{opacity:1;transform:none}}
+#intro.aud-invite[open]{animation:aud-enter 5.7s both;isolation:isolate;overflow:auto;background:#030406}
+#intro.aud-invite:before{content:'';position:absolute;inset:0;background:linear-gradient(#05070bec,#060812ce,#05070bf5),var(--intro-view) center center/cover;z-index:-1;animation:open 2s .3s both}
+#intro.aud-invite:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent 0%,var(--accent) 95%,#fff);animation:aud-line 5.7s linear both;transform-origin:left}
+#intro.aud-invite.aud-hold,#intro.aud-invite.aud-hold:after{animation:none}
+#intro .aud-choice{display:grid;justify-items:center;margin-top:clamp(35px,8vh,120px);font-size:clamp(15px,1.08vw,24px)}
+#intro .aud-choice small{font-size:.92em;color:#e3e1dd;margin-bottom:1.1em}
+#intro .aud-choice button{position:static;justify-content:center;padding:.88em 1.65em;min-height:44px;border-radius:50px;transition:transform .28s}
+#intro .aud-choice button:hover{transform:translateY(-2px)}
+#intro .aud-choice [data-intro=on]{color:#111316;background:#fff;box-shadow:0 0 40px color-mix(in srgb,var(--accent) 17%,transparent);font-weight:700}
+#intro .aud-choice [data-intro=on]:focus-visible{outline-color:white}
+#intro .aud-choice [data-intro=off]{font-size:.92em;padding-inline:.6em;margin-top:.32em;color:#fff}
+#intro .aud-choice [data-intro=off]:hover{text-decoration:underline;text-underline-offset:.35em}
+@keyframes aud-enter{0%,93%{opacity:1}100%{opacity:0}}
+@keyframes aud-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-height:520px){
+  #intro.aud-invite .brand{font-size:17dvh}
+  #intro .aud-choice{margin-top:5dvh;font-size:14px}
+  #intro .aud-choice small{margin-bottom:8px}
+  #intro.aud-invite>button{font-size:13px;right:4px;bottom:1px}
+}

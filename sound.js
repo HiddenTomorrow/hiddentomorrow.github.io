@@ -2,10 +2,20 @@
 window.ambience = (() => {
   let cx, master, current, chime, generation=0, enabled=false, level=.15, pending;
   const buffers=new Map();
+  let meter, suspendTimer, depth=1;
+  function levelTo(target, seconds) {
+    if(!master)return;
+    const gain=master.gain, now=cx.currentTime;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(gain.value,now);
+    gain.linearRampToValueAtTime(target,now+seconds);
+  }
   function open(){
     if(!cx){
       cx=new (window.AudioContext||window.webkitAudioContext)();
-      master=cx.createGain();master.gain.value=level;master.connect(cx.destination);
+      master=cx.createGain();master.gain.value=document.hidden?0:level*depth;
+      meter=cx.createAnalyser();meter.fftSize=1024;
+      master.connect(meter);meter.connect(cx.destination);
       cx.onstatechange=()=>window.dispatchEvent(new Event('cts-audio'));
     }
     if(cx.state!=='running'&&!document.hidden)cx.resume().catch(()=>{});
@@ -23,7 +33,11 @@ window.ambience = (() => {
   }
   function volume(v){
     level=Math.min(1,Math.max(0,v));
-    if(master)master.gain.setTargetAtTime(level,cx.currentTime,.025);
+    if(!document.hidden)levelTo(level*depth,.055);
+  }
+  function focus(value) {
+    depth=value;
+    if(!document.hidden)levelTo(level*depth,.75);
   }
   function fade(out,seconds){
     if(!out)return;
@@ -35,7 +49,7 @@ window.ambience = (() => {
   }
   function stop(){
     ++generation;enabled=false;pending=null;
-    fade(current,.07);current=null;
+    fade(current,.17);current=null;
     if(chime){chime.stop();chime=null}
   }
   // An extra layer of stereo droplets belongs only to Warsaw.
@@ -132,10 +146,17 @@ window.ambience = (() => {
   }
   document.addEventListener('visibilitychange',()=>{
     if(!cx)return;
-    if(document.hidden)cx.suspend().catch(()=>{});else resume();
+    clearTimeout(suspendTimer);
+    if(document.hidden){
+      levelTo(0,.27);
+      suspendTimer=setTimeout(()=>{if(document.hidden)cx.suspend().catch(()=>{})},315);
+    }else{
+      levelTo(level*depth,.78);
+      resume();
+    }
   });
   document.addEventListener('click',ev=>{
     if(!ev.target.closest('[data-action="sound"]'))resume();
   },true);
-  return {play,stop,logo,volume,get blocked(){return enabled&&cx?.state!=='running'&&!document.hidden}};
+  return {play,stop,logo,volume,focus,get meter(){return meter},get blocked(){return enabled&&cx?.state!=='running'&&!document.hidden}};
 })();

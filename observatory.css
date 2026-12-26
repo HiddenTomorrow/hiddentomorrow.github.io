@@ -1,4 +1,5 @@
-/* The existing exit and speaker buttons stay available at the top right. */
+/* Keep the right-hand navigation out of the picture, even on wide layouts. */
+body.cinema #mast #nav{visibility:hidden}
 html:has(body.cinema){overflow:hidden}
 body.cinema #home{height:100vh;height:100dvh;--obs-x:max(18px,3vw,env(safe-area-inset-left),env(safe-area-inset-right));--obs-y:max(18px,3vw,env(safe-area-inset-top))}
 body.cinema #home .sceneTools{position:absolute;right:var(--obs-x);top:var(--obs-y);bottom:auto;z-index:5;opacity:1}
@@ -47,4 +48,53 @@ body[data-theme=genesis]:not([data-light=night]) :is(.obs-face,.obs-id){color:#1
   .obs-name{font-size:11px;width:68px}
   .obs-dock label{width:63px;font-size:12px}
   .obs-dock button{min-width:36px;height:40px}
+}
+/* Playback controls share the header's source and level, while pause holds the scene. */
+body.cinema .obs-player{padding:9px 16px 9px 12px;border-radius:48px;display:flex;gap:12px;min-height:68px;background:linear-gradient(100deg,#181921bd,#10101798);backdrop-filter:blur(22px) saturate(.7);-webkit-backdrop-filter:blur(22px) saturate(.7);box-shadow:0 12px 32px #0002}
+.obs-cues,.obs-audio{display:flex;align-items:center}
+.obs-cover{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:85% center;border:1px solid #fff9}
+.obs-titles{width:clamp(142px,10.6vw,260px);text-align:left;overflow-wrap:anywhere}
+.obs-titles .obs-name,.obs-track{display:block;width:auto;text-align:left}
+.obs-titles .obs-name{font-size:clamp(15px,1vw,22px)}
+.obs-track{color:#fffd;font-size:clamp(12px,.85vw,18px);margin-top:.18em}
+body.cinema .obs-player .aud-eq{width:clamp(100px,12vw,250px);height:auto;color:#fffd}
+.obs-audio input{width:clamp(82px,7vw,165px);accent-color:white;margin:0;cursor:pointer;height:44px}
+.obs-player [data-obs=play][aria-pressed]{border:1px solid #fff7;border-radius:50%;color:white;background:#ffffff1a}
+.obs-player [data-obs=play] svg{stroke-width:2.6px}
+.obs-player [data-obs=play][aria-pressed=false] svg{fill:white}
+.obs-audio [data-speaker][aria-pressed]{color:white;background:transparent}
+body.cinema .obs-dock .obs-audio button:hover{background:#ffffff35}
+body.cinema .obs-dock .obs-audio button:focus-visible,body.cinema .obs-audio input:focus-visible{outline:2px solid white;outline-offset:1px}
+.obs-player + .obs-row{position:absolute;bottom:calc(100% + 13px);padding:3px 6px;background:#0b0d127d;border-color:#fff3}
+@media(min-width:721px){
+  .obs-player + .obs-row{bottom:calc(100dvh - var(--obs-y) - max(24px,3vw,env(safe-area-inset-bottom)) - 48px);right:60px;padding:0 3px}
+}
+@media(max-width:770px){
+  body.cinema .obs-player .aud-eq{display:none}
+}
+@media(max-width:575px){
+  .obs-dock{flex-direction:column}
+  body.cinema .obs-player{width:min(384px,100%);display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:'album title cues' 'wave wave level';gap:4px 8px;padding:10px 12px 5px;border-radius:26px}
+  .obs-player .obs-cover{grid-area:album;width:42px;height:42px}
+  .obs-player .obs-titles{grid-area:title;width:auto}
+  .obs-player .obs-name{font-size:14px}
+  .obs-track{font-size:11px}
+  .obs-player .obs-cues{grid-area:cues}
+  body.cinema .obs-player .aud-eq{display:block;grid-area:wave;width:90%;height:28px;max-width:145px;margin-left:6px}
+  .obs-audio{grid-area:level}
+  .obs-audio input{width:86px}
+  .obs-player + .obs-row{width:200px;display:flex;justify-content:center;position:absolute;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:370px){
+  .obs-player .obs-cover{display:none}
+  body.cinema .obs-player{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'title cues' 'wave level'}
+}
+@media(max-height:460px){
+  body.cinema .obs-player{padding-block:3px}
+  body.cinema .obs-dock{bottom:max(10px,env(safe-area-inset-bottom))}
+  .obs-player + .obs-row{top:calc(-100dvh + var(--obs-y) + max(10px,env(safe-area-inset-bottom)) + 100%);bottom:auto;left:auto;right:60px;transform:none;padding:0 5px}
+}
+@media(max-height:460px) and (max-width:500px){
+  .obs-id{display:none}
+  .obs-player + .obs-row{right:auto;left:10px;justify-content:space-around}
 }
