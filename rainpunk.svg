@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="173" class="word" viewBox="0 0 762 173" aria-label="RAINPUNK 2091" role="img"><defs>
+<path id="letterN" d="M0 0H27L66 59V0H91V100H65L25 40V100H0Z"/>
+<g id="rainword" fill-rule="evenodd">
+<g fill="#f3f8fa"><path d="M0 0H77L93 16V52L77 66H70L93 100H61L40 67H28V100H0V44H65V23H0Z"/><path transform="translate(98)" d="M0 100V17L17 0H78L94 17V100H66V68H35L44 46H66V23H28V100Z"/><path transform="translate(201)" d="M0 0H28V100H0Z"/><use href="#letterN" x="238"/></g>
+<g fill="#ff255e"><path transform="translate(340)" d="M0 0H76L92 16V53L75 70H29V100H0V46H64V23H0Z"/><path transform="translate(440)" d="M0 0H28V76H64V0H92V83L75 100H16L0 84Z"/><use href="#letterN" x="541"/><path transform="translate(641)" d="M0 0H28V38H38L63 0H96L60 49L96 100H62L38 62H28V100H0Z"/></g></g>
+<clipPath id="cut"><path d="M-10 -2H750V38H-10ZM-10 41H750V76H-10ZM-10 78H750V104H-10Z"/></clipPath><clipPath id="cut2"><path d="M-10 38H750V41H-10ZM-10 76H750V78H-10Z"/></clipPath></defs>
+<g transform="translate(20 5) skewX(-10)"><g clip-path="url(#cut)"><use href="#rainword"/></g><g clip-path="url(#cut2)" transform="translate(-6)"><use href="#rainword"/></g>
+<path fill="#00f0ff" d="M-7 75H35V77H-7ZM199 101H232V103H199ZM270 -3H320V-1H270ZM510 37H533V40H510Z"/><path fill="#ff2a62" d="M70 101H116V103H70ZM306 69H376V71H306ZM604 103H697V105H604ZM714 39H741V41H714Z"/></g><text class="year13" textLength="195" lengthAdjust="spacingAndGlyphs" x="540" y="163" fill="#ffffff" font-family="JetBrains,monospace" font-size="54" letter-spacing="9" font-style="italic" font-weight="700">2091</text></svg>
