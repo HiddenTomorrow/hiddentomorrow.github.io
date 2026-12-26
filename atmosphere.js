@@ -127,11 +127,14 @@ window.atmosphere = function atmosphere(canvas, theme, coords) {
   }
   function calf(x,y,r) {
     // A slow pass under the adult. Stay in the open water above the type on tablets.
-    const u=fract(.34+t/21);
-    const portrait=w/h<1.17, narrow=!portrait && w/h<1.82;
-    const cx=narrow ? w*(.32-.42*u) : x-r*(portrait ? 1.13+1.78*u : 1.24+2.55*u);
-    const cy=narrow ? h*(.238-.16*u) : y-r*(.272+.858*u-.13*sin(PI*u));
-    const span=r*(narrow?.59:portrait?.76:.91);
+    const u=fract(.27+t/19);
+    const portrait=r/h<.25, cinema=document.body.classList.contains('cinema');
+    const narrow=!portrait && !cinema && w/h<1.82;
+    const from=x-r*(portrait ? .97 : 1.24);
+    const to=portrait ? max(-r*.36,x-r*3.35) : max(cinema ? -r*.46 : w*.444,x-r*3.78);
+    const cx=narrow ? w*(.32-.42*u) : from+(to-from)*u;
+    const cy=narrow ? h*(.202-.16*u) : y-r*(.272+.858*u-.09*sin(PI*u));
+    const span=r*(narrow ? .59 : portrait ? .76 : .91);
     if(cx < -span || cx>w+span) return;
     const shine=sin(PI*u);
     const strength=fade(u*6)*fade((1-u)*4);
@@ -164,12 +167,12 @@ window.atmosphere = function atmosphere(canvas, theme, coords) {
     }
     fin(1);
     ctx.fillStyle='#001923';
-    M(.864,0);
     for (const side of [1,-1]) {
+      M(.864,0);
       C([.867,-.009,.095*side],[.951,-.012,.154*side],[1,.013,.21*side]);
       C([.961,.018,.137*side],[.958,.014,.052*side],[.936,.009,0]);
+      ctx.fill();
     }
-    ctx.fill();
     M(0,-.013);
     C([.005,-.045],[.11,-.06],[.188,-.08]);
     C([.29,-.093],[.445,-.084],[.548,-.064]);
