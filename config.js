@@ -28,9 +28,12 @@ window.CTS = {
 window.CTS.worlds = {
   genesis: {name:'Genesis', center:[.71,.48,.40], color:'#b77b22', sky:'#f7eee2'},
   singularity: {name:'Singularity', center:[.773,.477,.295], color:'#ff8743', sky:'#060505'},
-  ocean: {name:'Deep Ocean', center:[.763,.556,.30], color:'#50e5f7', sky:'#02141f'}
+  ocean: {name:'Deep Ocean', center:[.763,.556,.30], color:'#50e5f7', sky:'#02141f'},
+  eclipse: {name:'Eclipse', center:[.7225,.44,.368], portrait:[.498,.37,.158], color:'#ebbf95', sky:'#06080e'}
 };
 window.CTS.notes = [
+  {date:'2026-12-26',title:['Biurko z widokiem na Warszawę','A desk overlooking Warsaw'],category:'CTS 2.2 · Living Universe',link:'studio',
+   body:['W Rainpunku można wyjść na balkon i spojrzeć na miasto oczami Nery. Tym razem usiadłem po drugiej stronie ulicy. Na moim biurku stoi pierścień CTS, a w terminalu schowałem kilka wspomnień z pracy nad studiem. Spróbuj wpisać ARCHIVE.','In Rainpunk you can step out onto the balcony and see the city through Nera’s eyes. This time I took a seat across the street. The CTS ring sits on my desk, and I tucked a few memories of building the studio inside the terminal. Try typing ARCHIVE.']},
   {date:'2026-12-26', title:['Genesis po zmroku','Genesis after dark'],category:'CTS 2.1 · Living Cinema',link:'home',
   body:['Kiedy słońce znika pod chmurami, w oknach po drugiej stronie mostu zapalają się światła. W menu Genesis wybierz „Noc” i dotknij ikony pełnego ekranu. W CTS Observatory możesz zostać tu na dłużej albo co kilka minut przenosić się do innego świata. Każdy ma swoją muzykę.','When the sun dips below the clouds, windows light up across the bridge. Choose Night in the Genesis menu and tap the fullscreen icon. In CTS Observatory you can stay here as long as you like or travel to another world every few minutes. Each has its own soundtrack.']},
   {date:'2026-12-26', title:['Jeden pierścień, trzy światy','One ring, three worlds'],category:'CTS',link:'home',

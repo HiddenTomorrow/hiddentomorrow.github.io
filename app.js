@@ -18,7 +18,7 @@ let theme=Object.hasOwn(worlds,saved)?saved:cfg.theme, en=pref('lang')==='en',
     sound=pref("music")==="on", cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
 const qualities=['auto','eco','balanced','cinematic'], lighting=['classic','auto','dawn','day','dusk','night'];
 let quality=qualities.includes(pref('quality'))?pref('quality'):cfg.quality,
-    daylight=lighting.includes(pref('light'))?pref('light'):'classic',
+    daylight=lighting.includes(pref('light'))?pref('light'):(cfg.daylight?'auto':'classic'),
     volume=Math.max(0,Math.min(100,Number(pref('volume')??15))),
     refreshScene, endObservatory, backTo, transit, audioError=false;
 ambience.volume(volume/100);
@@ -33,7 +33,13 @@ function lightFor(key){
   const h=new Date().getHours();
   return h<6||h>=21?'night':h<9?'dawn':h<17?'day':'dusk';
 }
-function panorama(key){
+const ids=Object.keys(worlds);
+function narrow(){
+  const v=$('.vista');
+  return v ? v.clientWidth/v.clientHeight < (cinema?1.12:1.48) : innerWidth<=760&&innerWidth<innerHeight*1.1;
+}
+function panorama(key,portrait=narrow()){
+  if(key==='eclipse'&&portrait)return 'eclipse-m.webp';
   const light=lightFor(key);
   return ''+(['night','dusk'].includes(light)?light:key)+'.webp';
 }
@@ -75,6 +81,7 @@ function apply(){
   $('meta[name=theme-color]').content=w.sky;
   if($('#pickTheme'))$('#pickTheme span').textContent=w.name;
   body.dataset.light=lightFor(theme);
+  updateDock();
   if(!cinema)body.dataset.quality=resolvedQuality();
 }
 function home(){
@@ -89,6 +96,7 @@ function home(){
   <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
   <div class="heroCopy"><h1>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
+  ${worldDock()}
   <div class="sceneTools">${btn('sound',t('Muzyka','Music'),'muted')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
   </section>
   <section id="projects">
@@ -99,24 +107,27 @@ function home(){
   ${game?`<a class="flag" href="#rainpunk"><img src="rain.webp" alt=""><canvas aria-hidden="true"></canvas>
   <div><p class="kicker">${tr(game.status)}</p><h2>${esc(game.name)}</h2></div><span class="launch">${icon('up')}</span></a>`:''}
   </section>
-  <section id="studio"><div class="sculpt"><img loading="lazy" src="ring.webp" alt=""><canvas aria-hidden="true"></canvas><button data-action="portal" class="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
-  <div class="bio"><p class="kicker">${esc(cfg.author)} &nbsp; / &nbsp; ${t('Założyciel','Founder')}</p><h2>${t('O studiu','The studio')}<span>.</span></h2><p>${tr(cfg.about)}</p><a class="explore" href="#contact">${t('Kontakt','Contact')} ${icon('down')}</a></div></section>
+  ${apartmentHTML(en)}
   <section id="journal"><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><span class="pulse"><i></i>Studio Pulse</span></div>
   <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz','Explore')} ${icon('up')}</a></details>`).join('')}</div>
   <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji','In development'):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
 }
 function startHome(){
   const vista=$('.vista'), art=$('.sceneArt'), hit=$('.vista .portal');
-  let point, layer, ring;
+  let point, layer;
   function fit(){
     const w=vista.clientWidth,h=vista.clientHeight, mobile=!cinema&&w/h<1.48;
-    const [u,v,r]=worlds[theme].center;
-    const height=Math.max(w/2.4,h*(mobile?.615:1)),width=height*2.4;
-    const x=Math.min(0,Math.max(w-width,(cinema&&w<h?.51:mobile?.59:.723)*w-u*width));
+    const portrait=theme==='eclipse'&&narrow();
+    const [u,v,r]=portrait?worlds.eclipse.portrait:worlds[theme].center;
+    const source=panorama(theme);
+    if(art.getAttribute('src')!==source)art.src=source;
+    const ratio=portrait?1:2.4;
+    const height=Math.max(w/ratio,h*(mobile?(portrait?.68:.615):1)),width=height*ratio;
+    const x=Math.min(0,Math.max(w-width,(portrait?.50:cinema&&w<h?.51:mobile?.59:.723)*w-u*width));
     const y=mobile?h-height:(h-height)*.49;
     Object.assign(art.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
     vista.classList.toggle('portrait',mobile);
-    point={x:x+u*width,y:y+v*height,r:r*height};
+    point={x:x+u*width,y:y+v*height,r:r*height,mobile:portrait};
     Object.assign(hit.style,{left:point.x+'px',top:point.y+'px',width:point.r*1.6+'px',height:point.r*1.6+'px'});
     vista.style.transformOrigin=point.x+'px '+point.y+'px';
   }
@@ -124,20 +135,14 @@ function startHome(){
   const ro=new ResizeObserver(fit);ro.observe(vista);
   refreshScene=()=>{
     layer?.();
-    art.src=panorama(theme);
     fit();
     layer=window.atmosphere($('.vista canvas'),theme,()=>point);
   };
   refreshScene();
   const stopPosters=window.startPosters();
   const rain=game?window.atmosphere($('.flag canvas'),'rain'):null;
-  const canvas=$('.sculpt canvas');
-  function mountRing(){
-    if(ring||quiet)return;
-    try{ring=window.createRing(canvas,{color:[1,3,5].map(i=>Math.pow(parseInt(worlds[theme].color.slice(i,i+2),16)/255,1.8)),motion:.87,speed:1,scale:body.dataset.quality==='eco'?1:1.5,detail:body.dataset.quality==='cinematic',fps:body.dataset.quality==='eco'?18:30})}catch{}
-  }
-  const watch=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)mountRing()},{rootMargin:'160px'});
-  watch.observe(canvas);
+  const stopApartment=startApartment(en);
+  const stopDock=startDock();
   const hero=$('#home');
   function parallax(e){
     if(quiet||cinema||body.dataset.quality==='eco'||e.pointerType!=='mouse')return;
@@ -147,21 +152,30 @@ function startHome(){
   }
   function neutral(){vista.style.removeProperty('--shift-x');vista.style.removeProperty('--shift-y')}
   hero.addEventListener('pointermove',parallax);hero.addEventListener('pointerleave',neutral);
-  return ()=>{refreshScene=null;stopPosters();ro.disconnect();watch.disconnect();layer();rain?.();ring?.destroy()};
+  return ()=>{refreshScene=null;stopPosters();ro.disconnect();stopApartment();stopDock();layer();rain?.()};
 }
 function updateWallpaper(){
   const link=$('[data-skin=genesis]+a');
   if(!link)return;
+  const e=$('[data-skin=eclipse]+a');
+  if(e){
+    e.href=panorama('eclipse');
+    e.download='CTS-'+e.href.split('/').pop();
+  }
   link.href=panorama('genesis');
+  const current=$('[data-skin=genesis] img');
+  current.src=link.href;
+  $('#nowLight').textContent=lightName();
   link.download='CTS-'+link.href.split('/').pop();
 }
 function showSettings(){
+  stopTour();
   settings.setAttribute('aria-labelledby','themeHeading');
   settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat','Choose a world')}</h2>${btn('close',t('Zamknij','Close'),'close')}</div>
   <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${id}.webp" alt=""><strong>${w.name}</strong>${id===theme?icon('check'):''}</button>
   <a download="CTS-${id}.webp" href="${id}.webp" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
   <div class="prefRows">
-  <label for="lightSelect">Genesis · ${t('Światło','Light')}</label>
+  <label for="lightSelect">Genesis · ${t('Światło','Light')}<small id="nowLight"></small></label>
   <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i])}</option>`).join('')}</select>
   <label for="qualitySelect">${t('Jakość','Quality')}</label>
   <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto','Eco','Balanced','Cinematic'][i]}</option>`).join('')}</select>
@@ -206,7 +220,7 @@ function soundUI(){
   quickMute();
   const info=$('#audioInfo');
   if(info)info.textContent=audioError?t('Błąd odtwarzania','Playback error'):blocked?label:
-    (sound?({genesis:'Above the Clouds',singularity:'Beyond Time',ocean:'Abyss',rain:'Warsaw After Dark'})[route==='rainpunk'?'rain':theme]:t('Muzyka wyłączona','Music off'));
+    (sound?({genesis:'Above the Clouds',singularity:'Beyond Time',ocean:'Abyss',eclipse:'Umbra',rain:'Warsaw After Dark'})[route==='rainpunk'?'rain':theme]:t('Muzyka wyłączona','Music off'));
 }
 function audio(){
   pref('music',sound?'on':'off');
@@ -218,6 +232,7 @@ function audio(){
 window.addEventListener('cts-audio',soundUI);
 function cinematic(value){
   if(route!=='home')return;
+  stopTour();
   cinema=value;body.classList.toggle('cinema',value);
   [head,foot,$('#projects'),$('#studio'),$('#journal'),$('.heroCopy')].forEach(el=>el.inert=value);
   const b=$('[data-action=cinema]');
@@ -230,9 +245,8 @@ function cinematic(value){
   }else{endObservatory?.();endObservatory=null}
   b.focus({preventScroll:true});
 }
-function portal(){
+function portal(point){
   clearTimeout(ringTimer);
-  const point=route==='home'&&scrollY>innerHeight*.65?$('.sculpt .portal'):$('.vista .portal');
   if(!quiet)point?.animate([{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 38px 7px var(--accent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:540});
   if(++rings<3){ringTimer=setTimeout(()=>rings=0,2000);return}
   rings=0;
@@ -282,36 +296,120 @@ function navigate(force=false,keep=false){
   if(changed&&next==='home')backTo=null;
   track();
 }
-// Fly through the optical centre of the current artwork. The layers swap under the veil.
-async function changeWorld(key){
-  settings.close();if(theme===key||switching||!Object.hasOwn(worlds,key))return;
+// An introductory orbit leaves the owner's saved choice alone.
+let touring=false, tourTimer, tourVersion=0, tourIndex=0, remaining=0, deadline=0, requested=null;
+function lightName(){
+  const i=lighting.indexOf(lightFor('genesis'));
+  return t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i]);
+}
+function worldDock(){
+  return `<div class="worldDock" role="group" aria-label="${t('Odkryj światy','Explore worlds')}">
+  ${ids.map(id=>`<button type="button" class="worldKey" aria-pressed="${theme===id}" data-world="${id}" aria-label="${worlds[id].name}" title="${worlds[id].name}"><img alt="" src="thumb-${id}.webp" width="46" height="46"></button>`).join('')}
+  <button type="button" data-action="tour" class="tour" ${quiet?'hidden':''}></button>
+  <span class="worldName" aria-live="polite"></span></div>`;
+}
+function updateDock(){
+  const dock=$('.worldDock');if(!dock)return;
+  for(const btn of dock.querySelectorAll('[data-world]'))btn.setAttribute('aria-pressed',String(btn.dataset.world===theme));
+  const toggle=dock.querySelector('.tour');
+  toggle.title=touring?t('Zatrzymaj pokaz światów','Stop the world tour'):t('Odtwórz pokaz światów','Play the world tour');
+  toggle.setAttribute('aria-label',toggle.title);
+  toggle.setAttribute('aria-pressed',String(touring));
+  toggle.innerHTML=touring?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
+  dock.querySelector('.worldName').textContent=worlds[theme].name;
+}
+function stopTour(){
+  if(!touring)return;
+  clearTimeout(tourTimer);touring=false;remaining=0;tourVersion++;
+  updateDock();
+}
+function scheduleTour(ms){
+  clearTimeout(tourTimer);remaining=ms;
+  if(!touring||document.hidden)return;
+  deadline=performance.now()+ms;
+  tourTimer=setTimeout(async()=>{
+    remaining=0;
+    if(document.hidden||scrollY>5||cinema||route!=='home'||$('dialog[open]'))return stopTour();
+    const version=tourVersion;
+    const next=ids[(ids.indexOf(theme)+1)%ids.length];
+    await changeWorld(next,true);
+    if(version!==tourVersion)return;
+    if(++tourIndex>=ids.length||next!==theme)stopTour();
+    else scheduleTour(16660);
+  },ms);
+}
+function beginTour(first=false){
+  if(quiet||cinema||switching||route!=='home')return;
+  touring=true;tourIndex=0;tourVersion++;
+  scheduleTour(first?20000:600);
+  updateDock();
+}
+function startDock(){
+  const hero=$('#home'), dock=$('.worldDock');
+  const ctrl=new AbortController(), options={signal:ctrl.signal,passive:true};
+  let touch;
+  hero.addEventListener('touchstart',ev=>{
+    touch=ev.touches.length===1&&!ev.target.closest('a,button:not(.portal),select,.observatory')?ev.touches[0]:null;
+  },options);
+  hero.addEventListener('touchend',ev=>{
+    if(!touch)return;
+    const x=touch.clientX-ev.changedTouches[0].clientX,y=touch.clientY-ev.changedTouches[0].clientY;
+    touch=null;
+    if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.6)
+      changeWorld(ids[(ids.indexOf(theme)+Math.sign(x)+ids.length)%ids.length]);
+  },options);
+  dock.addEventListener('keydown',e=>{
+    if(!e.target.dataset.world||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+    e.preventDefault();
+    const key=ids[(ids.indexOf(e.target.dataset.world)+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length];
+    dock.querySelector('[data-world="'+key+'"]').focus({preventScroll:true});changeWorld(key);
+  },{signal:ctrl.signal});
+  document.addEventListener('visibilitychange',()=>{
+    if(!touring||!remaining)return;
+    if(document.hidden){clearTimeout(tourTimer);remaining=Math.max(200,deadline-performance.now())}
+    else scheduleTour(remaining);
+  },options);
+  window.addEventListener('scroll',()=>{if(scrollY>5)stopTour()},options);
+  const first=!pref('universe:tour')&&!saved&&!quiet&&(!location.hash||location.hash==='#home');
+  if(first){
+    pref('universe:tour','seen');dock.classList.add('discover');
+    beginTour(true);
+  }
+  updateDock();
+  return ()=>{ctrl.abort();stopTour()};
+}
+async function changeWorld(key,automatic=false){
+  if(!Object.hasOwn(worlds,key))return;
+  if(!automatic){stopTour();settings.close();pref('universe:tour','seen')}
+  if(switching){if(!automatic)requested=key;return}
+  if(theme===key){if(!automatic)pref('appearance:v2',key);return}
+  const version=tourVersion;
   switching=true;
   const mask=$('#jump');
+  let passage;
   try{
     const art=new Image();art.src=panorama(key);
     try{await art.decode()}catch{return}
+    if(automatic&&(tourVersion!==version||document.hidden))return;
     const stage=$('.vista'), animated=!quiet&&stage&&scrollY<100;
-    function zoom(el,scale){
-      const [x,y]=el.style.transformOrigin.split(' ').map(parseFloat);
-      return 'translate('+(el.clientWidth/2-x)+'px,'+(el.clientHeight/2-y)+'px) scale('+scale+')';
-    }
     const before=theme;
     if(animated){
       mask.dataset.to=key;mask.dataset.from=before;mask.dataset.light=lightFor(key);
-      mask.classList.add('jumping');
-      const fly=stage.animate([{transform:'scale(1)'},{transform:zoom(stage,4.1)}],{
-        duration:570,easing:'cubic-bezier(.68,0,.91,.39)',fill:'forwards'});
-      await fly.finished.catch(()=>{});fly.cancel();
+      passage=window.passage(mask,stage,before,key);
+      await passage.cover();
     }
-    theme=key;pref('appearance:v2',key);apply();
+    if(automatic&&tourVersion!==version)return;
+    theme=key;if(!automatic)pref('appearance:v2',key);apply();
     refreshScene?.();
     if(sound)audio();
-    if(animated&&stage.isConnected){
-      await stage.animate([{transform:zoom(stage,2.1)},{transform:'scale(1)'}],{
-        duration:755,easing:'cubic-bezier(.13,.74,.24,1)'}).finished.catch(()=>{});
-    }else if(!quiet)main.animate([{opacity:.63},{opacity:1}],{duration:380});
-  }finally{mask.classList.remove('jumping');switching=false}
+    if(animated&&stage.isConnected)await passage.reveal();
+    else if(!quiet)main.animate([{opacity:.63},{opacity:1}],{duration:380});
+  }finally{
+    passage?.destroy();switching=false;
+    if(requested){const next=requested;requested=null;changeWorld(next)}
+  }
 }
+
 function sceneTransition(from,to,reverse){
   if(quiet||body.dataset.quality==='eco'||!from||!to||!from.width||!to.width)return;
   const el=document.createElement('img');
@@ -332,6 +430,7 @@ function bounds(el){
 }
 function scrollState(){
   const home=$('#home');
+  if(scrollY>5)stopTour();
   if(!home||cinema||quiet||body.dataset.quality==='eco')return;
   const f=Math.min(1,Math.max(0,scrollY/home.clientHeight));
   home.style.setProperty('--progress',f);
@@ -378,7 +477,7 @@ document.addEventListener('click',event=>{
   if(!b){if(head.classList.contains('expanded')&&!head.contains(event.target))menu(false);return}
   const d=b.dataset;
   if(d.action!=='menu'&&head.classList.contains('expanded'))menu(false);
-  if(d.skin){changeWorld(d.skin);return}
+  if(d.skin||d.world){changeWorld(d.skin||d.world);return}
   if(d.lang){
     const next=d.lang==='en';if(next===en)return;
     en=next;pref('lang',d.lang);chrome();navigate(true,true);return;
@@ -395,7 +494,8 @@ document.addEventListener('click',event=>{
     case 'menu':menu(!head.classList.contains('expanded'));break;
     case 'settings':showSettings();break;
     case 'close':b.closest('dialog')?.close();break;
-    case 'portal':portal();break;
+    case 'portal':portal(b);break;
+    case 'tour':touring?stopTour():beginTour();break;
     case 'intro':opening();break;
     case 'motion':pref('motion',quiet?'on':'off');motionChange();break;
     case 'sound':
@@ -421,7 +521,10 @@ history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();settings.close();vault.close();menu(false);navigate()});
 apply();chrome();navigate();
 if(cfg.intro&&!quiet&&!pref('intro2',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
-setInterval(()=>{
-  if(lightFor(theme)!==body.dataset.light){apply();updateWallpaper();refreshScene?.()}
-},60000);
+function tick(){
+  if(lightFor(theme)!==body.dataset.light){apply();refreshScene?.()}
+  if(settings.open)updateWallpaper();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+setInterval(tick,30000);
 })();

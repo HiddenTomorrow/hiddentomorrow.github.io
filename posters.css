@@ -12,7 +12,13 @@
 #projects a[href="#rainpunk"] {--hue:#ff4258}
 #projects .covers>a:hover>img,#projects .flag:hover>img {transform:none}
 #projects .poster-motion {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s}
-#projects .poster-live>.poster-motion {opacity:1}
+/* Keep the title gradient above all moving fragments and the reflection. */
+#projects .covers .poster-motion {z-index:-2}
+#projects .poster-live>.poster-motion,#projects .poster-idle>.poster-motion {opacity:1}
+#projects .covers>a>.poster-motion,#projects .covers>a>img {transition:opacity .45s,scale 1.6s cubic-bezier(.15,.55,.3,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  body[data-motion=on] #projects .covers>a.poster-live>:is(img,.poster-motion){scale:1.034}
+}
 #projects .covers>a>h3,#projects .covers h3 {position:relative}
 #projects .covers h3:before {content:'';position:absolute;left:1px;bottom:-.1em;background:var(--hue);
   height:2px;width:.95em;transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.15,.55,.3,1)}

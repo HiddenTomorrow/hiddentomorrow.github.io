@@ -1,0 +1,341 @@
+/* Apartment K. The terminal is a local, fixed set of interactive stories. */
+(() => {
+  'use strict';
+  const translate = en => (pl,eng) => en ? eng : pl;
+  const html = value => String(value ?? '').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+  const icon = path => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const ne = icon('M5 19 19 5M6 5h13v13');
+  const down = icon('M12 2v19m-7-7 7 7 7-7');
+  const close = icon('M5 5l14 14m0-14L5 19');
+  const enter = icon('M20 5v10H4m5 5-5-5 5-5');
+  const author = () => html(window.CTS.author || 'Agent K');
+  const panes = (t) => ({
+    archive:t('Archiwum wspomnień','Memory archive'),
+    projects:t('Projekty studia','Studio projects'),
+    whoami:t('Proces twórczy','Creative process'),
+    future:t('Sygnał z przyszłości','Signal from the future'),
+    help:t('Wpisz polecenie lub wybierz je z listy.','Type a command or choose one from the list.'),
+    warsaw:t('Pierwsza Warszawa','The first Warsaw'),
+    origins:t('Narodziny CTS','The birth of CTS'),
+    eclipse:'Eclipse'
+  });
+  const commands = ['archive','projects','whoami','rainpunk','city','future','exit'];
+  const commandButton = (id,label=id) => `<button type="button" data-apt-cmd="${id}">${label}</button>`;
+  window.apartmentHTML = function apartmentHTML(en){
+    const t = translate(en), process = panes(t).whoami;
+    const terminal = t('Otwórz terminal','Open terminal');
+    const city = t('Zobacz panoramę Warszawy','View the Warsaw skyline');
+    const dismiss = t('Zamknij','Close');
+    return `<section class="apt" id="studio" aria-labelledby="apt-title">
+      <div class="apt-wall">
+        <picture><source media="(max-width:760px)" srcset="apartment-m.webp">
+        <img loading="lazy" decoding="async" draggable="false" alt="${t('Agent K przy biurku z widokiem na nocną Warszawę','Agent K at his desk overlooking Warsaw at night')}" src="apartment.webp"></picture>
+        <canvas aria-hidden="true"></canvas>
+        <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
+        <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
+        <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="Hologram · ${process}" aria-haspopup="dialog" title="${process}"></button>
+        <button type="button" class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button>
+      </div>
+      <div class="apt-copy">
+        <p class="apt-over">${t('Za kulisami CTS','Behind the scenes at CTS')}</p>
+        <h2 id="apt-title">${author()}<span>.</span></h2>
+        <p class="apt-role">${t('Założyciel i dyrektor kreatywny','Founder & creative director')}</p>
+        <p class="apt-intro">${t('Piszę historie, projektuję gry i buduję światy, do których chcę wracać.','I write stories, design games and build worlds I want to return to.')} <span>${t('W pracy wspierają mnie Astra i Neon.','Astra and Neon help me along the way.')}</span></p>
+        <div class="apt-actions">
+          <button type="button" data-apt-cmd="archive" aria-haspopup="dialog">${terminal} ${ne}</button>
+          <button type="button" data-apt-cmd="whoami" aria-haspopup="dialog">${process} ${down}</button>
+        </div>
+      </div>
+      <button type="button" class="apt-sound tool" data-action="sound" aria-label="${t('Muzyka','Music')}"></button>
+      <dialog id="apt-terminal" aria-labelledby="apt-name">
+        <div class="apt-screen">
+          <header><span id="apt-name" lang="en">CTS Terminal</span><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
+          <div class="apt-desktop">
+            <div class="apt-cli">
+              <p>${t('Witaj, Agencie K.','Welcome, Agent K.')}</p>
+              <div role="status" aria-atomic="true"></div>
+              <form autocomplete="off">
+                <input aria-label="${t('Polecenie terminala','Terminal command')}" placeholder="HELP" autocomplete="off" spellcheck="false" maxlength="40" autocapitalize="characters" enterkeyhint="go">
+                <button type="submit" aria-label="${t('Wykonaj polecenie','Run command')}">${enter}</button>
+              </form>
+            </div>
+            <div class="apt-panel" role="region" aria-label="${t('Zawartość terminala','Terminal results')}"></div>
+          </div>
+          <footer>${['help','archive','projects','whoami','exit'].map(k=>commandButton(k)).join('')}</footer>
+        </div>
+      </dialog>
+      <dialog id="apt-city" aria-label="${city}"><div>
+        <img alt="${t('Nocne światła nad Warszawą','Night lights over Warsaw')}" loading="lazy" src="city.webp">
+        <canvas aria-hidden="true"></canvas>
+        <div class="apt-city-label">${t('Warszawa','Warsaw')} <strong>2091</strong></div>
+        <button type="button" class="tool" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button>
+      </div></dialog>
+    </section>`;
+  };
+
+  function terminalContent(command,t,titles) {
+    const back = commandButton('archive',t('← Archiwum','← Archive'));
+    const photo = (image,alt='') => `<img src="${image}.webp" alt="${alt}">`;
+    const tile = (k,i,file) => commandButton(k,`${photo(file)}<span>0${i+1}</span> ${titles[k]}`);
+    const story = (image,body,more='') => `<article class="apt-story">${photo(image)}<p>${body}</p><div>${back} ${more}</div></article>`;
+    const links = (id,label) => `<a href="#${id}">${label} ${ne}</a>`;
+    const credit = (name,body) => `<div class="apt-credit"><strong>${name}</strong><p>${body}</p></div>`;
+    switch(command) {
+      case 'archive':
+        return `<div class="apt-memories">${tile('warsaw',0,'city')}${tile('origins',1,'horizon')}${tile('eclipse',2,'eclipse')}</div>`;
+      case 'warsaw':
+        return story('shot1',t('Warszawa, rok 2091. Z balkonu na 42. piętrze widać miasto, w którym zaginione kobiety wciąż odpisują na wiadomości. W Rainpunku to ty decydujesz, czy Nera wyjdzie tej nocy z domu.','Warsaw, 2091. From the 42nd-floor balcony, you look out on a city where missing women still reply to messages. In Rainpunk, you decide if Nera leaves home tonight.'),links('rainpunk','Rainpunk 2091'));
+      case 'origins': {
+        const events=[
+          ['2026',t('Pierwsze eksperymenty z AI','First experiments with AI')],
+          ['2026',t('Początek prac nad Rainpunk 2091','Work begins on Rainpunk 2091')],
+          ['2026',t('Powstaje Creative Technology Studio','Creative Technology Studio is born')],
+          ['2026',t('Pierwsze koncepcje JOY i NEXUS','Early concepts for JOY and NEXUS')],
+          ['2027',t('Planowana premiera Rainpunk 2091','Rainpunk 2091 planned release')],
+          ['∞',t('Dalsza historia właśnie się pisze.','The future is being written.')]
+        ];
+        return `<article class="apt-story"><figure class="apt-emblem">${photo('ring','CTS')}<canvas aria-hidden="true"></canvas></figure>
+        <p>${t('Na pierwszej stronie studia stał samotny wędrowiec przed ogromnym pierścieniem. Kiedy zmieniłem krajobraz, ten znak został ze mną.','On the first homepage, a solitary traveller stood before an enormous ring. When I changed the landscape, that symbol stayed with me.')}</p>
+        <ol class="apt-timeline">${events.map(([stamp,body])=>`<li><span>${stamp}</span>${body}</li>`).join('')}</ol>
+        <div>${back}${links('home',t('Zobacz światy','Explore worlds'))}</div></article>`;
+      }
+      case 'eclipse':
+        return story('eclipse',t('W czwartym świecie CTS pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.','In the fourth world of CTS, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.'),links('home',t('Wybierz świat','Choose a world')));
+      case 'whoami':
+        return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.','I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.'))}
+        ${credit('Astra · AI',t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.','With Astra I turn ideas into code, design visuals and shape the sound of each world.'))}
+        ${credit('Neon · AI',t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?','I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?'))}</div>`;
+      case 'future':
+        return story('cover3',t('2091. W skrzynce czeka nagranie z jutrzejszą datą. Rozpoznajesz swój głos. „Jeśli ktoś po drugiej stronie pamięta ten dzień inaczej, poproś o drugie zdjęcie”.','2091. There’s a recording in your inbox dated tomorrow. You recognise your voice. “If someone on the other side remembers this day differently, ask for the second photograph.”'),links('afterlife','AFTERLIFE'));
+      case 'projects':
+        return `<div class="apt-files">${window.CTS.projects.filter(p=>p.visible&&/^[a-z0-9-]+$/.test(p.id)).map(p=>links(p.id,html(p.name))).join('')}</div>`;
+      case 'help': {
+        const labels = {...titles,rainpunk:'Rainpunk 2091',city:t('Widok z okna','Window view'),exit:t('Zamknij','Close')};
+        return `<div class="apt-help">${commands.map(k=>commandButton(k,`<b>${k}</b> ${labels[k]}`)).join('')}</div>`;
+      }
+    }
+  }
+
+  window.startApartment = function startApartment(en) {
+    const t = translate(en), titles = panes(t);
+    const root = document.querySelector('#studio.apt');
+    const terminal = root.querySelector('#apt-terminal');
+    const city = root.querySelector('#apt-city');
+    const form = terminal.querySelector('form');
+    const input = form.querySelector('input');
+    const status = terminal.querySelector('[role=status]');
+    const panel = terminal.querySelector('.apt-panel');
+    const stopEffects = effects(root);
+    let history=[], pos=0, ring, endCity;
+    function dismissRing(){ring?.destroy();ring=null}
+    terminal.addEventListener('close',dismissRing);
+    function dismissCity(){endCity?.();endCity=null}
+    city.addEventListener('close',dismissCity);
+    function run(command) {
+      if(command==='exit') {if(city.open)city.close();else terminal.close();return}
+      if(command==='city'){
+        city.showModal();
+        endCity=window.atmosphere?.(city.querySelector('canvas'),'rain');
+        return;
+      }
+      if(command==='rainpunk'){terminal.close();document.querySelector('#projects a[href="#rainpunk"]')?.click();return}
+      if(!terminal.open)terminal.showModal();
+      const known=Object.hasOwn(titles,command);
+      const label=known?titles[command]:t('Nieznane polecenie. Wybierz z listy.','Unknown command. Choose one from the list.');
+      const key=known?command:'help';
+      dismissRing();
+      status.innerHTML=`<p>${key.toUpperCase()}</p><span>${label}</span>`;
+      panel.innerHTML=terminalContent(key,t,titles);
+      if(key==='origins'&&document.body.dataset.motion!=='off'&&document.body.dataset.quality!=='eco'){
+        try{ring=window.createRing?.(panel.querySelector('canvas'),{
+          color:[1,.025,.05],motion:.8,scale:1.55,speed:1,detail:false,fps:24
+        })}catch{ /* The static ring remains visible. */ }
+      }
+      panel.scrollTop=terminal.scrollTop=0;
+      terminal.querySelectorAll('footer button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.aptCmd===key)));
+      if(document.activeElement===document.body)terminal.querySelector('[autofocus]').focus({preventScroll:true});
+    }
+    function click(event) {
+      if(event.target===terminal||event.target===city){event.target.close();return}
+      const link=event.target.closest('a');
+      if(link&&terminal.open&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)terminal.close();
+      const button=event.target.closest('[data-apt-cmd]');
+      if(button)run(button.dataset.aptCmd);
+    }
+    function enterCommand(event) {
+      event.preventDefault();
+      const command=input.value.trim().toLowerCase().replace(/^>\s*/,'')||'help';
+      input.value='';
+      if(history.at(-1)!==command)history=[...history.slice(-15),command];
+      pos=history.length;
+      run(command);
+    }
+    function recall(event) {
+      if(!['ArrowUp','ArrowDown'].includes(event.key))return;
+      event.preventDefault();
+      pos=Math.min(history.length,Math.max(pos+(event.key==='ArrowUp'?-1:1),0));
+      input.value=history[pos]||'';
+    }
+    root.addEventListener('click',click);
+    form.addEventListener('submit',enterCommand);
+    input.addEventListener('keydown',recall);
+    function closeAll(){city.close();terminal.close()}
+    window.addEventListener('hashchange',closeAll);
+    return ()=>{
+      closeAll();
+      dismissRing();
+      dismissCity();
+      city.removeEventListener('close',dismissCity);
+      terminal.removeEventListener('close',dismissRing);
+      stopEffects();
+      window.removeEventListener('hashchange',closeAll);
+      root.removeEventListener('click',click);
+      form.removeEventListener('submit',enterCommand);
+      input.removeEventListener('keydown',recall);
+    };
+  };
+
+  // The wide and square plates have different masks for the glass, desk and screen.
+  function effects(root) {
+    const wall = root.querySelector('.apt-wall');
+    const canvas=wall.querySelector('canvas'), ctx=canvas.getContext('2d');
+    if(!ctx)return ()=>{};
+    const mobile=matchMedia('(max-width:760px)');
+    const {sin,cos,min,max,PI}=Math, tau=2*PI;
+    let seed=2091;
+    const random=()=>((seed=seed*16807%2147483647)/2147483647);
+    const drops=Array.from({length:190},()=>[random(),random(),random(),random()]);
+    const pulse=(time,start,end)=>time<start||time>end?0:sin(PI*(time-start)/(end-start))**2;
+    const sprite=document.createElement('canvas');
+    sprite.width=sprite.height=64;
+    const g=sprite.getContext('2d'), glow=g.createRadialGradient(32,32,0,32,32,32);
+    glow.addColorStop(0,'#fff');glow.addColorStop(.10,'#b8ffffcb');glow.addColorStop(.3,'#25eaff55');glow.addColorStop(1,'#16dfff00');
+    g.fillStyle=glow;g.fillRect(0,0,64,64);
+    function flare(x,y,r,a) {
+      ctx.globalAlpha=a;ctx.drawImage(sprite,x-r,y-r,r*2,r*2);
+    }
+    function disk(x,y,r) {
+      ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();
+    }
+    function traffic(x,y,dir,depth) {
+      ctx.save();ctx.translate(x,y);ctx.scale(depth*dir,depth);
+      ctx.globalAlpha=.88;ctx.fillStyle='#061521';
+      ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(-8,-2.8);ctx.lineTo(6,-2.1);
+      ctx.lineTo(12,1);ctx.lineTo(-8,2.7);ctx.fill();
+      ctx.fillStyle='#ff6969';disk(-12,.25,1.3);
+      ctx.strokeStyle='#ff3333aa';ctx.beginPath();ctx.moveTo(-12,.25);ctx.lineTo(-23,.25);ctx.stroke();
+      flare(9,.3,11,.94);
+      ctx.restore();
+    }
+    function glass(m,t,eco) {
+      ctx.save();ctx.beginPath();
+      const bounds=m?
+        [[65,0],[500,0],[500,230],[362,230],[356,181],[189,190],[178,155],[144,153],[124,192],[112,192],[112,227],[65,239]]:
+        [[422,0],[1000,0],[1000,320],[845,320],[840,222],[642,228],[619,182],[580,168],[536,191],[531,233],[521,233],[521,267],[467,292],[422,292]];
+      for(const [x,y] of bounds)ctx.lineTo(x,y);
+      ctx.closePath();ctx.clip();
+      const transit=(t%27)/27;
+      if(transit<.68)traffic((m?40:410)+(m?490:625)*transit/.68,70+31*transit,.95,.56);
+      if(!eco)traffic((m?530:1030)-(m?520:630)*(t%41)/41,m?133:155+20*sin(.065*t),-1,.38);
+      ctx.globalCompositeOperation='screen';
+      // Moisture gathers, holds briefly and then accelerates down a pane.
+      ctx.strokeStyle='#b9e8ff';ctx.fillStyle='#d2ffff';
+      for(let i=0;i<(eco?70:drops.length);i++){
+        const [u,v,s,l]=drops[i], phase=(v+t*(.035+s*.064))%1;
+        const x=(m?64:420)+u*(m?430:580)+sin(phase*26+s)*.48;
+        const y=-20+350*(phase*.6+phase*phase*.4)+4*sin(phase*31+l);
+        const intensity=.08+s*.37;
+        ctx.globalAlpha=intensity;ctx.lineWidth=.32+.42*s;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.26,y-l*10-phase*16);ctx.stroke();
+        disk(x,y,.42+s*.94);
+      }
+      if(!eco) {
+        const anomaly=pulse(t%81,43,50);
+        if(anomaly){
+          const x=m?149:486, y=m?120:119;
+          flare(x,y,59,.36*anomaly);
+          for(let k=0;k<8;k++) {
+            ctx.globalAlpha=anomaly*(.12+k*.032);
+            ctx.strokeStyle='#87fff4';
+            ctx.beginPath();ctx.ellipse(x,y,15+2*k,26,.1*k+t,.01,tau);ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+    }
+    function desk(m,t,eco){
+      ctx.globalCompositeOperation='screen';
+      const [x,y]=m?[428,208]:[909,294], r=m?34:49;
+      flare(x,y,r*1.52,.23+.08*sin(t*1.8));
+      for(let i=0;i<(eco?6:15);i++){
+        const a=t*(.35+i*.019)+i*1.49,b=t*.23+i*.885;
+        const k=r*(.93+.055*cos(i+2*t));
+        flare(x+k*cos(a)*sin(b),y+k*sin(a)*.95,5+(i%4),.62+.26*cos(a));
+      }
+      const [cx,cy]=m?[318,279]:[441,330];
+      ctx.strokeStyle='#ffdbab';
+      for(let j=0;j<7;j++){
+        ctx.beginPath();
+        for(let i=0;i<42;i++){
+          const u=i/42;
+          const wave=(1+u*5)*sin(i*.216+j*.19-t*1.8)+u*5*cos(t-j*.31-i*.15);
+          ctx.lineTo(cx+wave+j-3,cy-i*(1.16+.2*cos(t+j*.45)));
+        }
+        ctx.lineWidth=.84+j*.34;ctx.globalAlpha=.043+.014*sin(t*2+j*.25);ctx.stroke();
+      }
+      const [mx,my,mw,mh]=m?[233,197,40,52]:[670,246,64,44];
+      ctx.fillStyle='#6bffca';
+      for(let i=0;i<14;i++){
+        const y0=my+mh*((i/14+1-(t*.047)%1)%1);
+        ctx.globalAlpha=.075+.24*Math.max(0,cos(i*13+t));
+        ctx.fillRect(mx+(i%4),y0,mw*(.18+.54*drops[i][3]),.98);
+      }
+      // A rare interruption on the physical monitor, never on the page text.
+      const flash=pulse(t%64,18,24);
+      if(flash) {
+        const bx=m?279:750, by=m?203:259;
+        ctx.globalCompositeOperation='source-over';ctx.fillStyle='#021617';ctx.globalAlpha=flash*.96;
+        ctx.fillRect(bx,by,66,30);ctx.font='bold 17px monospace';ctx.fillStyle='#9fffe7';
+        ctx.fillText('2091',bx+12,by+21);
+      }
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    }
+    let frame=0,previous=0,time=0,inside=false;
+    function draw(now){
+      frame=requestAnimationFrame(draw);
+      const q=document.body.dataset.quality,eco=q==='eco';
+      if(previous&&now-previous<(eco?80:q==='cinematic'?32:48))return;
+      if(previous)time+=min(.14,(now-previous)/1000);
+      previous=now;
+      const m=mobile.matches;
+      const w=m?500:1000, h=500;
+      ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+      ctx.clearRect(0,0,w,h);glass(m,time,eco);desk(m,time,eco);
+    }
+    function sync(){
+      cancelAnimationFrame(frame);frame=0;previous=0;
+      const data=document.body.dataset;
+      if(!inside||document.hidden||data.motion==='off'||document.body.classList.contains('cinema')){
+        if(canvas.width!==1)canvas.width=canvas.height=1;
+        return;
+      }
+      if(root.querySelector('dialog[open]'))return;
+      const w=wall.clientWidth,h=wall.clientHeight;
+      if(!w||!h)return;
+      const ratio=min(devicePixelRatio||1,data.quality==='eco'?1:1.75,Math.sqrt(1760000/(w*h)));
+      canvas.width=Math.ceil(w*ratio);canvas.height=Math.ceil(h*ratio);
+      frame=requestAnimationFrame(draw);
+    }
+    const size=new ResizeObserver(sync);
+    const discover=new IntersectionObserver(([entry])=>{inside=entry.isIntersecting;sync()});
+    const options=new MutationObserver(sync);
+    size.observe(wall);discover.observe(wall);
+    options.observe(document.body,{attributes:true,attributeFilter:['class','data-motion','data-quality']});
+    root.querySelectorAll('dialog').forEach(el=>options.observe(el,{attributes:true,attributeFilter:['open']}));
+    document.addEventListener('visibilitychange',sync);
+    return ()=>{
+      cancelAnimationFrame(frame);size.disconnect();discover.disconnect();options.disconnect();
+      document.removeEventListener('visibilitychange',sync);
+    };
+  }
+})();

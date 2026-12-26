@@ -53,6 +53,45 @@ window.ambience = (() => {
     }
     return buf;
   }
+  // Parallel octave and shimmer sends breathe on cycles independent of the dry loop.
+  function colour(scene,data){
+    const {name,gain,sources}=scene;
+    if(name==='rain'||navigator.connection?.saveData)return;
+    const underwater=name==='ocean';
+    const bass=name==='singularity';
+    const start=cx.currentTime;
+    const wet=cx.createGain();
+    const base=underwater?.053:bass?.095:.061;
+    wet.gain.value=base;
+    const breath=cx.createOscillator(), amount=cx.createGain();
+    breath.frequency.value=1/(bass?36:underwater?47:53);amount.gain.value=base*.96;
+    breath.connect(amount).connect(wet.gain);breath.start();sources.push(breath);
+    const overtone=cx.createBufferSource(), tone=cx.createBiquadFilter();
+    overtone.buffer=data;overtone.loop=true;
+    overtone.playbackRate.value=bass||underwater?.5:2;
+    tone.type=bass?'lowpass':'bandpass';
+    tone.frequency.value=bass?148:underwater?180:name==='eclipse'?610:810;
+    tone.Q.value=.63;
+    overtone.connect(tone).connect(wet);wet.connect(gain);
+    overtone.start(start,data.duration*(underwater?.23:.09));
+    sources.push(overtone);
+    if(underwater)load('whale').then(sample=>{
+      const call=first=>{
+        if(scene!==current||!enabled)return;
+        const voice=cx.createBufferSource(), distant=cx.createGain();
+        voice.buffer=sample;
+        distant.gain.value=.14;
+        voice.connect(distant).connect(gain);
+        voice.onended=()=>{
+          sources.splice(sources.indexOf(voice),1);
+          call(false);
+        };
+        sources.push(voice);
+        voice.start(cx.currentTime+(first?5:58+Math.random()*25));
+      };
+      call(true);
+    }).catch(()=>{});
+  }
   async function play(name){
     open();enabled=true;
     if(pending===name)return;
@@ -71,6 +110,7 @@ window.ambience = (() => {
       gain.gain.setValueAtTime(0,now);
       gain.gain.linearRampToValueAtTime(1,now+(current?2.45:3));
       fade(current,2.45);current={name,gain,sources};
+      colour(current,data);
       for(const key of buffers.keys())if(buffers.size>3&&key!=='ident'&&key!==name)buffers.delete(key);
     }catch(error){
       if(token===generation){stop();throw error}
