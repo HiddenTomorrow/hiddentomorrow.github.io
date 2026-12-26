@@ -1,5 +1,5 @@
 window.CTS = {
- version:"2.3",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
+ version:"2.3.1",goatCode:"",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
  github:"https://github.com/ctshq",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{
@@ -11,7 +11,7 @@ window.CTS = {
  tour:{first:23000,step:16660},
  about:["Tworzę gry i aplikacje w jednoosobowym studiu. Sam piszę historie i wyznaczam kierunek artystyczny. AI pomaga mi programować, projektować obrazy i pracować nad dźwiękiem.\n\nChcę budować światy, do których warto wracać, i opowiadać historie, które zostają z tobą po wyłączeniu ekranu.","I run a one-person studio making games and apps. I write the stories and set the creative direction. I use AI to help me code, design visuals and shape the sound.\n\nI want to build worlds worth revisiting and tell stories that stay with you long after the screen goes dark."],
  motto:["Ludzka wyobraźnia. Inteligencja maszyn.","Human imagination. Machine intelligence."],
- intro:true,daylight:true,quality:"auto",intensity:70,speed:100,theme:"genesis",font:"Inter",art:"",
+ intro:true,daylight:true,quality:"auto",intensity:70,speed:100,theme:"eclipse",font:"Inter",art:"",
  // Order controls display. progress = studio estimate in percent, null = milestones.
  // stage = index of current roadmap item, starting at 0 (-1 = waiting).
  // phase = waiting | concept | production | released (Studio Pulse).

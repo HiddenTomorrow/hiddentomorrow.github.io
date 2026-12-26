@@ -1,9 +1,44 @@
 'use strict';
 /* CTS Observatory. The scene and audio remain owned by the main site. */
-window.observatory = ({en, theme, worlds, change, exit}) => {
+window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   const page = document.documentElement, body = document.body, home = document.getElementById('home');
   const controller = new AbortController();
   const on = (el, name, fn) => el.addEventListener(name, fn, {signal: controller.signal});
+  let disposed=false;
+  // Browsers without the Fullscreen API retain the edge-to-edge CSS layout.
+  const current = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const leave = document.exitFullscreen || document.webkitExitFullscreen;
+  const enter = page.requestFullscreen || page.webkitRequestFullscreen;
+  let owned = false;
+  const release = () => {
+    if (owned && current() === page && leave) {
+      owned = false;
+      try { Promise.resolve(leave.call(document)).catch(()=>{}); } catch {}
+    }
+  };
+  function fullscreenEvent() {
+    if (current() === page) owned = true;
+    else if (!current() && owned && !disposed) { owned=false; exit(); }
+  }
+  if (!current() && enter && leave) {
+    on(document,'fullscreenchange',fullscreenEvent);
+    on(document,'webkitfullscreenchange',fullscreenEvent);
+    try {
+      Promise.resolve(enter.call(page)).then(()=>{
+        if (current() === page) owned = true;
+        if (disposed && !body.classList.contains('cinema')) release();
+      }).catch(()=>{});
+    } catch {}
+  }
+  if(pure){
+    const dismiss=document.createElement('button');
+    dismiss.className='screen-return';
+    dismiss.setAttribute('aria-label',en?'Exit cinema':'Wyjdź z kina');
+    home.append(dismiss);
+    on(dismiss,'click',exit);
+    dismiss.focus({preventScroll:true});
+    return ()=>{disposed=true;controller.abort();dismiss.remove();release()};
+  }
   const t = (pl, eng) => en ? eng : pl;
   const ids = Object.keys(worlds);
   const oldQuality = body.dataset.quality;
@@ -66,7 +101,7 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
   timer.value=[.5,1,5,15,30].includes(minutes)?String(minutes):'0.5';
   let rotating=pref('rotating')===null?pref('minutes')!=='0'&&body.dataset.motion!=='off':pref('rotating')==='true';
   let remaining=0, deadline=0;
-  let idleID, clockID, rotateID, keyboard = false, disposed = false, busy = false;
+  let idleID, clockID, rotateID, keyboard = false, busy = false;
   function refreshName() {
     const key = body.dataset.theme;
     if (ids.includes(key)) theme = key;
@@ -153,31 +188,6 @@ window.observatory = ({en, theme, worlds, change, exit}) => {
   on(document,'visibilitychange',()=>{retain(); tick(); schedule(); wake()});
   tick(); applyEco(); schedule(); wake();
 
-  // Browsers without the Fullscreen API retain the edge-to-edge CSS layout.
-  const current = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const leave = document.exitFullscreen || document.webkitExitFullscreen;
-  const enter = page.requestFullscreen || page.webkitRequestFullscreen;
-  let owned = false;
-  const release = () => {
-    if (owned && current() === page && leave) {
-      owned = false;
-      try { Promise.resolve(leave.call(document)).catch(()=>{}); } catch {}
-    }
-  };
-  function fullscreenEvent() {
-    if (current() === page) owned = true;
-    else if (!current() && owned && !disposed) { owned=false; exit(); }
-  }
-  if (!current() && enter && leave) {
-    on(document,'fullscreenchange',fullscreenEvent);
-    on(document,'webkitfullscreenchange',fullscreenEvent);
-    try {
-      Promise.resolve(enter.call(page)).then(()=>{
-        if (current() === page) owned = true;
-        if (disposed && !body.classList.contains('cinema')) release();
-      }).catch(()=>{});
-    } catch {}
-  }
   return () => {
     disposed=true; controller.abort(); listener.disconnect();
     clearTimeout(idleID); clearTimeout(clockID); clearTimeout(rotateID);

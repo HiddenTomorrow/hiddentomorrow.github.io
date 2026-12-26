@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ctshq.github.io/sitemap.xml

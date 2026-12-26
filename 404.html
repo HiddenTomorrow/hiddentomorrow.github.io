@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090a0d">
+<title>404 · Creative Technology Studio</title>
+<link rel="icon" href="/mark.svg">
+<style>
+@font-face{font-family:Inter;src:url(/inter700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/inter400.woff2) format("woff2");font-weight:400;font-display:swap}
+html{background:#090a0d;color-scheme:dark;--edge:clamp(22px,5vw,150px)}
+body{margin:0;color:#faf9fb;font:400 clamp(16px,1.3vw,26px)/1.45 Inter,Arial,sans-serif;letter-spacing:-.02em;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(90deg,#03040acf,transparent 70%),url(/eclipse.webp) 72% center/cover no-repeat}
+header{background:linear-gradient(#03040bbd,transparent);display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3vh,48px) var(--edge)}
+a,button{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+header a{gap:.28em;font-size:clamp(31px,2.85vw,55px);font-weight:700;letter-spacing:-.067em}
+img{width:1em;height:1em}
+button{background:none;border:0;font:700 .88em Inter,Arial,sans-serif;cursor:pointer;min-width:44px;min-height:44px;justify-content:center}
+button[aria-pressed=false]{opacity:.64}
+main{padding:1em var(--edge) 4em;margin:auto 0}
+h1{display:flex;flex-direction:column;align-items:start;gap:.24em;margin:0;font-size:clamp(54px,11vw,250px);line-height:.95;letter-spacing:-.082em}
+small{font-size:max(12px,.09em);line-height:1.25;color:#ffcca0;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:1em}
+small:before{content:"";width:2.6em;height:1px;background:currentColor}
+p{margin:1em 0 1.65em;color:#e3e1ee}
+main a{gap:.75em;border-bottom:1px solid currentColor;min-height:44px;font-weight:700;letter-spacing:-.035em}
+main a:hover,button:hover{color:#ffcca0}
+html[lang=pl] [lang=en],html[lang=en] [lang=pl]{display:none}
+@media(min-aspect-ratio:5/2){main{padding-bottom:1em}h1{font-size:min(9vw,38vh)}}
+@media(max-aspect-ratio:1/1){
+body{background:linear-gradient(#05061066,transparent 22%,transparent 42%,#090a0d 75%),url(/eclipse-m.webp) center top / max(100vw,75svh) auto no-repeat}
+main{padding:1em var(--edge) 5svh;margin:auto 0 0;background:linear-gradient(transparent,#090a0df0 41%)}
+h1{font-size:clamp(72px,13svh,200px)}
+p{margin:.8em 0 1em}
+}
+@media(prefers-reduced-motion:no-preference){
+main{animation:appear .72s ease-out both}
+main a svg{transition:transform .28s}
+main a:hover svg{transform:translateX(-4px)}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+}
+</style>
+<script>
+try{if(localStorage.getItem('cts:lang')==='en')document.documentElement.lang='en'}catch{}
+</script>
+</head>
+<body>
+<header>
+<a href="/"><img src="/mark.svg" alt="">CTS</a>
+<div hidden><button type="button" lang="pl-PL" aria-label="Polski">PL</button> / <button type="button" lang="en-GB" aria-label="English">EN</button></div>
+</header>
+<main>
+<h1><small><span lang="pl">Utracono sygnał</span><span lang="en">Signal lost</span></small>404</h1>
+<p><span lang="pl">Ten świat nie istnieje.</span><span lang="en">This world does not exist.</span></p>
+<a href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4l-6 6 6 6M2 10h16"/></svg><span lang="pl">Wróć do studia</span><span lang="en">Return to the studio</span></a>
+</main>
+<script>
+const languages=document.querySelectorAll('button')
+function update(lang){
+  document.documentElement.lang=lang
+  for(const button of languages)button.setAttribute('aria-pressed',String(button.lang.startsWith(lang)))
+}
+for(const button of languages)button.onclick=()=>{
+  const lang=button.lang.slice(0,2)
+  update(lang)
+  try{localStorage.setItem('cts:lang',lang)}catch{}
+}
+update(document.documentElement.lang)
+document.querySelector('header div').hidden=false
+</script>
+</body>
+</html>

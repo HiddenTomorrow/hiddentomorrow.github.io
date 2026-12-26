@@ -18,8 +18,17 @@ function localWorld(){
   const h=new Date().getHours();
   return Object.entries(worlds).find(([,w])=>w.hours?.some(([start,end])=>h>=start&&h<end))?.[0]||cfg.theme;
 }
-let autoWorld=!Object.hasOwn(worlds,saved), lastHourWorld=localWorld();
-let theme=autoWorld?lastHourWorld:saved, en=pref('lang')==='en',
+// A shared scene applies to this visit only, never overwriting the visitor's preference.
+const linked=new URL(location.href).searchParams.get('world');
+const sharedWorld=Object.hasOwn(worlds,linked)?linked:null;
+function clearWorldLink(){
+  const url=new URL(location.href);
+  if(!url.searchParams.has('world'))return;
+  url.searchParams.delete('world');
+  history.replaceState(history.state,'',url);
+}
+let autoWorld=!sharedWorld&&saved==='auto', lastHourWorld=localWorld();
+let theme=sharedWorld||(autoWorld?lastHourWorld:Object.hasOwn(worlds,saved)?saved:cfg.theme), en=pref('lang')==='en',
     quiet=motion.matches||pref('motion')==='off'||!!navigator.connection?.saveData,
     sound=pref("music")==="on", cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
 const qualities=['auto','eco','balanced','cinematic'], lighting=['classic','auto','dawn','day','dusk','night'];
@@ -51,6 +60,8 @@ function panorama(key,portrait=narrow()){
 }
 const t=(pl,eng)=>en?eng:pl, tr=a=>esc(a?.[+en]);
 const paths={
+  share:'M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2',
+  film:'M2 5h20v14H2zM10 9l5 3-5 3Z',
   clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   up:'M5 19 19 5M5 5h14v14',down:'M12 2v19M4 13l8 8 8-8',
   back:'M12 22V3M4 11l8-8 8 8',close:'M5 5l14 14M19 5 5 19',
@@ -77,11 +88,13 @@ function chrome(){
   <div class="langs"><button data-lang="pl" aria-pressed="${!en}">PL</button><span>/</span><button data-lang="en" aria-pressed="${en}">EN</button></div>
   <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-action="menu">${icon('menu')}</button>`;
   foot.innerHTML=`<div class="footTop"><div><p class="kicker">${t('Kontakt','Contact')} &nbsp; / &nbsp; ${esc(cfg.author)}</p>
-  <h2>${tr(cfg.motto)}</h2></div><div class="links">${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
+  <h2>${tr(cfg.motto)}</h2></div><div class="links"><button type="button" class="send-icon" data-action="share" aria-label="${t('Udostępnij','Share')}" title="${t('Udostępnij','Share')}">${icon('share')}<span>${t('Udostępnij','Share')}</span></button>${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
   ${finaleHTML(en)}
+  <p class="studio-signature" lang="en">One human. Multiple intelligences. Infinite worlds.</p>
   <div class="footBottom"><button class="brand" data-action="intro" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
   <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
+  Signature.footer(en);
   stopFinale=startFinale(en);
   const nav=$('#nav');
   const focusLink=e=>{
@@ -101,6 +114,7 @@ function apply(){
   $('meta[name=theme-color]').content=w.sky;
   if($('#pickTheme'))$('#pickTheme span').textContent=w.name;
   body.dataset.light=lightFor(theme);
+  Signature.icon(w.color);
   updateDock();
   if(!cinema)body.dataset.quality=resolvedQuality();
 }
@@ -111,14 +125,14 @@ function home(){
   <div class="heroCopy"><h1>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
   ${worldDock()}
-  <div class="sceneTools">${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
+  <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić','Cinema mode · tap to return'),'film')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
   </section>
   <nav class="chapterRail" aria-label="${t('Sekcje strony','Page chapters')}">
     ${[['home',t('Światy','Worlds')],['projects',t('Projekty','Projects')],...(game?[['production','Rainpunk']]:[]),['studio','Agent K'],['journal',t('Dziennik','Journal')],['contact',t('Kontakt','Contact')]].map(([id,label])=>`<a href="#${id}" aria-label="${label}"><span>${label}</span></a>`).join('')}
   </nav>
   <section id="projects">
   ${collectionHTML(en)}
-  ${game?`<a id="production" class="flag" href="#rainpunk"><img src="${esc(game.banner||'rain.webp')}" alt=""><canvas aria-hidden="true"></canvas>
+  ${game?`<a id="production" class="flag" href="#rainpunk"><img loading="lazy" decoding="async" src="${esc(game.banner||'rain.webp')}" alt=""><canvas aria-hidden="true"></canvas>
   <div><p class="kicker">${tr(game.status)}</p><h2>${esc(game.name)}</h2></div><span class="launch">${icon('up')}</span></a>`:''}
   ${game?rainProgressHTML(en):''}
   </section>
@@ -197,7 +211,7 @@ function showSettings(){
   settings.setAttribute('aria-labelledby','themeHeading');
   settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat','Choose a world')}</h2>${btn('close',t('Zamknij','Close'),'close')}</div>
   <button type="button" class="localTime" data-action="automatic" aria-pressed="${autoWorld}">${icon('clock')} <span>${t('Świat według godziny','Match local time')}</span><time></time><i></i></button>
-  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}</strong>${id===theme?icon('check'):''}</button>
+  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}${id==='eclipse'?'<small class="seal" lang="en">Studio Signature</small>':''}</strong>${id===theme?icon('check'):''}</button>
   <a download="CTS-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
   <div class="prefRows">
   <label for="lightSelect">Genesis · ${t('Światło','Light')}<small id="nowLight"></small></label>
@@ -206,7 +220,7 @@ function showSettings(){
   <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto','Eco','Balanced','Cinematic'][i]}</option>`).join('')}</select>
   <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu','System setting'):''}</span>
   <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność','Volume')}"><output for="volume">${volume}%</output></div>
-  </div><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
+  </div><button class="send-scene" data-action="share-world">${icon('share')}${t('Udostępnij świat','Share world')} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
   updateWallpaper();motionUI();soundUI();settings.showModal();
 }
 document.addEventListener('input',e=>{
@@ -251,21 +265,27 @@ function musicChoice(on){
   audio();
 }
 window.addEventListener('cts-audio',soundUI);
-function cinematic(value){
+function cinematic(value,plain=false){
   if(route!=='home')return;
   stopTour();
+  const pure=value?plain:body.classList.contains('screen-only');
   cinema=value;body.classList.toggle('cinema',value);
+  body.classList.toggle('screen-only',value&&pure);
+  $('.portal').inert=value&&pure;
+  if(value&&pure)document.activeElement?.blur();
   [head,foot,$('#projects'),$('#studio'),$('#journal'),$('.heroCopy')].forEach(el=>el.inert=value);
   const b=$('[data-action=cinema]');
   b.innerHTML=icon(value?'close':'eye');
-  b.title=value?t('Zakończ pokaz','Exit cinema'):t('Tryb filmowy','Cinema mode');
+  b.title=value?t('Zakończ pokaz','Exit cinema'):'CTS Observatory';
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',value);
   if(value){
     window.scrollTo(0,0);
     CTSPlayer.close();
-    endObservatory=window.observatory({en,theme,worlds,change:changeWorld,exit:()=>cinematic(false)});
+    endObservatory=window.observatory({en,theme,worlds,pure,change:changeWorld,exit:()=>cinematic(false)});
   }else{endObservatory?.();endObservatory=null}
-  soundUI();b.focus({preventScroll:true});
+  track();soundUI();
+  if(pure&&!value)$('[data-action=screen]').focus({preventScroll:true});
+  if(!pure)b.focus({preventScroll:true});
 }
 function portal(point){
   clearTimeout(ringTimer);
@@ -304,6 +324,7 @@ function navigate(force=false,keep=false){
     $$('.notes details').forEach((el,i)=>el.open=!!opened[i]);
     cleanup=p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
     document.title=(p?p.name+' • ':'')+cfg.brand;
+    if(changed)Signature.visit(route,theme);
     if(changed&&sound)audio();
     soundUI();
     if(changed&&!quiet)main.animate([{opacity:.32},{opacity:1}],{duration:390});
@@ -382,7 +403,7 @@ function startDock(){
   const ctrl=new AbortController(), options={signal:ctrl.signal,passive:true};
   let touch;
   hero.addEventListener('touchstart',ev=>{
-    touch=ev.touches.length===1&&!ev.target.closest('a,button:not(.portal),select,.observatory')?ev.touches[0]:null;
+    touch=!body.classList.contains("screen-only")&&ev.touches.length===1&&!ev.target.closest('a,button:not(.portal),select,.observatory')?ev.touches[0]:null;
   },options);
   hero.addEventListener('touchend',ev=>{
     if(!touch)return;
@@ -412,10 +433,10 @@ function startDock(){
   return ()=>{ctrl.abort();stopTour()};
 }
 async function changeWorld(key,automatic=false){
-  if(!Object.hasOwn(worlds,key))return;
+  if(!Object.hasOwn(worlds,key)||body.classList.contains('screen-only'))return;
   if(!automatic){
     stopTour();settings.close();pref('universe:tour','seen');
-    autoWorld=false;
+    clearWorldLink();autoWorld=false;
     if(theme!==key&&!quiet&&matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(9);
   }
   if(switching){if(!automatic)requested=key;return}
@@ -436,7 +457,7 @@ async function changeWorld(key,automatic=false){
       await passage.cover();
     }
     if(automatic&&tourVersion!==version)return;
-    theme=key;if(!automatic)pref('appearance:v2',key);apply();
+    theme=key;if(!automatic){pref('appearance:v2',key);Signature.world(key)}apply();
     refreshScene?.();
     if(sound)audio();
     if(animated&&stage.isConnected)await passage.reveal();
@@ -490,6 +511,7 @@ function track(){
     }
     const ratio=scrollY/Math.max(1,html.scrollHeight-innerHeight);
     head.style.setProperty('--read',Math.min(1,Math.max(0,ratio)));
+    Signature.progress(ratio,!cinema&&scrollY>innerHeight*.95);
     const rail=$('.chapterRail');
     if(rail){
       rail.inert=cinema||scrollY<90;
@@ -601,7 +623,7 @@ document.addEventListener('click',event=>{
   }
   switch(d.action){
     case 'automatic':
-      autoWorld=!autoWorld;
+      clearWorldLink();autoWorld=!autoWorld;
       pref('appearance:v2',autoWorld?'auto':theme);
       b.setAttribute('aria-pressed',String(autoWorld));
       if(autoWorld){
@@ -623,6 +645,10 @@ document.addEventListener('click',event=>{
         CTSPlayer.toggle(b);
       }else musicChoice(ambience.blocked||!sound);
       break;
+    case 'screen':cinematic(true,true);break;
+    case 'share-world':case 'share':
+      Signature.share(d.action==='share-world'?'world':route,theme,en);
+      break;
     case 'cinema':cinematic(!cinema);break;
     case 'top':scrollTo({top:0,behavior:quiet?'instant':'smooth'});break;
   }
@@ -641,7 +667,7 @@ document.addEventListener('keydown',e=>{
 });
 motion.addEventListener('change',motionChange);
 history.scrollRestoration='manual';
-window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();settings.close();vault.close();menu(false);navigate()});
+window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();$('#send').close();settings.close();vault.close();menu(false);navigate()});
 apply();chrome();navigate();
 if(cfg.intro&&!quiet&&!pref('intro2',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
 else if(!sound)CTSPlayer.suggest();

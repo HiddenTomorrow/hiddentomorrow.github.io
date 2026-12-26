@@ -1,0 +1,67 @@
+/* Final Touch · compact navigation, sharing and an unobstructed view */
+#mast.scrolled{--glass:#0b0c11bf;box-shadow:0 1px 0 #ffffff17;backdrop-filter:blur(19px) saturate(.9);-webkit-backdrop-filter:blur(19px) saturate(.9)}
+#mast.scrolled:after{height:1px}
+#mast.scrolled:not(.expanded){height:max(52px,calc(var(--header)*.88))}
+#mast.scrolled .brand{font-size:clamp(26px,2.52vw,49px)}
+#mast :is(.quickSound,.langs button,#pickTheme,#menu){min-height:44px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#mast.scrolled{--glass:#0b0c11f5}}
+body.cinema #home [data-action=screen],body.screen-only #home .sceneTools,body.screen-only .heroCopy,body.cinema .aud-hint{display:none}
+.screen-return{position:absolute;inset:0;cursor:none;outline:0;z-index:10}
+.screen-return:focus-visible{outline:0}
+body.screen-only #home .vista{transform:none!important}
+body.screen-only #home .vista:after,body.screen-only #home .vista:before{display:none}
+.seal{display:block;text-align:left;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.11em}
+#contact .links{align-items:center;gap:clamp(16px,2.4vw,48px)}
+#contact .send-icon{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(18px,1.56vw,34px);letter-spacing:-.03em;min-height:44px}
+.send-icon:hover svg{transform:translateY(-3px)}
+#contact .studio-signature{text-align:center;padding:1.55em var(--pad);font-size:clamp(14px,1.2vw,26px);color:#e4e6ec;letter-spacing:-.012em;text-wrap:balance}
+.studio-signature:before{content:"";display:block;width:40px;height:1px;background:var(--accent);margin:0 auto 1.1em}
+.send-scene{display:flex;align-items:center;justify-content:center;gap:.7em;border:1px solid var(--line);border-radius:24px;width:100%;margin-top:14px;font-size:14px;min-height:44px}
+.send-scene:hover{background:#8882}
+.send-scene svg,#send svg{width:18px;height:18px}
+#send{width:min(430px,94vw);max-height:92dvh;border-radius:20px;box-shadow:0 18px 54px #0005}
+.send-card{display:grid;gap:16px;padding:clamp(17px,4vw,26px);background:linear-gradient(156deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 62%)}
+.send-card img{width:100%;height:auto;max-height:35dvh;object-fit:cover;border-radius:11px;aspect-ratio:1200/630}
+.send-card strong{letter-spacing:-.03em;font-size:18px}
+.send-row,.copy-field,.send-row a,.copy-field button{display:flex;align-items:center;gap:.55em}
+.send-row a,.copy-field button{justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:24px;font-size:14px}
+.send-row a{flex:1}
+.send-row a:hover{background:#8882}
+.copy-field{border:1px solid var(--line);border-radius:24px;padding-left:14px}
+.copy-field input{min-width:0;width:0;flex:1;background:none;color:inherit;border:0;font:inherit;font-size:14px}
+.copy-field button{background:var(--fg);color:var(--bg);padding:0 14px}
+.privacy{margin:0 var(--pad);padding:0 0 24px;color:#cad2df;max-width:65ch;font-size:14px}
+.privacy summary,.privacy label{cursor:pointer;padding:12px 0}
+.privacy label{display:block}
+.privacy a{text-decoration:underline}
+.orbit-up{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));right:clamp(10px,1.05vw,38px);width:44px;height:44px;backdrop-filter:blur(14px);background:#090c17b8;color:white;border-radius:50%;box-shadow:inset 0 0 0 1px #fff3,0 4px 16px #0002;z-index:27;transition:opacity .2s}
+.orbit-up circle{stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:var(--remaining);transform:rotate(-90deg);transform-origin:center}
+.orbit-up:not(.raised),body:has(#mast.expanded) .orbit-up,body.cinema .orbit-up{opacity:0;pointer-events:none}
+.orbit-up:hover{background:#090c17}
+@media(max-width:760px){
+  #contact .send-icon{width:44px;justify-content:center;font-size:20px}
+  #contact .links{gap:6px}
+  .send-icon span{display:none}
+  .orbit-up{right:9px}
+  #mast.scrolled .brand{font-size:24px}
+}
+@media(max-width:560px){
+  #home [data-action=screen]{position:absolute;bottom:calc(100% + 10px);right:0}
+}
+@media(max-width:350px){
+  #contact .footTop .kicker{letter-spacing:.05em}
+  #contact .studio-signature{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.orbit-up,#mast{transition:none}}
+body:not([data-route=home]) main{padding-top:max(52px,calc(var(--header)*.88))}
+body[data-route=rainpunk] .rp-index{top:max(52px,calc(var(--header)*.88))}
+/* Keep controls legible on a high-resolution TV at 100% browser zoom. */
+@media(min-width:2200px){
+  #mast{font-size:clamp(22px,.86vw,32px)}
+  #mast .aud-eq{width:1.55em;height:1.22em}
+  #mast.floating #nav{font-size:clamp(30px,1vw,38px)}
+  #home .sceneTools .tool,.orbit-up{width:clamp(48px,1.8vw,68px);height:clamp(48px,1.8vw,68px)}
+  #home .sceneTools .tool svg{width:48%;height:48%}
+  #contact .footBottom{font-size:clamp(20px,.7vw,27px)}
+  .worldDock .tour,.worldDock .worldName{font-size:clamp(24px,.85vw,32px)}
+}
