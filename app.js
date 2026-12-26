@@ -556,7 +556,7 @@ function opening(){
       <button type="button" data-intro="off">${t('Kontynuuj bez dźwięku','Continue without sound')}</button>
       </div>`:''}</div><button type="button">${t('Pomiń','Skip')} ${icon('up')}</button>`;
   intro.showModal();if(sound)ambience.logo();
-  introTimer=setTimeout(skip,ask?5700:quiet?900:1840);pref('intro2','1',true);
+  introTimer=setTimeout(skip,ask?5700:quiet?900:3500);pref('intro233','1',true);
 }
 intro.onkeydown=e=>{
   if(e.key==='Tab'&&intro.classList.contains('aud-invite')){
@@ -671,7 +671,7 @@ motion.addEventListener('change',motionChange);
 history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();$('#send').close();settings.close();vault.close();menu(false);navigate()});
 apply();chrome();navigate();
-if(cfg.intro&&!quiet&&!pref('intro2',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
+if(cfg.intro&&!quiet&&!pref('intro233',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
 else if(!sound)CTSPlayer.suggest();
 function tick(){
   if(autoWorld&&!touring&&!switching&&!cinema&&!document.hidden&&!$('dialog[open]')&&localWorld()!==lastHourWorld){

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="384" viewBox="0 0 512 192">
+<title>CTS · Diamond Eclipse</title>
+<defs>
+<linearGradient id="metal" x1="0" x2=".95" y1="0" y2=".24">
+<stop stop-color="#898997"/><stop offset=".14" stop-color="#fff"/><stop offset=".28" stop-color="#bbbcca"/><stop offset=".41" stop-color="white"/><stop offset=".57" stop-color="#c1c3c9"/><stop offset=".77" stop-color="#fff"/><stop offset=".92" stop-color="#aaaebd"/><stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<linearGradient id="rim"><stop stop-color="white"/><stop offset=".65" stop-color="#cbd3eb"/><stop offset="1" stop-color="#7c8294" stop-opacity=".08"/></linearGradient>
+<radialGradient id="halo"><stop offset=".62" stop-color="#030409"/><stop offset=".7" stop-color="#121420"/><stop offset=".745" stop-color="#e1edff" stop-opacity=".64"/><stop offset=".8" stop-color="#bacbff" stop-opacity=".14"/><stop offset="1" stop-color="#969cfc" stop-opacity="0"/></radialGradient>
+<radialGradient id="star"><stop stop-color="white"/><stop offset=".12" stop-color="#fff"/><stop offset=".32" stop-color="#cfe5ff" stop-opacity=".6"/><stop offset="1" stop-color="#88baff" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="disc">
+<circle cx="102" cy="96" r="92" fill="url(#halo)"/>
+<circle cx="102" cy="96" r="68.5" fill="#06070e" stroke="url(#rim)" stroke-width="2"/>
+<g transform="translate(49 53)"><circle r="42" fill="url(#star)"/>
+<path fill="white" d="M-45 33L-4 0 -29 -30 -1 -4 5 -34 3 -5 76 -45 5 0 34 21 3 4 -9 36 -3 5Z"/>
+<circle r="6" fill="white"/></g></g>
+<path id="letters" stroke="#181925" stroke-width="2" paint-order="stroke" fill="url(#metal)" d="M245 63H164Q149 63 139 75L104 114Q92 129 111 129H187L196 119H114L149 80Q155 73 165 73H236Z M254 63H362L353 73H304L255 129H241L290 73H245Z M481 63H382Q372 63 365 71L351 87Q340 100 357 100H433L421 113Q416 119 407 119H322L313 129H409Q421 129 430 120L445 103Q456 90 439 90H363L374 78Q378 73 386 73H472Z"/>
+</svg>

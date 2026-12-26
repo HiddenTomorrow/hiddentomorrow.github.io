@@ -1,12 +1,12 @@
 window.CTS = {
- version:"2.3.2",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
+ version:"2.3.3",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
  github:"https://github.com/ctshq",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{
   role:['Założyciel i dyrektor kreatywny','Founder & creative director'],
   bio:['Piszę historie, projektuję gry i buduję światy, do których chcę wracać.','I write stories, design games and build worlds I want to return to.'],
   ai:['Wspierają mnie Astra i Neon, moi asystenci AI.','I work with two AI assistants, Astra and Neon.'],
-  desktop:'apartment.webp?v=232',mobile:'apartment-m.webp?v=232',finale:'horizon.webp'
+  desktop:'apartment.webp?v=233',mobile:'apartment-m.webp?v=233',finale:'horizon.webp'
  },
  tour:{first:23000,step:16660},
  about:["Tworzę gry i aplikacje w jednoosobowym studiu. Sam piszę historie i wyznaczam kierunek artystyczny. AI pomaga mi programować, projektować obrazy i pracować nad dźwiękiem.\n\nChcę budować światy, do których warto wracać, i opowiadać historie, które zostają z tobą po wyłączeniu ekranu.","I run a one-person studio making games and apps. I write the stories and set the creative direction. I use AI to help me code, design visuals and shape the sound.\n\nI want to build worlds worth revisiting and tell stories that stay with you long after the screen goes dark."],
