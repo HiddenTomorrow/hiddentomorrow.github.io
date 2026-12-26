@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="t" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#777"/><stop offset=".18" stop-color="#fff"/><stop offset=".45" stop-color="#696d74"/><stop offset=".66" stop-color="#ecedf4"/><stop offset=".86" stop-color="#8f7779"/><stop offset="1" stop-color="#392528"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="#060607" stroke="url(#t)" stroke-width="14"/><circle cx="50" cy="50" r="35.5" stroke="#ff142a" stroke-width="4" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="t" x1="0" x2=".82" y1="0" y2="1">
+<stop stop-color="#333336"/><stop offset=".18" stop-color="#fafafa"/><stop offset=".32" stop-color="#a9a7a5"/><stop offset=".6" stop-color="#3c3936"/><stop offset=".7" stop-color="#0b0908"/><stop offset=".91" stop-color="#b3b0ae"/><stop offset="1" stop-color="#302d2a"/></linearGradient>
+<linearGradient id="r" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#7c0406"/><stop offset=".5" stop-color="#fc241e"/><stop offset=".95" stop-color="#fa5330"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="41.5" stroke="url(#t)" stroke-width="16" fill="none"/>
+<circle cx="50" cy="50" r="33.5" stroke="url(#r)" stroke-width="4" fill="none"/>
+</svg>
