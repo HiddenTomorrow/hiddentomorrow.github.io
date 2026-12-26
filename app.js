@@ -13,6 +13,52 @@ const arrow=(direction='upRight')=>'<svg class="arr '+direction+'" width="24" he
 const circle=(d)=>'<span class="circle">'+arrow(d)+'</span>';
 const logo=()=>img(cfg.logo||'mark.svg','logo','',false)+'<b>'+E(cfg.short)+'</b>';
 const nav=(to,label)=>'<a href="#'+to+'">'+label+'</a>';
+const themeKey='cts:appearance:v1';
+const palettes={
+ obsidian:['Obsidian','#ff2639','#050506','#f8f8f8'],
+ horizon:['Horizon','#ff4858','#091219','#f4f6fb'],
+ monolith:['Monolith','#bb061f','#f4f3ef','#181818'],
+ titanium:['Titanium','#ff694f','#21262e','#f3f5ff'],
+ eclipse:['Eclipse','#b599ff','#080616','#f6f0ff'],
+ aurora:['Aurora','#42eace','#041717','#e1fffc'],
+ afterdark:['After Dark','#ff3c94','#110714','#fff5fd']
+};
+const chooser=document.createElement('dialog');
+chooser.id='themes';chooser.setAttribute('aria-labelledby','themeHeading');
+document.body.append(chooser);
+function setTheme(key){
+ if(!Object.hasOwn(palettes,key)||key===window.CTS.theme){cfg=window.CTS;return}
+ const [,accent,background,foreground]=palettes[key];
+ cfg={...window.CTS,theme:key,accent,background,foreground,art:''};
+}
+if(!preview)try{setTheme(localStorage.getItem(themeKey))}catch{}
+function themeButton(){
+ if(preview)return;
+ const b=document.createElement('button');
+ b.id='pickTheme';b.title=t('Zmień motyw','Change theme');b.setAttribute('aria-label',b.title);
+ b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','themes');
+ b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>';
+ $('.languages').before(b);
+ b.onclick=()=>{
+  chooser.innerHTML='<div><strong id="themeHeading">'+t('Motyw','Theme')+'</strong><button aria-label="'+t('Zamknij','Close')+'" id="closeTheme">×</button></div>'+
+   Object.entries(palettes).map(([k,[name,a,bg,fg]])=>'<button data-skin="'+k+'" aria-pressed="'+(cfg.theme===k)+'"><i style="background:linear-gradient(130deg,'+fg+','+bg+' 52%,'+a+')"></i>'+name+'</button>').join('');
+  chooser.showModal();$('button[aria-pressed=true]',chooser)?.focus({preventScroll:true});
+ };
+}
+chooser.onclick=e=>{
+ const btn=e.target.closest('button');
+ if(!btn){if(e.target===chooser){const r=chooser.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)chooser.close()}return}
+ const key=btn.dataset.skin;
+ chooser.close();if(!key)return;
+ const anchor=$$('main>section,footer').find(el=>el.getBoundingClientRect().bottom>innerHeight*.32);
+ const y=scrollY,offset=anchor?.getBoundingClientRect().top;
+ setTheme(key);try{localStorage.setItem(themeKey,key)}catch{}
+ render(id,true,true);
+ const next=anchor?.id&&document.getElementById(anchor.id);
+ scrollTo(0,next&&y>head.offsetHeight?scrollY+next.getBoundingClientRect().top-offset:y);
+ $('#pickTheme').focus({preventScroll:true});
+};
+
 function chrome(){
  html.lang=t('pl','en'); html.dataset.theme=cfg.theme;
  const style=html.style;
@@ -25,6 +71,7 @@ function chrome(){
  $('meta[name=theme-color]').content=cfg.background;
  const navHTML=nav('projects',t('Projekty','Projects'))+nav('studio',t('Studio','Studio'))+nav('contact',t('Kontakt','Contact'));
  head.innerHTML='<a href="#home" class="brand" aria-label="'+E(cfg.brand)+'">'+logo()+'</a><nav id="nav">'+navHTML+'</nav><div class="languages"><button data-lang="pl" aria-pressed="'+(!en)+'">PL</button><span>/</span><button data-lang="en" aria-pressed="'+en+'">EN</button></div><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>';
+ themeButton();
  const mail=cfg.email?'<a href="mailto:'+E(cfg.email)+'">'+E(cfg.email)+' '+arrow()+'</a>':'';
  const github=cfg.github?'<a href="'+E(cfg.github)+'" target="_blank" rel="noopener noreferrer">GitHub '+arrow()+'</a>':'';
  foot.id='contact';foot.innerHTML='<div class="foothead"><div><p class="label">'+t('Kontakt','Contact')+' / '+E(cfg.author)+'</p><h2>'+tr(cfg.motto)+'</h2></div><div class="contact">'+mail+github+'</div></div><div class="footbase"><button class="brand" data-action="intro" aria-label="'+t('Powtórz intro','Replay intro')+'">'+logo()+'</button><small>© '+new Date().getFullYear()+' '+E(cfg.brand)+'</small><button data-action="motion">'+t('Animacje','Motion')+' · '+((quiet||lite||!cfg.intensity)?t('wył.','off'):t('wł.','on'))+'</button><button data-action="top" aria-label="'+t('Wróć na górę','Back to top')+'">'+circle('up')+'</button></div>';

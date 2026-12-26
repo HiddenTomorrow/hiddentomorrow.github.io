@@ -348,3 +348,19 @@ nav .active:after{transform:scaleX(1)}
 .herotext{min-width:0}
 @media(min-width:721px){.hero .herotext{width:53%}}
 @media(max-width:720px){.hero .herotext{width:100%}}
+#pickTheme{display:grid;place-items:center;width:44px;height:44px;margin-left:clamp(18px,3vw,60px)}
+#pickTheme svg{transition:transform .35s}
+#pickTheme:hover svg{transform:rotate(145deg)}
+#pickTheme+.languages{margin-left:10px}
+#themes{inset:calc(var(--nav) - 4px) var(--pad) auto auto;width:min(256px,90vw);height:auto;max-height:calc(100dvh - var(--nav) - 14px);overflow:auto;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);box-shadow:0 12px 40px #0005;font:15px Inter,sans-serif}
+#themes[open]{animation:appear .18s ease-out}
+#themes::backdrop{background:#0003}
+#themes>div,#themes button{display:flex;align-items:center;min-height:44px;border-radius:8px;padding:0 12px;gap:12px}
+#themes>div{justify-content:space-between;padding-right:0}
+#themes button:focus-visible{outline-offset:-2px}
+#themes [data-skin]{width:100%}
+#themes i{width:23px;height:23px;border:1px solid var(--line);border-radius:50%}
+#themes button:hover,#themes button[aria-pressed=true]{background:color-mix(in srgb,var(--fg) 10%,var(--bg))}
+#themes button[aria-pressed=true]::after{content:'✓';margin-left:auto;color:var(--fg)}
+#closeTheme{font-size:23px}
+@media(max-width:720px){#pickTheme{margin-left:auto}#pickTheme+.languages{margin-left:2px}}
