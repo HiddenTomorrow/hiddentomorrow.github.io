@@ -34,13 +34,33 @@ window.Signature=(()=>{
   const glyph=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   function footer(en){
     up.title=en?'Back to top':'Na górę';up.setAttribute('aria-label',up.title);
+    const bar=document.createElement('div');
+    bar.className='cts-social';
+    bar.innerHTML=`
+      <style>
+        .cts-social{margin:0 var(--pad);display:flex;align-items:flex-start;gap:4px 18px;flex-wrap:wrap;padding-bottom:24px}
+        .cts-social .privacy{margin:0;padding:0;min-width:0}
+        .cts-social nav{display:flex;gap:2px;align-items:center}
+        .cts-social a[target]{display:grid;place-items:center;width:44px;height:44px;color:#cad2df;border-radius:50%;transition:background .22s,color .22s}
+        .cts-social a[target]:is(:hover,:focus-visible){color:white;background:color-mix(in srgb,var(--accent) 23%,transparent)}
+        .cts-social a:focus-visible{outline:2px solid var(--accent)}
+        .cts-social svg{width:21px;height:21px}
+      </style>
+      <nav aria-label="${en?'CTS social media':'Media społecznościowe CTS'}">
+      ${[
+        ['Instagram','https://www.instagram.com/ctshq.studio/','<rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r=".65" fill="currentColor"/>'],
+        ['Facebook','https://www.facebook.com/profile.php?id=61598113920879','<path stroke="none" fill="currentColor" d="M14 23v-10h3.5l.55-4H14V6.6C14 5.3 14.5 5 16 5h2.2V1.4C17.3 1.2 16.3 1 15 1c-3.5 0-5.4 2-5.4 5.5V9H6v4h3.6v10Z"/>'],
+        ['YouTube','https://www.youtube.com/@ctshq.studio','<rect x="1.5" y="5" width="21" height="14" rx="4.4"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke="none"/>']
+      ].map(([name,url,shape])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="CTS · ${name}" title="${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${shape}</svg></a>`).join('')}
+      </nav>`;
+    $('.footBottom').after(bar);
     if(!configured)return;
     const privacy=document.createElement('details');
     privacy.className='privacy';
     privacy.innerHTML=en?
       '<summary>Privacy</summary><p>CTS stores your preferences and discoveries in this browser. With your permission, GoatCounter measures visits, projects, worlds, referring sites, approximate location and device type. You can change your choice here at any time. <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer" target="_blank">How it works ↗</a></p><label><input type="checkbox"> Allow optional statistics</label>':
       '<summary>Prywatność</summary><p>CTS zapisuje ustawienia i odkrycia w tej przeglądarce. Za Twoją zgodą GoatCounter mierzy odwiedziny, projekty, światy, źródła ruchu, przybliżoną lokalizację i typ urządzenia. Możesz tu zmienić decyzję w każdej chwili. <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer" target="_blank">Jak to działa ↗</a></p><label><input type="checkbox"> Zgadzam się na opcjonalne statystyki</label>';
-    $('.footBottom').after(privacy);
+    bar.prepend(privacy);
     const input=privacy.querySelector('input');
     input.checked=allowed;
     input.onchange=()=>{
