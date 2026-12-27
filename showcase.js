@@ -14,7 +14,7 @@
     const game = projects.find(p=>p.id === 'rainpunk' && p.visible !== false);
     const list = [{
       type:'opening', track:'eclipse', src:worlds.genesis.lights.night, color:'#d7caff',
-      logo:'CTS-Diamond-Eclipse.svg', title:brand, line:read(motto), duration:7500
+      logo:'ht-d.svg', title:brand, line:read(motto), duration:7500
     }];
     const lines = {
       genesis:t('O świcie na moście pojawia się postać.','At dawn, a figure appears on the bridge.','Im Morgengrauen erscheint eine Gestalt auf der Brücke.','Bij zonsopkomst verschijnt er iemand op de brug.'),
@@ -90,11 +90,10 @@
     const title=document.createElement('h2');
     if (scene.logo) {
       const logo=new Image();
-      logo.alt=scene.type==='opening'?'':scene.title;
+      logo.alt=scene.title;
       logo.src=scene.logo;
       logo.draggable=false;
       title.append(logo);
-      if (scene.type==='opening') title.append(scene.title);
     } else {
       title.textContent=scene.title;
       if (scene.title.length>8) title.className='sc26-long';
@@ -123,11 +122,11 @@
     const leave=document.exitFullscreen||document.webkitExitFullscreen;
 
     dialog.id='cts-showcase';
-    dialog.setAttribute('aria-label',t('Pokaz studia CTS','CTS Showcase','CTS-Präsentation','CTS-presentatie'));
+    dialog.setAttribute('aria-label',t('Pokaz studia HT','HT Showcase','HT-Präsentation','HT-presentatie'));
     dialog.innerHTML=`
       <div class="sc26-stage" aria-live="off" aria-atomic="true"></div>
       <div class="sc26-top">
-        <span lang="en" class="sc26-id">CTS <i></i> Showcase</span>
+        <span lang="en" class="sc26-id">HT <i></i> Showcase</span>
         <button type="button" data-sc26="audio"></button>
         <button type="button" data-sc26="close" aria-keyshortcuts="Escape"></button>
       </div>

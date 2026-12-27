@@ -73,8 +73,8 @@ const paths={
   check:'M4 12l5 5L20 6',chevron:'M5 9l7 7 7-7'
 };
 const icon=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
-const logo=()=>cfg.logo || cfg.short!=='CTS'
-  ? `<img src="${esc(cfg.logo||'mark.svg?v=232')}" alt="">${esc(cfg.short)}`
+const logo=()=>cfg.logo || cfg.short!=='HT'
+  ? `<img src="${esc(cfg.logo||'ht-mark.svg')}" alt="">${esc(cfg.short)}`
   : '<span class="silver-logo" aria-hidden="true"><span class="disc"></span><span class="letters"></span></span>';
 const link=(id,text)=>`<a href="#${id}">${text}</a>`;
 const btn=(action,title,graphic,cls='tool')=>`<button type="button" class="${cls}" data-action="${action}" title="${title}" aria-label="${title}">${icon(graphic)}</button>`;
@@ -98,7 +98,7 @@ function chrome(){
   <div class="footBottom"><button class="brand" data-action="intro" aria-label="${t('Powtórz intro',window.L26("Replay intro","Intro wiederholen","Intro opnieuw afspelen"))} · ${esc(cfg.short)}" title="${t('Powtórz intro',window.L26("Replay intro","Intro wiederholen","Intro opnieuw afspelen"))}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
   <button data-action="settings">${t('Wygląd i tapety',window.L26("Themes & wallpapers","Welten und Hintergründe","Werelden en achtergronden"))}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę',window.L26("Back to top","Nach oben","Naar boven")),'back')}</div>`;
-  foot.querySelector('.hq-foot').insertAdjacentHTML('beforeend','<button class="my26-open" data-go26="home">My CTS ↗</button>');
+  foot.querySelector('.hq-foot').insertAdjacentHTML('beforeend','<button class="my26-open" data-go26="home">My HT ↗</button>');
   Signature.footer(en);
   stopFinale=startFinale(en);
   const nav=$('#nav');
@@ -126,11 +126,11 @@ function apply(){
 function home(){
   return `<section id="home">
   <div class="vista"><img class="sceneArt" src="${panorama(theme)}" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
-  <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS',window.L26("CTS ring","CTS-Ring","CTS-ring"))}"></button></div>
-  <div class="heroCopy"><h1${cfg.brand==='Creative Technology Studio'?' class="silver-title"':''}>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
+  <button class="portal" data-action="portal" aria-label="${t('Pierścień HT',window.L26("HT ring","HT-Ring","HT-ring"))}"></button></div>
+  <div class="heroCopy"><h1${cfg.brand==='Hidden Tomorrow Studio'?' class="silver-title"':''}>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
   <a class="explore" href="#studio">${t('Poznaj studio',window.L26("About the studio","Über das Studio","Over de studio"))} ${icon('down')}</a></div>
   ${worldDock()}
-  <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić',window.L26("Cinema mode · tap to return","Kinomodus · Zum Zurückkehren tippen","Bioscoopmodus · Tik om terug te gaan")),'film')}${btn('cinema',t(window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium"),window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium")),'eye')}</div>
+  <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić',window.L26("Cinema mode · tap to return","Kinomodus · Zum Zurückkehren tippen","Bioscoopmodus · Tik om terug te gaan")),'film')}${btn('cinema',t(window.L26("HT Observatory","HT-Observatorium","HT-observatorium"),window.L26("HT Observatory","HT-Observatorium","HT-observatorium")),'eye')}</div>
   </section>
   <nav class="chapterRail" aria-label="${t('Sekcje strony',window.L26("Page chapters","Seitenabschnitte","Onderdelen van de pagina"))}">
     ${[['home',t('Światy',window.L26("Worlds","Welten","Werelden"))],['projects',t('Projekty',window.L26("Projects","Projekte","Projecten"))],...(game?[['production','Rainpunk']]:[]),['studio','Agent K'],['journal',t('Dziennik',window.L26("Journal","Tagebuch","Dagboek"))],['contact',t('Kontakt',window.L26("Contact","Kontakt","Contact"))]].map(([id,label])=>`<a href="#${id}" aria-label="${label}"><span>${label}</span></a>`).join('')}
@@ -197,7 +197,7 @@ function updateWallpaper(){
   const e=$('[data-skin=eclipse]+a');
   if(e){
     e.href=panorama('eclipse');
-    e.download='CTS-'+e.href.split('/').pop();
+    e.download='HT-'+e.href.split('/').pop();
   }
   link.href=panorama('genesis');
   const current=$('[data-skin=genesis] img');
@@ -210,7 +210,7 @@ function updateWallpaper(){
     button.querySelector('svg')?.remove();
     if(active)button.insertAdjacentHTML('beforeend',icon('check'));
   }
-  link.download='CTS-'+link.href.split('/').pop();
+  link.download='HT-'+link.href.split('/').pop();
 }
 function showSettings(){
   stopTour();
@@ -218,7 +218,7 @@ function showSettings(){
   settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))}</h2>${btn('close',t('Zamknij',window.L26("Close","Schließen","Sluiten")),'close')}</div>
   <button type="button" class="localTime" data-action="automatic" aria-pressed="${autoWorld}">${icon('clock')} <span>${t('Świat według godziny',window.L26("Match local time","Welt nach Ortszeit","Wereld op basis van lokale tijd"))}</span><time></time><i></i></button>
   <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}${id==='eclipse'?'<small class="seal" lang="'+window.L26('en','de','nl')+'">'+window.L26('Studio Signature','Handschrift des Studios','Handtekening van de studio')+'</small>':''}</strong>${id===theme?icon('check'):''}</button>
-  <a download="CTS-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}" aria-label="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
+  <a download="HT-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}" aria-label="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
   <div class="prefRows">
   <label for="lightSelect">Genesis · ${t('Światło',window.L26("Light","Licht","Licht"))}<small id="nowLight"></small></label>
   <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],[window.L26("Classic","Klassisch","Klassiek"),window.L26("Local time","Ortszeit","Lokale tijd"),window.L26("Dawn","Morgengrauen","Dageraad"),window.L26("Day","Tag","Dag"),window.L26("Sunset","Sonnenuntergang","Zonsondergang"),window.L26("Night","Nacht","Nacht")][i])}</option>`).join('')}</select>
@@ -226,7 +226,7 @@ function showSettings(){
   <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto',window.L26("Eco","Öko","Eco"),window.L26("Balanced","Ausgewogen","Evenwichtig"),window.L26("Cinematic","Kino","Filmisch")][i]}</option>`).join('')}</select>
   <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu',window.L26("System setting","Systemeinstellung","Systeeminstelling")):''}</span>
   <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}"><output for="volume">${volume}%</output></div>
-  </div><button class="send-scene" data-go26="home">My CTS <span aria-hidden="true">→</span></button><button class="send-scene"  data-action="share-world">${icon('share')}${t('Udostępnij świat',window.L26("Share world","Welt teilen","Wereld delen"))} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety',window.L26("Wallpapers","Hintergründe","Achtergronden"))} ${icon('download')}</span></div>`;
+  </div><button class="send-scene" data-go26="home">My HT <span aria-hidden="true">→</span></button><button class="send-scene"  data-action="share-world">${icon('share')}${t('Udostępnij świat',window.L26("Share world","Welt teilen","Wereld delen"))} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety',window.L26("Wallpapers","Hintergründe","Achtergronden"))} ${icon('download')}</span></div>`;
   updateWallpaper();motionUI();soundUI();settings.showModal();
 }
 document.addEventListener('input',e=>{
@@ -283,7 +283,7 @@ function cinematic(value,plain=false,transfer=false){
   [head,foot,$('#projects'),$('#studio'),$('#journal'),$('.heroCopy')].forEach(el=>el.inert=value);
   const b=$('[data-action=cinema]');
   b.innerHTML=icon(value?'close':'eye');
-  b.title=value?t('Zakończ pokaz',window.L26("Exit cinema","Kinomodus verlassen","Bioscoopmodus afsluiten")):window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium");
+  b.title=value?t('Zakończ pokaz',window.L26("Exit cinema","Kinomodus verlassen","Bioscoopmodus afsluiten")):window.L26("HT Observatory","HT-Observatorium","HT-observatorium");
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',value);
   if(value){
     window.scrollTo(0,0);
@@ -299,7 +299,7 @@ function portal(point){
   if(!quiet)point?.animate([{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 38px 7px var(--accent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:540});
   if(++rings<3){ringTimer=setTimeout(()=>rings=0,2000);return}
   rings=0;
-  vault.innerHTML=`${btn('close',t('Zamknij',window.L26("Close","Schließen","Sluiten")),'close')}<div><p class="kicker">CTS / ${t('Archiwum wewnętrzne',window.L26("Internal archive","Internes Archiv","Intern archief"))}</p><h2>${window.L26("Project 00","Projekt 00","Project 00")}</h2><p>${t('Dostęp przyznany',window.L26("Access granted","Zugriff gewährt","Toegang verleend"))}</p><p>${t('Coś już się obudziło.',window.L26("Something is already awake.","Etwas ist schon wach.","Er is al iets wakker."))}</p></div>`;
+  vault.innerHTML=`${btn('close',t('Zamknij',window.L26("Close","Schließen","Sluiten")),'close')}<div><p class="kicker">HT / ${t('Archiwum wewnętrzne',window.L26("Internal archive","Internes Archiv","Intern archief"))}</p><h2>${window.L26("Project 00","Projekt 00","Project 00")}</h2><p>${t('Dostęp przyznany',window.L26("Access granted","Zugriff gewährt","Toegang verleend"))}</p><p>${t('Coś już się obudziło.',window.L26("Something is already awake.","Etwas ist schon wach.","Er is al iets wakker."))}</p></div>`;
   vault.showModal();
 }
 const legacy=['story','world','cast','shots','rp-log'];
@@ -559,7 +559,7 @@ function opening(){
   intro.classList.remove('aud-hold');
   intro.style.setProperty('--intro-view','url("'+panorama(theme)+'")');
   intro.setAttribute('aria-label',cfg.brand);
-  intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span><p>${esc(cfg.brand)}</p>
+  intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span>
     ${ask?`<div class="aud-choice">
       <small>${t('Najlepiej w słuchawkach',window.L26("Best with headphones","Am besten mit Kopfhörern","Het mooist met een koptelefoon"))}</small>
       <button type="button" data-intro="on">${icon('audio')} ${t('Wejdź z muzyką',window.L26("Enter with music","Mit Musik starten","Start met muziek"))}</button>

@@ -69,7 +69,7 @@
       <div class="listen-main">
         <img class="listen-art" alt="">
         <div class="listen-top">
-          <span lang="${window.L26("en","de","nl")}">CTS <i></i> ${window.L26("Sound Experience","Klangwelt","Klankwereld")}</span>
+          <span lang="${window.L26("en","de","nl")}">HT <i></i> ${window.L26("Sound Experience","Klangwelt","Klankwereld")}</span>
           <button type="button" class="listen-close" aria-label="${t('Zamknij odsłuch',window.L26("Close listening room","Hörraum schließen","Luisterruimte sluiten"))}" autofocus>${glyph('M5 5l14 14M19 5 5 19')}</button>
         </div>
         <div class="listen-info">

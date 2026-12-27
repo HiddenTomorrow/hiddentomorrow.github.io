@@ -6,8 +6,17 @@
   font-weight: 200;
   font-display: swap;
 }
+/* H, m and w extend the display alphabet for Hidden Tomorrow.
+   Match the studio cut's 619-unit cap height and 26-unit strokes. */
+@font-face {
+  font-family: "HT Silver";
+  src: url("data:font/woff;base64,d09GRgABAAAAAAMgAAoAAAAAA7gAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC0AAABgRGBEdmNtYXAAAAGkAAAAMwAAAEQAgQEpZ2x5ZgAAAeQAAACvAAAAujQWTrpoZWFkAAAA9AAAADYAAAA2MIH8w2hoZWEAAAEsAAAAIAAAACQF3wIxaG10eAAAAZQAAAAQAAAAEAmLAKtsb2NhAAAB2AAAAAoAAAAKAHQAQW1heHAAAAFMAAAAGAAAACAABgAhbmFtZQAAApQAAAB4AAAA54pgbadwb3N0AAADDAAAABQAAAAqAIsAUAABAAAAAQAAHQaUsl8PPPUAAwPoAAAAAOdW3L0AAAAA51bcvQAb//4CogJrAAAAAwACAAAAAAAAeJxjYGRgYFb4b8HAwHSTQZpBmmkRA1AEBbAAAE8NAxZ4nGNgZGBgYGGQZwDRDAxMDGgAAAPrACh4nGNgZkpmOMHAysDCQBgwInPsgQBIeTCUMyv8t2BgYFYAmoMKFBgYAN/hBVsAAAABkAAAAn0ATQLZAEMCpQAbeJxjYGBgYmBgYAZiESDJCKZZGAyANAcQguQ8GHIZyv//R7D+7/w/9X8PWC0YAADuugukAAAAAAAAFwBBAF0AAHicY2Bk8GVgYDJgymbgZmAwFjQWVARiZSDpK824Vlr6XzBT9r83jCJ/pzLa/jvMwMjgDFS9iHERgxxYtaiZsZE4EIuKKpuaKCuxsyExnKU0M9IV9FJnSTXaq6pKVdppaDDOcA+MiVn69+cEHS2X9z8naGu5vwWaKf3/H1MX4ywGHgYGYWNhMGJWZmZWlpbtbZRs7JWdK9XYIMU4418vY+m/bsbif2mMRf/6AN2dMDIAeJxtibEKgzAYBi+aSu3QQmeV7OIjONfBTV8hasBJxOdvoj+tlH7Dxx0HXBlQhCnS/cMiLt4O1jy4CyeecmKUDvVJKRxxoxbWFLyEEzJs05vOzZtdWjdO68eM6GHVbjT0GDocMxuWhdbzyMS/Zn7quVXf9gbZeSHqeJxjYGLAD1iAWJshgCEKAALBANw=") format("woff");
+  unicode-range: U+0048,U+006D,U+0077;
+  font-weight: 200;
+  font-display: swap;
+}
 #home .heroCopy h1.silver-title {
-  font-family: "CTS Silver", Inter, sans-serif;
+  font-family: "HT Silver", "CTS Silver", Inter, sans-serif;
   font-weight: 200;
   font-size: 5.85vw;
   font-synthesis: none;

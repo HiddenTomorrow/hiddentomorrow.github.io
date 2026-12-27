@@ -1,5 +1,5 @@
 /* CTS UI locales 2.6 */
-/* Creative Technology Studio · Timeline and Media · PL / EN */
+/* Hidden Tomorrow Studio · Timeline and Media · PL / EN */
 (() => {
   'use strict';
   const i18n=en=>(pl,eng)=>en?eng:pl;
@@ -13,14 +13,14 @@
     const t=i18n(en);
     return `<nav class="hq-foot" aria-label="${t('Więcej o studiu',window.L26("More about the studio","Mehr über das Studio","Meer over de studio"))}">
       <a href="#timeline">${t('Historia studia',window.L26("Studio timeline","Studiogeschichte","Studiogeschiedenis"))}</a><a href="#media">${title('media',en)}</a>
-      <a href="CTS-Press-Kit.zip" download>${window.L26("Press kit","Pressemappe","Persmap")} ↓</a>${out('https://ctshq.itch.io/','itch.io')}
+      <a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} ↓</a>${out('https://ctshq.itch.io/','itch.io')}
       ${out('https://www.youtube.com/@ctshq.studio','YouTube')}${out('https://www.instagram.com/ctshq.studio/','Instagram')}${out('https://www.facebook.com/ctshq.studio/','Facebook')}
       <a href="mailto:${contact}">${contact}</a></nav>`;
   }
   function chapters(en) {
     const t=i18n(en);
     return [
-      [t('Grudzień 2026',window.L26("December 2026","Dezember 2026","December 2026")),'apartment.webp',t('Biurko Agenta K',window.L26("Agent K’s desk","Der Schreibtisch von Agent K","Het bureau van Agent K")),
+      [t('Grudzień 2026',window.L26("December 2026","Dezember 2026","December 2026")),'ht-room.webp',t('Biurko Agenta K',window.L26("Agent K’s desk","Der Schreibtisch von Agent K","Het bureau van Agent K")),
        t('Jeden plik HTML.',window.L26("One HTML file.","Eine HTML-Datei.","Eén HTML-bestand.")),
        t('Najpierw zrobiłem komiks z pomocą AI. Potem pomyślałem, że spróbuję zamienić go w aplikację. Pierwsza wersja mieściła się w jednym pliku HTML.',window.L26("I made a comic with AI, then decided to see if I could turn it into an app. The first version fit into a single HTML file.","Zuerst habe ich mit KI einen Comic gestaltet. Dann wollte ich sehen, ob ich daraus eine App machen könnte. Die erste Version passte in eine einzige HTML-Datei.","Ik maakte een strip met AI en wilde daarna kijken of ik er een app van kon maken. De eerste versie paste in één HTML-bestand.")),
        '#studio',t('Zajrzyj do pracowni',window.L26("Visit the studio","Ins Studio","Bezoek de studio"))],
@@ -30,7 +30,7 @@
        '#rainpunk',t('Wejdź do Warszawy',window.L26("Step into Warsaw","Nach Warschau","Ga naar Warschau"))],
       ['26.12.2026','genesis.webp','Genesis',
        t('Studio z własnym adresem.',window.L26("A home for the studio.","Ein Zuhause für das Studio.","Een thuis voor de studio.")),
-       t('Kod trafił na GitHuba, a Creative Technology Studio dostało własną stronę. Na pierwszym planie był biały most. Długo zastanawiałem się, co słychać na drugim końcu.',window.L26("The code went up on GitHub and Creative Technology Studio got its own website. A white bridge filled the screen. I kept wondering what it sounded like on the other side.","Der Code kam auf GitHub und Creative Technology Studio bekam eine eigene Website. Auf dem Bildschirm war eine weiße Brücke zu sehen. Ich fragte mich immer wieder, wie es wohl am anderen Ende klingt.","De code kwam op GitHub en Creative Technology Studio kreeg een eigen website. Een witte brug vulde het scherm. Ik bleef me afvragen hoe het aan de overkant zou klinken.")),
+       t('Kod trafił na GitHuba, a studio dostało własną stronę. Na pierwszym planie był biały most. Długo zastanawiałem się, co słychać na drugim końcu.',window.L26("The code went up on GitHub and the studio got its own website. A white bridge filled the screen. I kept wondering what it sounded like on the other side.","Der Code kam auf GitHub und das Studio bekam eine eigene Website. Auf dem Bildschirm war eine weiße Brücke zu sehen. Ich fragte mich immer wieder, wie es wohl am anderen Ende klingt.","De code kwam op GitHub en de studio kreeg een eigen website. Een witte brug vulde het scherm. Ik bleef me afvragen hoe het aan de overkant zou klinken.")),
        '#journal',t('Otwórz dziennik',window.L26("Read the journal","Tagebuch lesen","Lees het dagboek"))],
       ['26.12.2026','ocean.webp','Deep Ocean',
        t('Cztery światy. Cztery utwory.',window.L26("Four worlds. Four scores.","Vier Welten. Vier Kompositionen.","Vier werelden. Vier composities.")),
@@ -46,7 +46,7 @@
        '#projects',t('Przejrzyj projekty',window.L26("Browse the projects","Projekte ansehen","Bekijk de projecten"))],
       [t('2027 · plan',window.L26("2027 · planned","2027 · geplant","2027 · gepland")),'eclipse.webp','Eclipse',
        t('Pierwsza gra w Google Play.',window.L26("A first game on Google Play.","Das erste Spiel bei Google Play.","Mijn eerste game op Google Play.")),
-       t('Chcę zobaczyć Rainpunk 2091 w sklepie. Pod tytułem gry, tam, gdzie zwykle czytam nazwy innych twórców, będzie widniało Creative Technology Studio.',window.L26("I want to see Rainpunk 2091 in the store. Below the title, where I usually see other developers’ names, I’ll see Creative Technology Studio.","Ich möchte Rainpunk 2091 im Store sehen. Unter dem Titel, wo ich sonst die Namen anderer Entwickler lese, wird Creative Technology Studio stehen.","Ik wil Rainpunk 2091 in de Play Store zien. Onder de titel, waar ik meestal de namen van andere ontwikkelaars lees, zal Creative Technology Studio staan.")),
+       t('Chcę zobaczyć Rainpunk 2091 w sklepie. Pod tytułem gry, tam, gdzie zwykle czytam nazwy innych twórców, będzie widniało Hidden Tomorrow Studio.',window.L26("I want to see Rainpunk 2091 in the store. Below the title, where I usually see other developers’ names, I’ll see Hidden Tomorrow Studio.","Ich möchte Rainpunk 2091 im Store sehen. Unter dem Titel, wo ich sonst die Namen anderer Entwickler lese, wird Hidden Tomorrow Studio stehen.","Ik wil Rainpunk 2091 in de Play Store zien. Onder de titel, waar ik meestal de namen van andere ontwikkelaars lees, zal Hidden Tomorrow Studio staan.")),
        '#rainpunk',t('Zobacz, co już powstało',window.L26("See the game so far","Zum aktuellen Stand","Bekijk de game tot nu toe"))]
     ];
   }
@@ -55,13 +55,13 @@
     const t=i18n(en),rows=chapters(en);
     return `<div class="hq-story">
       <figure class="hq-window" aria-hidden="true">${rows.map((r,i)=>`<img alt="" class="${i===0?'on':''}" src="${r[1]}" decoding="async" style="object-position:${[50,50,67,70,50,50,70][i]}% 50%">`).join('')}
-        <figcaption><span>CTS &nbsp; / &nbsp; <b>01</b> — ${n(rows.length-1)}</span><span>${rows[0][2]}</span></figcaption>
+        <figcaption><span>HT &nbsp; / &nbsp; <b>01</b> — ${n(rows.length-1)}</span><span>${rows[0][2]}</span></figcaption>
       </figure>
       <div class="hq-spine">${rows.map(([date,pic,alt,h,copy,to,link],i)=>`<article class="hq-chapter${i===0?' on':''}"><div>
         <p class="kicker">${date}</p><h2>${h}</h2><p class="hq-copy">${copy}</p>
         <div class="hq-links">${to==='listen'?listen(link):`<a href="${to}">${link} <span aria-hidden="true">→</span></a>`}</div>
         </div></article>`).join('')}</div>
-    </div><div class="hq-end"><span>Agent K &nbsp; / &nbsp; Creative Technology Studio</span><a href="#media">${title('media',en)} →</a></div>`;
+    </div><div class="hq-end"><span>Agent K &nbsp; / &nbsp; Hidden Tomorrow Studio</span><a href="#media">${title('media',en)} →</a></div>`;
   }
   function art(en) {
     const t=i18n(en);
@@ -75,7 +75,7 @@
     const gallery=(a,b)=>all.slice(a,b).map(([src,name],i)=>`<button type="button" data-pic="${i+a}" aria-haspopup="dialog">
       <img alt="" loading="lazy" src="${src}"><span>${name} <i aria-hidden="true">＋</i></span></button>`).join('');
     return `<div class="hq-feature">
-      <a class="hq-film" href="${trailer}" target="_blank" rel="noopener noreferrer" aria-label="${t('Zobacz zwiastun w serwisie YouTube',window.L26("Watch on YouTube","Auf YouTube ansehen","Bekijk op YouTube"))}"><img src="share-rainpunk.jpg" alt="Rainpunk 2091"><span aria-hidden="true">▶</span></a>
+      <a class="hq-film" href="${trailer}" target="_blank" rel="noopener noreferrer" aria-label="${t('Zobacz zwiastun w serwisie YouTube',window.L26("Watch on YouTube","Auf YouTube ansehen","Bekijk op YouTube"))}"><img src="ht-rainpunk.jpg" alt="Rainpunk 2091"><span aria-hidden="true">▶</span></a>
       <div><p class="kicker">Rainpunk 2091 &nbsp; / &nbsp; 00:30</p><h2>${t('Nie odwracaj się.',window.L26("Don’t turn around.","Dreh dich nicht um.","Draai je niet om."))}</h2>
       <p class="hq-copy">${t('Warszawa, 02:17. Ktoś odpowiada na wiadomości z kont zaginionych kobiet. Głos jednej z nich znasz aż za dobrze.',window.L26("Warsaw, 02:17. Someone is replying to messages from the accounts of missing women. You know one of those voices all too well.","Warschau, 02:17 Uhr. Jemand antwortet über die Konten vermisster Frauen auf Nachrichten. Eine ihrer Stimmen kennst du nur zu gut.","Warschau, 02.17 uur. Iemand beantwoordt berichten via de accounts van vermiste vrouwen. Een van hun stemmen ken je maar al te goed."))}</p>
       <div class="hq-links">${out(trailer,t('Zwiastun',window.L26("Trailer","Trailer","Trailer"))+' · 16:9')}${out(clip,'Shorts · 9:16')}</div>
@@ -85,10 +85,10 @@
       <div class="hq-pics">${gallery(0,6)}</div></div>
     <div class="hq-block"><div class="hq-row"><h2>${t('Światy studia',window.L26("Studio worlds","Studiowelten","Studiowerelden"))}</h2>${listen(t('Odsłuch',window.L26("Listening room","Hörraum","Luisterruimte")))}</div>
       <div class="hq-pics hq-worlds">${gallery(6,10)}</div></div>
-    <div class="hq-block hq-press"><div><p class="kicker">Creative Technology Studio &nbsp; / &nbsp; PL + EN</p><h2>${t('Dla mediów',window.L26("For the press","Für die Presse","Voor de pers"))}</h2>
-      <p class="hq-copy">${t('Logo CTS, dwie grafiki oraz informacje o studiu i grze Rainpunk 2091 po polsku i angielsku.',window.L26("The CTS logo, two images, and notes on the studio and Rainpunk 2091 in Polish and English.","Das CTS-Logo, zwei Bilder und Informationen zum Studio und zu Rainpunk 2091 auf Polnisch und Englisch.","Het CTS-logo, twee beelden en informatie over de studio en Rainpunk 2091 in het Pools en Engels."))}</p>
-      <div class="hq-links"><a href="CTS-Press-Kit.zip" download>${window.L26("Press kit","Pressemappe","Persmap")} · ZIP ↓</a><a href="mailto:${contact}">${contact}</a></div></div>
-      <img src="share-studio.jpg" loading="lazy" alt="Creative Technology Studio"></div>
+    <div class="hq-block hq-press"><div><p class="kicker">Hidden Tomorrow Studio &nbsp; / &nbsp; PL + EN</p><h2>${t('Dla mediów',window.L26("For the press","Für die Presse","Voor de pers"))}</h2>
+      <p class="hq-copy">${t('Archiwalne logo studia, dwie grafiki oraz informacje o studiu i grze Rainpunk 2091 po polsku i angielsku.',window.L26("The original studio logo, two images, and notes on the studio and Rainpunk 2091 in Polish and English.","Das ursprüngliche Studiologo, zwei Bilder und Informationen zum Studio und zu Rainpunk 2091 auf Polnisch und Englisch.","Het oorspronkelijke studiologo, twee beelden en informatie over de studio en Rainpunk 2091 in het Pools en Engels."))}</p>
+      <div class="hq-links"><a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} · ZIP ↓</a><a href="mailto:${contact}">${contact}</a></div></div>
+      <img src="ht-share.jpg" loading="lazy" alt="Hidden Tomorrow Studio"></div>
     <div class="hq-end"><a href="#projects">${t('Wszystkie projekty',window.L26("All projects","Alle Projekte","Alle projecten"))} →</a><a href="#timeline">${title('timeline',en)} →</a></div>
     <dialog class="hq-view" aria-labelledby="hq-caption">
       <div><span id="hq-caption" aria-live="polite"></span><button type="button" data-close autofocus aria-label="${t('Zamknij',window.L26("Close","Schließen","Sluiten"))}">×</button></div>
@@ -97,7 +97,7 @@
   }
   function html(route,en) {
     const t=i18n(en),story=route==='timeline',other=story?'media':'timeline';
-    return `<section class="hq" id="${route}"><div class="hq-title"><div><p class="kicker"><a href="#home">CTS</a> &nbsp; / &nbsp; ${story?window.L26("Timeline","Zeitleiste","Tijdlijn"):t('Archiwum',window.L26("Archive","Archiv","Archief"))}</p>
+    return `<section class="hq" id="${route}"><div class="hq-title"><div><p class="kicker"><a href="#home">HT</a> &nbsp; / &nbsp; ${story?window.L26("Timeline","Zeitleiste","Tijdlijn"):t('Archiwum',window.L26("Archive","Archiv","Archief"))}</p>
       <h1>${title(route,en)}<span>.</span></h1></div><a href="#${other}">${title(other,en)} →</a></div>
       ${story?timeline(en):media(en)}</section>`;
   }

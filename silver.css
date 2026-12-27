@@ -1,32 +1,29 @@
-/* Eclipse Silver. One optical unit equals the height of the disc. */
+/* A — horizontal monogram. Keep the four worlds’ ambient light on the disc. */
 .silver-logo{
-  --halo:color-mix(in srgb,var(--accent,#ccbaff) 65%,white);
-  font-size:clamp(29px,3.55vw,72px);
-  display:inline-flex;align-items:center;gap:.22em;flex:none;
+  --sign:url(ht-a.svg);
+  --halo:var(--accent,#ccbaff);
+  font-size:clamp(29px,3.55vw,72px);position:relative;
+  display:inline-flex;align-items:center;flex:none;
   color:#fff;filter:drop-shadow(0 .04em .07em #0005);
 }
+.silver-logo .letters{
+  display:block;width:3.16em;aspect-ratio:680/304;
+  background:var(--sign) center/contain no-repeat;
+  position:relative;overflow:hidden;
+}
 .silver-logo .disc{
-  display:block;width:1em;height:1em;background:url(mark.svg?v=233) center/contain no-repeat;
-  position:relative;
+  position:absolute;display:block;width:35%;aspect-ratio:1;left:4.85%;border-radius:50%;
+  box-shadow:0 0 .11em var(--halo);transition:box-shadow 1s;
 }
 .silver-logo .disc:before{
-  content:"";position:absolute;inset:2% 6% 6% 2%;border-radius:50%;
-  box-shadow:inset 0 0 .07em var(--halo),0 0 .21em -.025em var(--halo);
-}
-.silver-logo .letters{
-  display:block;width:3.34em;aspect-ratio:340/60;
-  background:url(cts.svg?v=233) center/contain no-repeat;
-  position:relative;overflow:hidden;
+  content:"";position:absolute;inset:2%;border-radius:50%;
+  box-shadow:0 0 .25em -.02em var(--halo);opacity:.4;
 }
 #mast .brand,.footBottom .brand{min-height:44px}
 #mast .brand{min-width:0}
 #mast.scrolled .silver-logo{font-size:clamp(25px,2.3vw,49px)}
 .footBottom .silver-logo{font-size:clamp(27px,2vw,45px)}
-#intro .silver-logo{font-size:min(19vw,15dvh,145px)}
-#intro .wordmark:has(.silver-logo){animation:none}
-#intro .brand:has(.silver-logo){display:flex;justify-content:center;margin:0}
-#intro .wordmark:has(.silver-logo) p{font-size:clamp(10px,1.04vw,21px);line-height:1.55}
-body[data-theme=genesis]:not([data-light=night]) #mast.floating .letters{filter:brightness(.18)}
+body[data-theme=genesis]:not([data-light=night]) #mast.floating .letters{filter:drop-shadow(0 1px 1.4px #090715)}
 body[data-theme=genesis] #mast.floating .disc{--halo:#bd7919}
 @media(max-width:1020px){
   #mast .silver-logo{font-size:25px}
@@ -40,32 +37,28 @@ body[data-theme=genesis] #mast.floating .disc{--halo:#bd7919}
 @media(max-width:370px){
   #mast .brand .silver-logo{font-size:clamp(18px,6.35vw,23px)}
 }
-.silver-logo{gap:0;--halo:#deedff}
-.silver-logo .disc{width:1.28em;height:1.28em;margin:-.14em -.68em -.14em -.14em}
-.silver-logo .letters{width:2.7em}
-.silver-logo .disc:before{inset:13%;box-shadow:0 0 .11em var(--halo);opacity:.4}
-#mast .silver-logo{--halo:var(--accent)}
-#mast .disc{transition:filter 1s}
-body[data-theme=genesis] #mast .disc{filter:sepia(1) saturate(4)}
-body[data-theme=singularity] #mast .disc{filter:sepia(1) saturate(7) hue-rotate(-28deg)}
-body[data-theme=ocean] #mast .disc{filter:sepia(1) saturate(5) hue-rotate(145deg)}
-body[data-theme=eclipse] #mast .disc{filter:sepia(.7) saturate(4) hue-rotate(215deg)}
-#mast .disc:after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 12% 50%,#fff5,transparent 16%);transition:opacity 1s}
-body[data-theme=ocean] #mast .disc:after{background:linear-gradient(transparent 48%,#fff 50%,transparent 52%);transform:scaleX(1.5)}
-body:is([data-theme=singularity],[data-theme=genesis]) #mast .disc:after{background:repeating-conic-gradient(#fff9 0deg,transparent 4deg,transparent 7deg);mask-image:radial-gradient(transparent 50%,black 53%,transparent 69%)}
-body[data-theme=eclipse] #mast .disc:after{box-shadow:inset .13em 0 .17em -.14em #fff}
+/* D — reveal the eclipse and the wordmark independently from a single master. */
+#intro .silver-logo{--sign:url(ht-d.svg);width:min(83vw,67dvh,780px);aspect-ratio:760/440}
+#intro .disc,#intro .letters{
+  position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
+  border-radius:0;box-shadow:none;background:var(--sign) center/contain no-repeat;
+}
+#intro .disc{clip-path:inset(0 0 32%);transform-origin:50% 34%}
+#intro .disc:before{display:none}
+#intro .letters{mask:linear-gradient(transparent 68%,black 68%)}
+#intro .wordmark:has(.silver-logo){animation:none}
+#intro .brand:has(.silver-logo){display:flex;justify-content:center;margin:0}
 #intro[open]:not(.aud-invite){animation-duration:3.5s}
 #intro.aud-invite:before{animation-delay:1.4s}
 @media(prefers-reduced-motion:no-preference){
  body[data-motion=on] #intro[open] .disc{animation:corona 1.65s both}
  body[data-motion=on] #intro[open] .letters{animation:silver-rise 1s .91s both}
- body[data-motion=on] #intro[open] .wordmark p{animation:open .95s 1.49s both}
  body[data-motion=on] #intro .aud-choice{animation:open .65s 1.55s both}
  body[data-motion=on] #intro.aud-hold .aud-choice{animation:none}
  body[data-motion=on]:not([data-quality=eco]) .disc:before{animation:breathe 6s ease-in-out infinite alternate}
  body[data-motion=on]:not([data-quality=eco]) .silver-logo .letters:after{
  content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 43%,white 50%,transparent 57%) 100% 0/300% 100% no-repeat;
- -webkit-mask:url(cts.svg?v=233) center/contain no-repeat;mask:url(cts.svg?v=233) center/contain no-repeat;animation:silver-glint 16s 3s infinite}
+ -webkit-mask:var(--sign) center/contain no-repeat;mask:var(--sign) center/contain no-repeat;animation:silver-glint 16s 3s infinite}
  body[data-motion=on] #intro .silver-logo .letters:after{animation:silver-glint 14s 1.3s 1}
 }
 @keyframes silver-glint{0%{background-position:100% 0}9%,100%{background-position:0 0}}
