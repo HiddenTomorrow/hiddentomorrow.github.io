@@ -41,9 +41,9 @@ window.Signature=(()=>{
         .cts-social{margin:0 var(--pad);display:flex;align-items:flex-start;gap:4px 18px;flex-wrap:wrap;padding-bottom:24px}
         .cts-social .privacy{margin:0;padding:0;min-width:0}
         .cts-social nav{display:flex;gap:2px;align-items:center}
-        .cts-social a[target]{display:grid;place-items:center;width:44px;height:44px;color:#cad2df;border-radius:50%;transition:background .22s,color .22s}
-        .cts-social a[target]:is(:hover,:focus-visible){color:white;background:color-mix(in srgb,var(--accent) 23%,transparent)}
-        .cts-social a:focus-visible{outline:2px solid var(--accent)}
+        .cts-social nav a[target]{display:grid;place-items:center;width:44px;height:44px;color:#cad2df;border-radius:50%;transition:background .22s,color .22s}
+        .cts-social nav a[target]:is(:hover,:focus-visible){color:white;background:color-mix(in srgb,var(--accent) 23%,transparent)}
+        .cts-social nav a:focus-visible{outline:2px solid var(--accent)}
         .cts-social svg{width:21px;height:21px}
       </style>
       <nav aria-label="${en?'CTS social media':'Media społecznościowe CTS'}">
