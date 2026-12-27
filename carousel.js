@@ -30,6 +30,7 @@
     const live = wrap.querySelector('.cs-reader');
     viewport.append(grid);
     const mod = (v,n) => ((v%n)+n)%n;
+    let pending=0;
     let mobile, total, index, motion, gesture, stage, hint, blockClick = false;
     const start = pos => mobile ? pos * 4 : pos;
     function page(pos) {
@@ -74,7 +75,7 @@
       const focus = cards.find(c=>c===document.activeElement);
       const chosen = cards.find(c=>c.dataset.project===restoreId) || focus;
       restoreId=null;
-      gesture=null;
+      gesture=null; pending=0;
       motion?.cancel(); motion=null;
       hint?.cancel();
       mobile=phone.matches;
@@ -120,14 +121,23 @@
       stage={dir,target,width};
       return stage;
     }
-    function move(dir,target=mod(index+dir,total),from=0){
-      if(motion||gesture)return;
+    function move(dir,target,from=0,fast=false){
+      if(gesture)return;
+      if(motion){
+        // Keep quick clicks, but bound the queue so a held key cannot set off a long tour.
+        if(target===undefined){
+          pending=Math.max(-3,Math.min(3,pending+dir));
+          motion.updatePlaybackRate?.(1.7);
+        }
+        return;
+      }
+      target ??= mod(index+dir,total);
       hinted=true;
       hint?.cancel();
-      if(still()||!grid.animate){show(target);return}
+      if(still()||!grid.animate){pending=0;show(target);return}
       const {width}=prepare(dir,target);
       const end=target===index?0:-dir*width;
-      const timing={duration:target===index?245:Math.max(260,590*(1-Math.abs(from)/width)),easing:'cubic-bezier(.22,.69,.19,1)'};
+      const timing={duration:target===index?245:Math.max(260,(fast?300:590)*(1-Math.abs(from)/width)),easing:'cubic-bezier(.22,.69,.19,1)'};
       const slide=motion=grid.animate([{transform:'translateX('+from+'px)'},{transform:'translateX('+end+'px)'}],{...timing,fill:'forwards'});
       if(document.body.dataset.quality!=='eco' && target!==index){
         for(const img of grid.querySelectorAll('a:not([inert]) :is(img,.poster-motion), [data-arriving] :is(img,.poster-motion)')){
@@ -136,7 +146,17 @@
             {transform:'none',opacity:1,filter:'none'}],timing);
         }
       }
-      slide.onfinish=()=>{if(slide===motion){motion=null;slide.cancel();show(target)}};
+      slide.onfinish=()=>{
+        if(slide!==motion)return;
+        motion=null;
+        slide.cancel();
+        show(target);
+        if(pending){
+          const step=Math.sign(pending);
+          pending-=step;
+          move(step,undefined,0,true);
+        }
+      };
     }
     on(prev,'click',()=>move(-1));
     on(next,'click',()=>move(1));
@@ -183,6 +203,16 @@
     },{capture:true});
     on(phone,'change',reset);
     reset();
+    // Fetch adjacent art when the gallery approaches, without delaying the homepage hero.
+    const warm=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      for(const dir of [-1,1])for(const card of page(mod(index+dir,total))){
+        const image=card.querySelector('img');
+        if(image)image.loading='eager';
+      }
+      warm.disconnect();
+    },{rootMargin:'320px 0px'});
+    warm.observe(viewport);
     const intro=new IntersectionObserver(entries=>{
       if(!entries.some(e=>e.intersectionRatio>=.3))return;
       intro.disconnect();
@@ -192,7 +222,7 @@
     },{threshold:.3});
     if(!hinted)intro.observe(viewport);
     return ()=>{
-      ctrl.abort();intro.disconnect();hint?.cancel();motion?.cancel();motion=null;
+      ctrl.abort();warm.disconnect();intro.disconnect();hint?.cancel();motion?.cancel();motion=null;
       wrap.replaceWith(grid);
       grid.style.removeProperty('transform');
       for(const card of cards){
