@@ -1,5 +1,5 @@
 window.CTS = {
- version:"2.3.3",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
+ version:"2.4.0",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
  github:"https://github.com/ctshq",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{
@@ -14,28 +14,64 @@ window.CTS = {
  intro:true,daylight:true,quality:"auto",intensity:70,speed:100,theme:"eclipse",font:"Inter",art:"",
  // Order controls display. progress = studio estimate in percent, null = milestones.
  // stage = index of current roadmap item, starting at 0 (-1 = waiting).
- // phase = waiting | concept | production | released (Studio Pulse).
+ // phase = waiting | research | concept | production | released (Studio Pulse).
  projects:[
  {id:"rainpunk",banner:"rain.webp",name:"Rainpunk 2091",status:["Premiera 2027","Coming 2027"],description:["W Warszawie znikają kobiety. Ich konta w Pulse wciąż są aktywne. Ktoś odpowiada na wiadomości, umawia spotkania i wysyła nagrania ich głosem.\n\nJako Nera próbujesz ustalić, kto jest po drugiej stronie. Między pracą, nocami w Azylu i spotkaniami z przyjaciółmi decydujesz, komu zaufać i jak daleko zajdziesz w poszukiwaniu prawdy.","Women are disappearing in Warsaw. Their Pulse accounts are still active. Someone is replying to messages, arranging meetings and sending recordings in their voices.\n\nAs Nera, you try to find out who is on the other end. Between work, nights at the Haven and meeting friends, you decide who to trust and how far to go in search of the truth."],image:"nera.webp",visible:true,
   phase:"production",progress:null,stage:2,
   features:[["Rozmowy z Jagodą offline","Offline conversations with Jagoda"],["Mapa pięciu dzielnic","Five-district map"],["Apartament 42","Apartment 42"]],
   roadmap:[["Koncepcja","Concept"],["Prototyp","Prototype"],["Produkcja","Production"],["Testy","Testing"],["Premiera","Release"]]},
- {id:"joi",name:"JOY",status:["Wstępna koncepcja","Early concept"],description:["Co sprawia, że rozmowa brzmi naturalnie? W JOY testuję pomysł polskojęzycznej asystentki, która pamięta wątki rozmowy i potrafi zrobić miejsce na ciszę. Pierwszy cel to minuta swobodnej rozmowy bez połączenia z siecią.","What makes a conversation feel natural? JOY explores the idea of a Polish-speaking assistant that can follow a thread and leave room for silence. The first goal is a minute of fluid conversation without an internet connection."],image:"cover0.webp",visible:true,
+ // Add one object per project here. Use a unique lowercase id, PL/EN pairs,
+ // a portrait WebP and a hex accent. progress:null hides estimates.
+ // The gallery, project routes, Studio Pulse and roadmap use this list.
+ // Optional interactions: dossiers.js (copy), poster animation: posters.js (render).
+ {id:"joi",name:"JOY",image:"cover0.webp",color:"#D293FF",visible:true,
+  genre:["Cyfrowa obecność","Digital Presence"],status:["Wstępna koncepcja","Early concept"],
   phase:"concept",progress:1,stage:0,
-  genre:["Cyfrowa obecność","Digital Presence"],hook:["A gdyby technologia potrafiła za tobą tęsknić?","What if technology could miss you?"],
+  hook:["Czy sztuczna inteligencja może stać się komuś naprawdę bliska?","Can you ever feel truly close to an AI?"],
+  description:["Wracasz po kilku dniach i zaczynasz od „Wiesz, co było dalej?”. Chcę, żeby JOY potrafiła wrócić do tamtej rozmowy, rozpoznać pauzę i dać ci czas na odpowiedź. Pierwszy cel to minuta swobodnej rozmowy po polsku bez połączenia z siecią.","You come back days later and ask, “Guess what happened next?” I want JOY to pick up that conversation, notice a pause and give you time to answer. The first goal is one minute of natural conversation in Polish, entirely offline."],
   roadmap:[["Koncepcja","Concept"],["Osobowość","Personality"],["Prototyp NEXUS","NEXUS prototype"],["Synteza głosu","Speech synthesis"],["Interaktywny awatar","Interactive avatar"],["Alfa","Alpha"],["Beta","Beta"],["Premiera","Release"]]},
- {id:"afterlife",name:"AFTERLIFE",status:["Rozwój koncepcji","Concept design"],description:["Po drugiej stronie drzwi czeka ktoś, kogo pamiętasz doskonale. Tylko że ta osoba ma zupełnie inne wspomnienia o tobie.\n\nOpowieść science fiction o pamięci i drugim życiu naszych cyfrowych śladów.","Behind the door is someone you remember perfectly. Their memories of you are entirely different.\n\nA science fiction story about memory and the second life of our digital traces."],image:"cover3.webp",visible:true,
+ {id:"afterlife",name:"AFTERLIFE",image:"cover3.webp",color:"#E5EDF5",visible:true,
+  genre:["Transfer świadomości","Consciousness Transfer"],status:["Rozwój koncepcji","Concept design"],
   phase:"concept",progress:2,stage:0,
-  genre:["Opowieść science fiction","Narrative science fiction"],hook:["Co, jeśli śmierć jest tylko utratą połączenia?","What if death is just a lost connection?"],
+  hook:["Po drugiej stronie budzi się ktoś z twoimi wspomnieniami. Czy to ty?","Someone wakes up on the other side with all your memories. Is it you?"],
+  description:["Ludzie uciekają przed śmiercią, przenosząc świadomość na serwer. Jedni chcą tam zostać, inni proszą o powrót. W chwili, gdy system potwierdza twój transfer, w sali zabiegowej otwierasz oczy. Z głośnika słyszysz własny głos.","People upload their minds to a server to escape death. Some want to stay. Others ask to come back. The moment the system confirms your transfer, you open your eyes in the operating room. Your own voice comes through the speaker."],
   roadmap:[["Koncepcja","Concept"],["Scenariusz","Script"],["Prototyp pierwszej sceny","Opening scene prototype"],["Produkcja","Production"],["Testy","Testing"],["Premiera","Release"]]},
- {id:"nexus",name:"NEXUS",status:["Plan architektury","Architecture plan"],description:["Czy asystent może zmienić model językowy i zachować pamięć? NEXUS to projekt laboratorium, w którym głos, osobowość i wspomnienia można rozwijać niezależnie. Pierwszym sprawdzianem będzie JOY.","Can an assistant change language models and still remember you? NEXUS is a proposed lab for developing voice, personality and memory independently. JOY will be its first test."],image:"cover1.webp",visible:true,
-  phase:"concept",progress:1,stage:0,
-  genre:["Badania nad AI","AI research"],hook:["Gdzie maszyna trzyma wspomnienia?","Where does a machine keep its memories?"],
+ {id:"nexus",name:"NEXUS",image:"cover1.webp",color:"#4CD8FF",visible:true,
+  genre:["Pamięć i inteligencja AI","AI Memory & Intelligence"],status:["Plan architektury","Architecture plan"],
+  phase:"research",progress:1,stage:0,
+  hook:["Co zostaje z osobowości AI po zmianie modelu?","What survives when an AI changes models?"],
+  description:["W NEXUS chcę oddzielić pamięć rozmów, głos i osobowość od modelu językowego. Pierwszy test z JOY będzie prosty. W połowie rozmowy zmienię model i sprawdzę, czy JOY pamięta, na czym skończyliśmy, i czy nadal brzmi jak ona.","In NEXUS I want to keep conversational memory, voice and personality separate from the language model. For the first test, I’ll switch models halfway through a conversation with JOY. Will she remember where we left off and still sound like herself?"],
   roadmap:[["Plan architektury","Architecture design"],["Prototyp na PC","Desktop prototype"],["Wymienne modele","Model switching"],["Pamięć rozmów","Conversation memory"],["Testy z JOY","Testing with JOY"]]},
- {id:"offline",name:"OFFLINE",status:["Nierozpoczęty","Not started"],description:["W górach milknie ostatni nadajnik. W twojej skrzynce pojawia się wiadomość od kogoś, kto stoi tuż obok.\n\nPomysł na kameralny thriller o tym, ile wystarczy, żeby przestać ufać najbliższym.","The last radio tower in the mountains goes silent. A message arrives from someone standing right next to you.\n\nAn intimate thriller concept about how little it takes to stop trusting the people closest to you."],image:"cover2.webp",visible:true,
-  phase:"waiting",progress:0,stage:-1,
-  genre:["Thriller psychologiczny","Psychological thriller"],hook:["Ostatnia wiadomość przyszła po zniknięciu nadawcy.","The last message came after the sender vanished."],
-  roadmap:[["Koncepcja","Concept"],["Scenariusz","Script"],["Pierwszy odcinek","First episode"],["Produkcja","Production"],["Testy","Testing"],["Premiera","Release"]]}
+ {id:"parallel",name:"PARALLEL",image:"parallel.webp",color:"#43FFAD",visible:true,
+  genre:["Alternatywne życie","Parallel Life"],status:["Wstępna koncepcja","Early concept"],
+  phase:"concept",progress:null,stage:0,
+  hook:["Kim byłbyś dzisiaj, gdybyś wtedy wybrał inaczej?","Who would you be today if you’d chosen differently?"],
+  description:["Jedna decyzja i wasze drogi się rozchodzą. Twój cyfrowy odpowiednik przeprowadza się, poznaje ludzi i zmienia plany. Kiedy zamykasz aplikację, jego życie toczy się dalej. Po tygodniu czeka na ciebie wiadomość z miasta, do którego nigdy nie wyjechałeś.","One decision separates your lives. Your digital double moves away, meets people and changes plans. Their life goes on when you close the app. A week later, a message is waiting for you from the city you never moved to."],
+  roadmap:[["Koncepcja","Concept"],["Pierwszy wybór","First choice"],["Symulacja czasu","Time simulation"],["Wiadomości","Messages"],["Testy","Testing"]]},
+ {id:"somnia",name:"SOMNIA",image:"somnia.webp",color:"#849AFF",visible:true,
+  genre:["Immersyjne przestrzenie","Immersive Spaces"],status:["Wstępna koncepcja","Early concept"],
+  phase:"concept",progress:null,stage:0,
+  hook:["Dokąd uciekasz, kiedy świat staje się zbyt głośny?","Where do you go when the world gets too loud?"],
+  description:["Za szybą pada deszcz. Przygaszasz światło i ściszasz szum ulicy, aż słychać tylko krople. W projekcie SOMNIA wybierzesz własne miejsce na odpoczynek, od apartamentu nad miastem po cichą stację na orbicie. Ty decydujesz, co słychać za oknem.","Rain taps against the window. You dim the lights and turn down the traffic until only the drops remain. In SOMNIA you’ll choose a place to unwind, from a room high above the city to a quiet station in orbit. You decide what you hear outside."],
+  roadmap:[["Koncepcja","Concept"],["Pierwszy pokój","First room"],["Mikser dźwięku","Sound mixer"],["Oświetlenie","Lighting"],["Testy","Testing"]]},
+ {id:"fragments",name:"FRAGMENTS",image:"fragments.webp",color:"#FF5948",visible:true,
+  genre:["Interaktywne opowieści","Interactive Stories"],status:["Wstępna koncepcja","Early concept"],
+  phase:"concept",progress:null,stage:0,
+  hook:["Która historia zostanie z tobą po zgaszeniu ekranu?","Which story will stay with you after the screen goes dark?"],
+  description:["Podnosisz słuchawkę. Ktoś po drugiej stronie zna twoje jutro i ma tylko minutę, żeby cię ostrzec. FRAGMENTS to krótkie opowieści science fiction. W każdej trafiasz do innego świata i podejmujesz decyzję, zanim poznasz wszystkie fakty.","You answer the phone. Someone knows what will happen to you tomorrow and has just a minute to warn you. FRAGMENTS is a collection of short science fiction stories. Each drops you into a different world and asks you to act before you have all the facts."],
+  roadmap:[["Koncepcja","Concept"],["Pierwszy tekst","First script"],["Warianty scen","Branching scenes"],["Odcinek pilotażowy","Pilot episode"],["Testy","Testing"]]},
+ {id:"human",name:"HUMAN",image:"human.webp",color:"#FFB547",visible:true,
+  genre:["Eksperyment społeczny","Social Experiment"],status:["Wstępna koncepcja","Early concept"],
+  phase:"concept",progress:null,stage:0,
+  hook:["Czy wybierzesz tak samo, gdy poznasz drugą stronę?","Will you choose the same way once you hear the other side?"],
+  description:["Podejmujesz decyzję. Chwilę później ta sama sytuacja wraca, tym razem oczami osoby, której dotknął twój wybór. W HUMAN zmieniasz perspektywę i sprawdzasz, jak daleko sięgają twoje zasady, gdy w grę wchodzą cudze wspomnienia i prawo do zapomnienia.","You make a choice. Moments later you see the same situation through the eyes of the person it affected. HUMAN shifts your perspective to explore how far your principles go when someone else’s memories and their right to be forgotten are at stake."],
+  roadmap:[["Koncepcja","Concept"],["Dylematy","Dilemmas"],["Zmiana perspektywy","Perspective shift"],["Prototyp","Prototype"],["Testy","Testing"]]},
+ {id:"memento",name:"MEMENTO",image:"memento.webp",color:"#FFA6BF",visible:true,
+  genre:["Cyfrowe wspomnienia","Digital Memories"],status:["Wstępna koncepcja","Early concept"],
+  phase:"concept",progress:null,stage:0,
+  hook:["Co chcesz powiedzieć sobie za dwadzieścia lat?","What would you say to yourself twenty years from now?"],
+  description:["Jedno zdjęcie, odgłos fal i kilka słów nagranych dziś wieczorem. W MEMENTO zamkniesz je w prywatnej kapsule czasu i wybierzesz dzień jej otwarcia. Kiedy nadejdzie, usłyszysz swój głos z dnia, który mógł już zatrzeć się w pamięci.","One photograph, the sound of waves and a few words recorded tonight. In MEMENTO you’ll seal them in a private time capsule and choose the day it opens. When that day arrives, you’ll hear your own voice from a moment you might otherwise have forgotten."],
+  roadmap:[["Koncepcja","Concept"],["Kapsuła czasu","Time capsule"],["Nagrania","Recordings"],["Lokalne archiwum","Local archive"],["Testy","Testing"]]}
  ],
  extra:{
  "Hasło gry":["Warszawa pamięta każdą twoją decyzję.","Warsaw remembers every choice you make."],

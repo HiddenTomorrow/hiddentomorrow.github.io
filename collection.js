@@ -17,7 +17,8 @@
       ${value===null?'':`<span class="cs-line" aria-hidden="true" style="--pct:${value}%"><i></i></span>`}`;
   }
   function card(p,i,en){
-    return `<a data-project="${esc(p.id)}" href="#${esc(p.id)}">
+    const hue=/^#[0-9a-f]{6}$/i.test(p.color)?`style="--hue:${p.color}"`:"";
+    return `<a ${hue} data-project="${esc(p.id)}" href="#${esc(p.id)}">
       <div class="poster">
         <img loading="lazy" src="${esc(p.image)}" alt="">
         <span class="cs-index" aria-hidden="true">${count(i+1)}</span>
@@ -76,7 +77,7 @@
   function pulseHTML(en){
     const list=projects();
     const groups=[
-      ['production','W produkcji','In development'],['concept','Koncepcje','Concepts'],
+      ['production','W produkcji','In development'],['research','Badania','Research'],['concept','Koncepcje','Concepts'],
       ['waiting','Oczekujące','Waiting'],['released','Wydane','Released']
     ];
     const lead=list.find(p=>p.id==='rainpunk');

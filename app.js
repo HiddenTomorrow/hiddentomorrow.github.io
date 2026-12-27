@@ -172,6 +172,7 @@ function startHome(){
   };
   refreshScene();
   const stopCollection=startCollection(en);
+  const stopCarousel=window.CTSCarousel.mount($("#projects"),en,backTo?.id);
   const stopPosters=window.startPosters();
   const rain=game?window.atmosphere($('.flag canvas'),'rain'):null;
   const stopApartment=startApartment(en);
@@ -185,7 +186,7 @@ function startHome(){
   }
   function neutral(){vista.style.removeProperty('--shift-x');vista.style.removeProperty('--shift-y')}
   hero.addEventListener('pointermove',parallax);hero.addEventListener('pointerleave',neutral);
-  return ()=>{refreshScene=null;stopPosters();stopCollection?.();ro.disconnect();stopApartment();stopDock();layer();rain?.()};
+  return ()=>{refreshScene=null;stopPosters();stopCarousel?.();stopCollection?.();ro.disconnect();stopApartment();stopDock();layer();rain?.()};
 }
 function updateWallpaper(){
   const link=$('[data-skin=genesis]+a');
@@ -314,6 +315,7 @@ function navigate(force=false,keep=false){
   const opened=keep&&!changed?$$('.notes details').map(d=>d.open):[];
   if(changed||force){
     cleanup?.();route=next;body.dataset.route=route;
+    if(p?.color)head.style.setProperty("--ink",p.color);else head.style.removeProperty("--ink");
     main.innerHTML=p?(p===game?rainHTML(p,en):dossierHTML(p,en)):home();
     if(p){
       const anchor=$(p===game?'#rp-log':'.dx-about');
@@ -486,7 +488,7 @@ function bounds(el){
   if(!el)return;
   el=el.querySelector('.poster')||el;
   const r=el.getBoundingClientRect();
-  if(r.bottom<head.offsetHeight||r.top>innerHeight)return;
+  if(!r.width||!r.height||r.right<=0||r.left>=innerWidth||r.bottom<head.offsetHeight||r.top>innerHeight)return;
   return {top:r.top,left:r.left,width:r.width,height:r.height,src:el.querySelector('img')?.src};
 }
 function scrollState(){

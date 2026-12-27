@@ -126,38 +126,116 @@
       point(g,x,y,1.8,'#ffffff',sin(PI*u));
     }
   }
-  function offline(g,t,n){
-    const dark=(t%7>2.23&&t%7<2.66)||(t%7>2.8&&t%7<3.07);
-    if(dark){
-      g.fillStyle='#192135';g.globalAlpha=.96;
-      g.beginPath();g.moveTo(274,168);g.lineTo(287,165);g.lineTo(287,183);g.lineTo(274,187);g.fill();
-      bloom(g,280,176,32,'#112335',.7);
-    }else {
-      bloom(g,280,176,40,'#ffb95e',.38+.12*sin(2*t));
-      // A warm shaft of light cuts across the moving snow.
-      const shaft=g.createLinearGradient(280,176,182,214);
-      shaft.addColorStop(0,'#ffcb86');shaft.addColorStop(1,'#ffbb6400');
-      g.globalAlpha=.11+.06*sin(t*2.4);g.fillStyle=shaft;
-      g.beginPath();g.moveTo(276,168);g.lineTo(170,186);g.lineTo(186,239);g.lineTo(286,181);g.fill();
+  // New portrait overlays are registered on a 358 × 500 design grid. Keep
+  // image landmarks here so regrading or swapping an asset stays local.
+  function parallel(g,t,n){
+    const seam=179, pulse=.5+.5*cos(t*1.7);
+    g.save();
+    g.translate(seam,147);g.scale(.085,1);
+    bloom(g,0,0,280,'#00fa9a',.13+.25*pulse);
+    bloom(g,0,0,190,'#b4ffdc',.2+.22*pulse);
+    g.restore();
+    for(let i=0;i<2;i++){
+      const u=frac(.25*t+.5*i), y=(i?1-u:u)*333;
+      bloom(g,seam,y,27,'#46ffb7',.5*sin(PI*u));
+      bloom(g,seam,y,6,'#ebffed',sin(PI*u));
     }
-    const beacon=Math.pow(.5+.5*cos(t*3.1),7);
-    bloom(g,379,48,22,'#ff122f',.1+.89*beacon);
-    point(g,379,48,2.4,'#fff5f0',beacon);
-    g.strokeStyle='#ff394d';g.lineWidth=.9;g.globalAlpha=.42*beacon;
-    g.beginPath();g.moveTo(355,48);g.lineTo(403,48);g.stroke();
-    const gust=.5+.5*cos(.94*t);
+    for(let i=0;i<n*.33;i++){
+      const {a,b,c}=pts[i], life=frac(a+t*(.15+.18*c));
+      const x=seam+(i%2?1:-1)*life*life*(14+52*c);
+      point(g,x,38+290*b-life*35,.38+c*.95,'#adffda',.84*sin(PI*life));
+    }
+  }
+  function somnia(g,t,n){
+    // Longer rain trails run at varying speeds on the near pane of glass.
+    const windows=[[165,181],[257,162],[210,103],[271,67],[258,35],[292,176]];
+    windows.forEach(([x,y],i)=>{
+      const power=.5+.5*cos(t*(.95+i*.27)+i);
+      bloom(g,x,y,18,'#807cff',.24*power);
+      point(g,x,y,1,'#c4deff',.76*power);
+    });
     for(let i=0;i<n;i++){
-      const {a,b,c}=pts[i], age=t*(.063+.141*c);
-      const u=frac(a+age*.84+.06*sin(.94*t)+.018*sin(19*a+t))*535-14,v=frac(b+age)*525-12;
-      g.globalAlpha=.23+.53*c;g.lineWidth=.6+c*1.6;
-      g.strokeStyle=!dark&&u<287&&u>180&&v>170&&v<211?'#ffdead':'#e3f7ff';
-      g.beginPath();g.moveTo(u,v);g.lineTo(u+(2+6*gust)*c*c,v+3.8*c*c);g.stroke();
+      const {a,b,c}=pts[i], bead=i%7===0;
+      const u=frac(a+t*(bead?.08+.12*c:.55+.36*c));
+      const cx=60+251*b, x=cx+(cx>280?47:cx>100?32:0)+(bead?1.2*sin(13*u+i):1.5*u);
+      const top=max(-9,57-x*.28),bottom=x<107?180:min(232,180+(x-116)*.7);
+      const y=top+u*(bottom-top);
+      const length=bead?6+28*c:3+11*c, power=sin(u*PI)*(.24+.44*c);
+      g.globalAlpha=bead?power*.48:power;
+      g.lineWidth=bead?.96:.44+.5*c;
+      g.strokeStyle='#cbe1ff';
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+.24,y-length);g.stroke();
+      if(bead){
+        bloom(g,x,y,3,'#9bafff',power*.54);
+        point(g,x,y,1.08,'#e1faff',power);
+      }
     }
-    // Foreground flurries are out of focus.
-    for(let i=0;i<min(n/8,14);i++){
-      const {a,b,c}=pts[i];
-      bloom(g,frac(a+t*.38+.11*sin(.94*t))*534-17,frac(b+t*(.28+.18*c))*534-17,
-        3+c*8,'#d7efff',.16+.25*gust);
+  }
+  // Light follows the existing broken edges instead of moving the portrait.
+  const fractures=[
+    [20,44,148,190],[272,60,182,0],[218,142,70,260],
+    [358,58,265,103],[242,296,344,383],[220,142,358,205],
+    [39,400,98,319],[246,265,270,173],[153,207,96,321]
+  ];
+  function fragments(g,t){
+    fractures.forEach(([x,y,x2,y2],i)=>{
+      const phase=frac(t*.166+i*.37);
+      if(phase>.26)return;
+      const u=phase/.26, k=sin(u*PI);
+      const dx=x2-x,dy=y2-y,px=x+u*dx,py=y+u*dy;
+      bloom(g,px,py,15,'#ff4328',k*.67);
+      g.lineWidth=1.16;g.globalAlpha=k*.8;g.strokeStyle='#ffc9ae';
+      g.beginPath();g.moveTo(px-.1*dx*k,py-.1*dy*k);g.lineTo(px,py);g.stroke();
+      point(g,px,py,1.4,'#fffada',k);
+    });
+  }
+  function human(g,t,n){
+    const u=frac(t*.16), v=sin(PI*u);
+    bloom(g,292,143,109,'#f89130',.14*v);
+    g.save();
+    // A soft amber specular pass across the porcelain.
+    g.beginPath();
+    g.moveTo(254,158);g.lineTo(282,119);
+    g.bezierCurveTo(286,75,322,49,345,48);
+    g.bezierCurveTo(342,65,363,94,354,139);
+    g.lineTo(336,197);g.lineTo(317,215);g.lineTo(318,193);
+    g.lineTo(312,191);g.lineTo(269,233);g.lineTo(260,226);
+    g.lineTo(266,206);g.lineTo(259,187);g.lineTo(266,174);g.closePath();
+    g.moveTo(294,137);g.lineTo(298,118);g.lineTo(323,122);g.closePath();g.clip('evenodd');
+    g.translate(220+168*u,145);g.rotate(.26);g.scale(.23,1);
+    bloom(g,0,0,135,'#ffbf56',.44*v);
+    bloom(g,0,0,60,'#ffebc1',.3*v);
+    g.restore();
+    for(let i=0;i<n*.2;i++){
+      const {a,b,c}=pts[i], life=frac(a+t*.115);
+      point(g,162+b*114+8*sin(t+a),308-191*life,.4+.82*c,'#ffcd81',sin(PI*life)*.65);
+    }
+  }
+  function memento(g,t,n){
+    const light=.63+.21*sin(2*t)+.06*cos(12*t);
+    const x0=179,y0=294;
+    bloom(g,x0,y0,64,'#ff6392',light*.7);
+    bloom(g,x0,y0,14,'#fff2eb',light);
+    // Specks spread outward from the projector, then dissolve.
+    for(let i=0;i<n*.8;i++){
+      const {a,b,c}=pts[i], u=frac(a+t*(.095+.09*c));
+      const x=x0+(b-.5)*(45+178*u)+3*sin(1.7*t+b*67);
+      const y=y0-u*(170+70*c), k=sin(PI*u)*light;
+      point(g,x,y,.43+.9*c,'#ffdfec',k);
+      if(i%8===0)bloom(g,x,y,6,'#ff7daf',k*.53);
+    }
+    g.save();
+    g.translate(x0,y0-45);g.scale(.29,1);
+    bloom(g,0,0,57,'#ffc3cd',light*.35);
+    g.restore();
+    // Two faint bands of interference travel up the image of the family.
+    for(let i=0;i<2;i++){
+      const u=frac(.17*t+i*.54), y=221-u*154;
+      const x=175-(y<120?19:0), w=y<120?38:81;
+      const beam=g.createLinearGradient(x-w,y,x+w,y);
+      beam.addColorStop(0,'#ffb0ca00');beam.addColorStop(.5,'#ffdfec');beam.addColorStop(1,'#ffb0ca00');
+      g.globalAlpha=light*sin(PI*u)*.27;g.fillStyle=beam;
+      g.fillRect(x-w,y,w*2,2);
     }
   }
   // Empty doorway for the rare disappearance. Build a clean plate once from
@@ -274,7 +352,8 @@
       g.beginPath();g.moveTo(x,y);g.lineTo(x+life*3,y+life*2);g.stroke();
     }
   }
-  const render={joi:joy,nexus,offline,afterlife,rainpunk};
+  const portraits={parallel,somnia,fragments,human,memento};
+  const render={joi:joy,nexus,afterlife,rainpunk,...portraits};
   window.startPosters=function(){
     const collection=document.querySelector('#projects .collection');
     if(!collection)return ()=>{};
@@ -287,10 +366,10 @@
     const visible=new IntersectionObserver(entries=>{
       for(const entry of entries){
         const c=cards.find(o=>o.art===entry.target);if(!c)continue;
-        c.visible=entry.isIntersecting;
+        c.visible=entry.isIntersecting&&entry.intersectionRatio>0;
         if(!c.revealed&&c.visible){
           c.revealed=true;
-          if(!quiet()&&c.el.animate&&c.el.getBoundingClientRect().top>innerHeight*.38){
+          if((c.rain||cards.indexOf(c)<4)&&!quiet()&&c.el.animate&&c.el.getBoundingClientRect().top>innerHeight*.38){
             c.intro=c.el.animate([{opacity:.63,translate:'0 14px'},{opacity:1,translate:'0 0'}],{
               delay:Math.min(3,cards.indexOf(c))*58,duration:620,easing:'cubic-bezier(.2,.62,.28,1)',fill:'backwards'
             });
@@ -298,18 +377,20 @@
         }
       }
       sync();
-    });
+    },{threshold:.001});
     function fit(c){
       const w=c.art.clientWidth,h=c.art.clientHeight,style=getComputedStyle(c.img);
       if(!w||!h)return;
       const [x,y]=style.objectPosition.split(' ').map(s=>parseFloat(s)/100);
       const quality=document.body.dataset.quality;
       const d=min(devicePixelRatio||1,quality==='eco'?1:quality==='cinematic'?2:1.55,Math.sqrt(1000000/(w*h)));
-      const sw=c.rain?800:500,sh=c.rain?333:500,scale=max(w/sw,h/sh);
+      const ratio=c.img.naturalWidth/c.img.naturalHeight;
+      const sw=c.rain?800:c.portrait?(ratio*500||358):500,sh=c.rain?333:500,scale=max(w/sw,h/sh);
       c.layer.width=Math.round(w*d);c.layer.height=Math.round(h*d);
       const ox=(w-sw*scale)*x,oy=(h-sh*scale)*y;
-      c.ctx.setTransform(scale*d,0,0,scale*d,ox*d,oy*d);
-      c.clear=[-ox/scale,-oy/scale,w/scale+1,h/scale+1];
+      const sx=scale*(c.portrait?sw/358:1);
+      c.ctx.setTransform(sx*d,0,0,scale*d,ox*d,oy*d);
+      c.clear=[-ox/sx,-oy/scale,w/sx+1,h/scale+1];
     }
     const size=new ResizeObserver(entries=>{
       for(const entry of entries){
@@ -336,7 +417,7 @@
     }
     function sync(){
       const pause=document.hidden||document.body.classList.contains('cinema')||quiet();
-      const selected=focus||hover;
+      const selected=focus?.visible?focus:hover?.visible?hover:null;
       let dynamic=0;
       const onscreen=cards.filter(c=>c.visible);
       const auto=!selected&&touch.matches&&!dwell;
@@ -373,13 +454,16 @@
     }
     for(const el of document.querySelectorAll('#projects .covers>a, #projects .flag')){
       const id=el.dataset.project||el.hash.substring(1), img=el.querySelector('img');
+      const hue=window.CTS?.projects?.find(p=>p.id===id)?.color;
+      if(/^#[a-f0-9]{6}$/i.test(hue))el.style.setProperty('--hue',hue);
       if(!Object.hasOwn(render,id)||!img)continue;
       const layer=document.createElement('canvas'), ctx=layer.getContext('2d');
       if(!ctx) continue;
       layer.setAttribute('aria-hidden','true');layer.className='poster-motion';
       const art=el.querySelector('.poster')||el;
       art.append(layer);
-      const c={el,art,id,img,layer,ctx,visible:false,running:false,time:0,rain:id==='rainpunk'};
+      const c={el,art,id,img,layer,ctx,visible:false,running:false,time:0,rain:id==='rainpunk',portrait:Object.hasOwn(portraits,id)};
+      if(!img.complete)on(img,'load',()=>{if(c.running)fit(c)});
       cards.push(c);size.observe(art);visible.observe(art);
       on(el,'pointerenter',ev=>{if(ev.pointerType!=='touch'){hover=c;sync()}});
       on(el,'pointerleave',()=>{if(hover===c){hover=null;sync()}});

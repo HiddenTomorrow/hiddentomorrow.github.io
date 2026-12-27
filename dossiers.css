@@ -1,5 +1,8 @@
 /* Each project has its own cinematic plate. The notes inherit the visitor's theme. */
 .cts-dossier {
+  --dx-ink:#090d15;
+  --dx-hue:var(--dx-accent,#dbecff);
+  --dx-title:7.7vw;
   --dx-pad: var(--pad,clamp(22px,5vw,110px));
   --dx-stroke:color-mix(in srgb,currentColor 22%,transparent);
   color:var(--fg);
@@ -7,8 +10,28 @@
 }
 .dx-joi {--dx-ink:#140d20;--dx-hue:#debaff;--dx-title:11vw}
 .dx-nexus {--dx-ink:#040b19;--dx-hue:#90e0ff;--dx-title:9.6vw}
-.dx-offline {--dx-ink:#060f19;--dx-hue:#b4d7ff;--dx-title:9vw}
 .dx-afterlife {--dx-ink:#120f0e;--dx-hue:#ffcf8b;--dx-title:8vw}
+.dx-parallel {--dx-ink:#04140f;--dx-title:8.6vw}
+.dx-somnia {--dx-ink:#090e22;--dx-title:9.6vw}
+.dx-fragments {--dx-ink:#190808;--dx-title:7.1vw}
+.dx-human {--dx-ink:#170e08;--dx-title:10.4vw}
+.dx-memento {--dx-ink:#180c13;--dx-title:8.3vw}
+.dx-parallel .dx-art:after {
+  content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .8s;
+  background:linear-gradient(to right,#031209bb 45%,transparent 55%);
+  opacity:0;
+}
+.dx-parallel[data-scene="1"] .dx-art:after {opacity:1}
+.dx-parallel[data-scene="2"] .dx-art:after {opacity:1;transform:scaleX(-1)}
+.dx-somnia[data-scene="2"] .dx-art img {filter:brightness(.86)}
+.dx-somnia[data-scene="3"] .dx-art img {filter:brightness(.65) blur(1.6px)}
+.dx-human[data-scene="1"] .dx-art img {filter:grayscale(.8) brightness(.66)}
+.dx-human[data-scene="2"] .dx-art img {filter:brightness(1.14)}
+.dx-memento[data-scene="0"] .dx-art img {filter:saturate(.6) brightness(.69)}
+.dx-memento[data-scene="1"] .dx-art img {filter:brightness(1.12)}
+.dx-fragments[data-scene="1"] .dx-art img {filter:hue-rotate(-35deg)}
+.dx-fragments[data-scene="2"] .dx-art img {filter:grayscale(.83)}
+.dx-fragments[data-scene="3"] .dx-art img {filter:brightness(1.18)}
 .cts-dossier svg {display:block;flex:none;width:1.28em;height:1.28em}
 .dx-scene {
   display:flex;
@@ -61,7 +84,7 @@
 .dx-nexus .dx-art img {filter:brightness(.72)}
 .dx-nexus[data-scene="2"] .dx-art img {filter:brightness(.41) hue-rotate(25deg)}
 .dx-nexus[data-scene="3"] .dx-art img {filter:brightness(.47) hue-rotate(-28deg)}
-.dx-offline .dx-art:before,.dx-joi .dx-art:before,.dx-afterlife .dx-art:before {
+.dx-joi .dx-art:before,.dx-afterlife .dx-art:before {
   content:'';
   z-index:1;
   position:absolute;
@@ -71,7 +94,6 @@
   mix-blend-mode:screen;
 }
 .dx-joi .dx-art:before {left:62.6%;top:18.8%;width:3.2%;background:radial-gradient(#fff 1%,#c994ffc9 11%,transparent 66%)}
-.dx-offline .dx-art:before {left:75.8%;top:9.55%;width:11%;background:radial-gradient(#fff,#ff1e468a 17%,transparent 67%);animation-duration:1.5s}
 .dx-afterlife .dx-art:before {left:51%;top:25%;width:52%;background:radial-gradient(#ffbd4999,transparent 68%)}
 .dx-afterlife[data-scene="1"] .dx-art img {filter:brightness(1.3)}
 .dx-afterlife[data-scene="2"] .dx-art img {filter:saturate(.34) brightness(.42)}
@@ -81,6 +103,7 @@
 .dx-copy h1 {font-size:min(var(--dx-title),240px);line-height:1;letter-spacing:-.07em;margin:.1em 0 .16em}
 .cts-dossier .dx-small {font-size:clamp(11px,.88vw,16px);text-transform:uppercase;letter-spacing:.115em;line-height:1.5;font-weight:bold}
 .dx-copy .dx-small {color:var(--dx-hue)}
+.dx-somnia .dx-copy .dx-small,.dx-fragments .dx-copy .dx-small {color:color-mix(in srgb,var(--dx-hue),white 33%)}
 .dx-hook {font-size:clamp(24px,2.4vw,48px);letter-spacing:-.04em;line-height:1.13;text-wrap:balance;max-width:23em}
 .dx-demo {margin-top:clamp(28px,3vw,70px);border-top:1px solid #ffffff42;max-width:min(100%,36vw);padding-top:clamp(17px,1.7vw,42px)}
 .dx-demo .dx-response {font-size:clamp(16px,1.36vw,30px);letter-spacing:-.017em;line-height:1.46;white-space:pre-line;min-height:2.92em;margin-top:.7em;text-wrap:pretty}
@@ -108,6 +131,7 @@
   grid-template-columns:1fr 1fr;
   gap:10vw;
 }
+.dx-about>div:only-child {grid-column:1/-1;max-width:62ch}
 .dx-about h2.dx-small {margin-bottom:clamp(18px,2vw,42px);opacity:.73}
 .dx-about>div>p {font-size:clamp(22px,2vw,40px);line-height:1.32;letter-spacing:-.034em;white-space:pre-line;text-wrap:pretty}
 .dx-notes details {border-top:1px solid var(--dx-stroke)}
@@ -139,9 +163,6 @@
 @media (min-width:1121px) and (max-aspect-ratio:6/5) {
   .dx-scene {min-height:54vw}
 }
-@media (min-width:761px) {
-  .dx-offline .dx-art {top:0;translate:none}
-}
 @media (max-width:760px) {
   .dx-scene {min-height:0;padding-top:8px}
   .dx-art {width:100%;translate:none;top:0;mask-image:linear-gradient(to bottom,#000 48%,transparent 89%)}
@@ -169,3 +190,8 @@
   .cts-dossier *,.cts-dossier *:before,.cts-dossier *:after {animation:none!important;transition:none!important}
 }
 [data-motion="off"] .cts-dossier *,[data-motion="off"] .cts-dossier *:before,[data-motion="off"] .cts-dossier *:after {animation:none!important;transition:none!important}
+/* The five portrait illustrations put faces and light sources in the upper third. */
+:is(.dx-parallel,.dx-human,.dx-fragments,.dx-memento,.dx-somnia) .dx-art img{object-position:center 7%}
+@media(min-width:761px){
+  :is(.dx-parallel,.dx-human,.dx-fragments,.dx-memento,.dx-somnia) .dx-art{top:0;translate:none;min-height:100%}
+}

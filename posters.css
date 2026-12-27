@@ -2,12 +2,20 @@
 #projects .collection {transition:background-color .85s ease}
 #projects .collection[data-lit="joi"] {background-color:#a144ff0e}
 #projects .collection[data-lit="nexus"] {background-color:#078cff0d}
-#projects .collection[data-lit="offline"] {background-color:#78bcff14}
+#projects .collection[data-lit="parallel"] {background-color:#43ffad0e}
+#projects .collection[data-lit="somnia"] {background-color:#849aff0e}
+#projects .collection[data-lit="fragments"] {background-color:#ff59480e}
+#projects .collection[data-lit="human"] {background-color:#ffb5470e}
+#projects .collection[data-lit="memento"] {background-color:#ffa6bf0e}
 #projects .collection[data-lit="afterlife"] {background-color:#8c9fb61b}
 #projects .collection[data-lit="rainpunk"] {background-color:#ff263909}
 #projects a[href="#joi"] {--hue:#d293ff}
 #projects a[href="#nexus"] {--hue:#4cd8ff}
-#projects a[href="#offline"] {--hue:#a7d6ff}
+#projects a[href="#parallel"] {--hue:#43ffad}
+#projects a[href="#somnia"] {--hue:#849aff}
+#projects a[href="#fragments"] {--hue:#ff5948}
+#projects a[href="#human"] {--hue:#ffb547}
+#projects a[href="#memento"] {--hue:#ffa6bf}
 #projects a[href="#afterlife"] {--hue:#e5edf5}
 #projects a[href="#rainpunk"] {--hue:#ff4258}
 #projects .covers>a:hover>img,#projects .flag:hover>img {transform:none}

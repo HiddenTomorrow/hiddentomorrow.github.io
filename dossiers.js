@@ -3,8 +3,6 @@
   'use strict';
   const copy = {
     joi: {
-      kind:['Asystentka AI', 'AI companion'],
-      hook:['A gdyby technologia potrafiła za tobą tęsknić?', 'What if technology could miss you?'],
       source:['Próbka dialogu', 'Dialogue sample'],
       opening:['Cześć.\nJeszcze się nie znamy.\nAle chciałabym to zmienić.', "Hello.\nWe haven’t met yet.\nI’d like to change that."],
       choices:[
@@ -18,8 +16,7 @@
       ]
     },
     nexus: {
-      kind:['Laboratorium AI', 'AI lab'],
-      hook:['Co zostaje, gdy wymienisz umysł maszyny?', 'What remains when you replace the mind of a machine?'],
+      selectable:true,
       source:['Model interaktywny', 'Interactive model'],
       choices:[
         [['Pamięć', 'Memory'], ['Wspomnienia zostają na urządzeniu, nawet gdy zmieniasz model.', 'Memories stay on the device when you switch models.']],
@@ -32,24 +29,78 @@
         [['Dlaczego JOY?', 'Why JOY?'], ['W dłuższej rozmowie łatwo usłyszeć nagłą zmianę tonu czy sposobu zwracania się do ciebie. JOY pomoże mi wychwycić te różnice.', 'In a long conversation a sudden change in tone or the way someone addresses you stands out. JOY will help me spot those shifts.']]
       ]
     },
-    offline: {
-      kind:['Thriller psychologiczny', 'Psychological thriller'],
-      hook:['Trzy dni bez sieci. Jedna nowa wiadomość.', 'Three days offline. One new message.'],
-      source:['Zakopane   /   02:17   /   Nieznany nadawca', 'Zakopane   /   02:17   /   Unknown sender'],
-      opening:['Nie otwieraj im.\nOni wiedzą, jak brzmi mój głos.', 'Don’t let them in.\nThey know what my voice sounds like.'],
+    parallel: {
+      source:['Dwie wersje wtorku   /   06:12', 'Two versions of Tuesday   /   06:12'],
+      opening:['W ręku trzymasz bilet w jedną stronę.\nNa peronie ktoś woła cię po imieniu.', 'You’re holding a one-way ticket.\nSomeone on the platform calls your name.'],
       choices:[
-        [['Odpisz', 'Reply'], ['„Gdzie jesteś?”\nW kieszeni twojego brata wibruje telefon. Bateria od wczoraj leży na stole.', '“Where are you?”\nThe phone in your brother’s pocket vibrates. Its battery has been on the table since yesterday.']],
-        [['Spójrz przez wizjer', 'Look through the peephole'], ['Na korytarzu stoi twój brat. Ten drugi, tuż za tobą, przestaje oddychać.', 'Your brother is standing in the corridor. The other one, right behind you, stops breathing.']]
+        [['Wsiadam', 'Get on'], ['Rok później. Otwierasz własną pracownię nad rzeką. Wśród gości szukasz twarzy z peronu.', 'A year later. You open your own studio by the river. You scan the crowd for the face you saw on the platform.']],
+        [['Zostaję', 'Stay'], ['Rok później. Dwie pary butów stoją w przedpokoju. Nad biurkiem wciąż wisi szkic pracowni nad rzeką.', 'A year later. Two pairs of shoes by the door. Above your desk, there’s still a sketch of a studio by the river.']]
       ],
       notes:[
-        [['Hotel', 'The hotel'], ['Zasypaną drogą nikt nie przejedzie do rana. W recepcji leży lista gości z wczoraj. Ktoś dopisał na niej twoje nazwisko drugi raz.', 'Snow has cut off the road until morning. Someone has added your name a second time to yesterday’s guest list at reception.']],
-        [['Nadajnik', 'The tower'], ['Co noc światło na maszcie gaśnie na siedem sekund. Wtedy przez hotelowy radiowęzeł słychać kroki na śniegu.', 'Every night the beacon goes dark for seven seconds. That’s when footsteps in the snow come over the hotel speakers.']],
-        [['Pokój 12', 'Room 12'], ['Klucz do dwunastki wisi na miejscu. Nocny portier przysięga, że od dwóch dni ktoś zamawia tam śniadanie dla czterech osób.', 'The key to room twelve hangs on its hook. The night porter swears someone there has ordered breakfast for four two days in a row.']]
+        [['Wspólny początek', 'Common ground'], ['Obie wersje pamiętają ten sam poranek. Kawa z automatu, zgubiona rękawiczka, pociąg opóźniony o siedem minut.', 'Both versions remember that morning. Vending machine coffee, a missing glove, a train running seven minutes late.']],
+        [['Pod twoją nieobecność', 'While you were away'], ['Przez tydzień do niego nie zaglądasz. On w tym czasie uczy się gotować, poznaje sąsiadkę i odmawia przyjęcia pracy, o której marzysz.', 'You stay away for a week. In that time, your other self learns to cook, meets the woman next door and turns down your dream job.']],
+        [['Wiadomość z drugiej strony', 'A message from the other side'], ['„Dzisiaj znowu byłem na dworcu. Czasem myślę o tym, co by było, gdybym wybrał tak jak ty.”', '“I went back to the station today. Sometimes I wonder what would have happened if I’d made the same choice you did.”']]
+      ]
+    },
+    somnia: {
+      source:['Apartament   /   Deszcz za oknem', 'Apartment   /   Rain at the window'],
+      noteTitle:['Miejsca', 'Places'],
+      selectable:true,
+      choices:[
+        [['Mżawka', 'Drizzle'], ['Kilka kropel na szybie. Widać jeszcze światła ostatniego pociągu.', 'A few drops on the glass. You can still see the lights of the last train.']],
+        [['Deszcz', 'Rain'], ['Za oknem pada już od godziny. Neony rozpływają się na mokrym szkle.', 'It’s been raining for an hour. Neon signs blur behind the wet glass.']],
+        [['Ulewa', 'Downpour'], ['Strugi wody zasłaniają miasto. W szybie odbija się tylko lampka przy łóżku.', 'Sheets of water hide the city. All you see in the glass is the reflection of your bedside lamp.']]
+      ],
+      notes:[
+        [['Nad miastem', 'Above the city'], ['Wystarczy odsunąć zasłonę. Z tej wysokości czerwone światła samochodów wyglądają jak żar przesuwający się po ulicach.', 'Pull back the curtain. From this high up, red tail lights look like embers drifting along the streets.']],
+        [['Na orbicie', 'In orbit'], ['Za panoramiczną szybą na chwilę znika słońce. W półmroku da się usłyszeć cichy szum powietrza w kabinie.', 'The sun slips out of sight beyond the observation window. In the half-light, you can hear air moving through the cabin.']],
+        [['Pod lasem', 'By the forest'], ['Śnieg przykrył już wszystkie ślady przed chatą. Co kilka minut z dachu osuwa się biały puch.', 'Snow has covered every footprint outside the cabin. Every few minutes, a soft drift slides off the roof.']]
+      ]
+    },
+    fragments: {
+      source:['Z antologii', 'From the anthology'],
+      opening:['Wylosuj początek jednej z trzech historii.', 'Draw a short story at random.'],
+      shuffle:true,
+      choices:[
+        [['Losuj fragment', 'Draw a fragment'], ['01   /   Powrót\nPo czternastu latach odebraliśmy sygnał z zaginionej sondy. Ktoś po drugiej stronie próbował uciszyć szczekającego psa.', '01   /   Return\nFourteen years later, we picked up a signal from the lost probe. Someone on the other end was trying to quiet a barking dog.']],
+        [null, ['02   /   Na żądanie\nAutobus zatrzymał się na przystanku, który zburzono przed moim urodzeniem. Wsiadła mama w szkolnym mundurku.', '02   /   Request stop\nThe bus stopped at a shelter torn down before I was born. My mother got on, wearing her school uniform.']],
+        [null, ['03   /   Próba głosu\nTrzeciego dnia nauki mowy komputer zaczął się jąkać. Dokładnie w tych miejscach, w których kłamał mój ojciec.', '03   /   Voice test\nOn the third day of speech training, the computer developed a stutter. In exactly the places my father used to stumble when he lied.']]
+      ],
+      notes:[
+        [['Co dzieje się dalej?', 'What happens next?'], ['Odpowiadasz na sygnał z sondy czy pozwalasz, by znowu zamilkła? Każda historia zaczyna się tuż przed chwilą, w której trzeba coś zrobić.', 'Do you answer the probe or let it fall silent again? Each story starts just before you have to act.']],
+        [['Jedna podróż', 'One ride'], ['Każdy odcinek ma się zmieścić w kilku przystankach tramwajem. Po wysiadce zostaje czas, żeby pomyśleć o zakończeniu.', 'Each episode is meant to last a few stops on a tram. The walk home gives you time to think about the ending.']],
+        [['Wspólny ślad', 'A common thread'], ['W tle każdej historii słychać na chwilę ten sam dźwięk. Ktoś naciska klawisz starego pianina.', 'Listen closely and you’ll hear the same sound in the background of each story. Someone presses a key on an old piano.']]
+      ]
+    },
+    human: {
+      source:['Dylemat   /   Ostatnia prośba', 'Dilemma   /   A last request'],
+      opening:['Cyfrowa kopia twojego ojca prosi o usunięcie. Siostra chce jeszcze raz z nim porozmawiać. Co robisz?', 'Your father’s digital copy asks to be erased. Your sister wants one more conversation with him. What do you do?'],
+      choices:[
+        [['Spełniam prośbę', 'Honour his request'], ['Ekran gaśnie. Siostra pyta, czy to on sam nauczył kopię prosić o usunięcie.', 'The screen goes dark. Your sister asks if he taught the copy to ask for this.']],
+        [['Czekam na siostrę', 'Wait for her'], ['„A gdyby to ona chciała odejść”, pyta głos ojca, „też kazałbyś jej czekać?”', '“If she were the one asking to leave,” your father’s voice says, “would you make her wait too?”']]
+      ],
+      noteTitle:['Inne punkty widzenia', 'Other perspectives'],
+      notes:[
+        [['Zgoda', 'Consent'], ['Przed śmiercią ojciec wyraził zgodę na stworzenie kopii. Nikt nie zapytał go, kto później będzie mógł ją wyłączyć.', 'Your father agreed to the copy before he died. Nobody asked who should have the power to turn it off.']],
+        [['Pamięć', 'Memory'], ['Tylko kopia zna zakończenie bajki, którą ojciec opowiadał wam przed snem. Siostra chce ją zapisać dla swojej córki.', 'Only the copy knows the ending of your father’s bedtime story. Your sister wants to write it down for her daughter.']],
+        [['Odpowiedzialność', 'Responsibility'], ['Czy decyzja byłaby równie trudna, gdyby prośba przyszła w zwykłej wiadomości tekstowej, bez znajomego głosu?', 'Would the decision be as hard if the request had arrived as plain text, without that familiar voice?']]
+      ]
+    },
+    memento: {
+      source:['Kapsuła czasu   /   2046', 'Time capsule   /   2046'],
+      opening:['Wiadomość sprzed dwudziestu lat.\nNadawca ma twoje imię.', 'A message from twenty years ago.\nThe sender has your name.'],
+      choices:[
+        [['Otwórz kapsułę', 'Open the capsule'], ['„Mam nadzieję, że wciąż pamiętasz tę plażę. Na końcu nagrania jest minuta samego morza. Specjalnie dla ciebie.”', '“I hope you still remember this beach. I left you a whole minute of the sea at the end of the recording.”']]
+      ],
+      reset:['Zamknij kapsułę', 'Close the capsule'],
+      noteTitle:['Zawartość kapsuły', 'Inside the capsule'],
+      notes:[
+        [['Fotografia', 'Photograph'], ['Na odwrocie ktoś ołówkiem zapisał datę. W rogu kadru widać małą dłoń, która ciągnie cię w stronę wody.', 'Someone pencilled a date on the back. At the edge of the frame, a tiny hand pulls you towards the water.']],
+        [['Głos', 'Voice'], ['Przed pierwszym zdaniem słychać krótki śmiech. Dziś to właśnie po nim rozpoznajesz swój głos.', 'A brief laugh before the first sentence. That’s how you recognise your own voice today.']],
+        [['List', 'Letter'], ['„Nie pytam, ile udało ci się osiągnąć. Chcę tylko wiedzieć, czy wciąż chodzisz latem boso po piasku.”', '“I won’t ask how much you’ve accomplished. All I want to know is whether you still walk barefoot on the sand in summer.”']]
       ]
     },
     afterlife: {
-      kind:['Science fiction', 'Science fiction'],
-      hook:['A jeśli śmierć jest tylko przejściem?', 'What if death was only a transition?'],
       source:['Symulacja   /   01', 'Simulation   /   01'],
       opening:['Czy chcesz, by twoja cyfrowa kopia żyła dalej?', 'Do you want your digital copy to live on?'],
       choices:[
@@ -69,17 +120,18 @@
   const safeImage = path => esc(window.CTSfiles?.[path] || path);
 
   window.dossierHTML = (p, en) => {
-    const d = copy[p.id];
+    // A project needs only a config entry. Add a matching scene to copy for an interactive preview.
+    const d = Object.hasOwn(copy, p.id) ? copy[p.id] : {};
+    const accent = /^#[0-9a-f]{6}$/i.test(p.color) ? ' style="--dx-accent:'+p.color+'"' : '';
     const t = pair => esc(pair[en ? 1 : 0]);
     const links = (window.CTS.projects || []).filter(x => x.visible !== false);
     const index = links.findIndex(x => x.id === p.id);
     const next = links[(index+1)%links.length];
-    const isNexus = p.id === 'nexus';
-    const intro = isNexus ? d.choices[0][1] : d.opening;
+    const intro = d.selectable ? d.choices[0][1] : d.opening;
     const label = en ? 'Projects' : 'Projekty';
-    const noteTitle = ['joi','nexus'].includes(p.id) ? (en ? 'Research notes' : 'Notatki z pracowni') : (en ? 'Story fragments' : 'Fragmenty historii');
+    const noteTitle = d.noteTitle ? t(d.noteTitle) : ['joi','nexus'].includes(p.id) ? (en ? 'Research notes' : 'Notatki z pracowni') : (en ? 'Story fragments' : 'Fragmenty historii');
 
-    return `<article class="cts-dossier dx-${p.id}" data-scene="0">
+    return `<article class="cts-dossier dx-${esc(p.id)}" data-scene="0"${accent}>
       <section class="dx-scene">
         <div class="dx-art" aria-hidden="true">
           <img alt="" fetchpriority="high" src="${safeImage(p.image)}">
@@ -90,17 +142,17 @@
           <span>${t(p.status)}</span>
         </div>
         <div class="dx-copy">
-          <p class="dx-small">${t(d.kind)}</p>
+          <p class="dx-small">${t(p.genre)}</p>
           <h1>${esc(p.name)}</h1>
-          <p class="dx-hook">${t(d.hook)}</p>
-          <div class="dx-demo" role="group" aria-label="${t(d.source)}">
+          <p class="dx-hook">${t(p.hook)}</p>
+          ${intro ? `<div class="dx-demo" role="group" aria-label="${t(d.source)}">
             <p class="dx-small">${t(d.source)}</p>
             <p class="dx-response" aria-live="polite" aria-atomic="true">${t(intro)}</p>
-            <div class="dx-controls">${d.choices.map(([choice], i) =>
-              `<button type="button" data-choice="${i}" ${isNexus ? 'aria-pressed="'+(i===0)+'"' : ''}>${t(choice)}</button>`).join('')}
-              ${isNexus ? '' : `<button type="button" data-reset hidden>${en?'Try again':'Spróbuj ponownie'}${arrow}</button>`}
+            <div class="dx-controls">${d.choices.slice(0, d.shuffle ? 1 : d.choices.length).map(([choice], i) =>
+              `<button type="button" data-choice="${i}" ${d.selectable ? 'aria-pressed="'+(i===0)+'"' : ''}>${t(choice)}</button>`).join('')}
+              ${d.selectable || d.shuffle ? '' : `<button type="button" data-reset hidden>${t(d.reset || ['Spróbuj ponownie','Try again'])}${arrow}</button>`}
             </div>
-          </div>
+          </div>` : ''}
         </div>
       </section>
       <section class="dx-about">
@@ -108,10 +160,10 @@
           <h2 class="dx-small">${en ? 'Project concept' : 'Koncepcja projektu'}</h2>
           <p>${t(p.description)}</p>
         </div>
-        <div class="dx-notes">
+        ${d.notes ? `<div class="dx-notes">
           <h2 class="dx-small">${noteTitle}</h2>
           ${d.notes.map(([title,text]) => `<details><summary>${t(title)}</summary><p>${t(text)}</p></details>`).join('')}
-        </div>
+        </div>` : ''}
       </section>
       ${links.length > 1 ? `<a class="dx-next" href="#${esc(next.id)}"><span class="dx-small">${en ? 'Next project' : 'Następny projekt'}</span><strong>${esc(next.name)}</strong>${arrow}</a>` : ''}
     </article>`;
@@ -119,7 +171,7 @@
 
   window.startDossier = (p, en) => {
     const page = document.querySelector('main .cts-dossier');
-    if (!page) return () => {};
+    if (!page || !Object.hasOwn(copy, p.id)) return () => {};
     const data = copy[p.id], lang = en ? 1 : 0;
     const art = page.querySelector('.dx-art'), canvas = art.querySelector('canvas'), ctx = canvas.getContext('2d');
     const scene = page.querySelector('.dx-scene'), response = page.querySelector('.dx-response');
@@ -129,7 +181,8 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const quiet = () => motion.matches || !!page.closest('.quiet, [data-motion="off"], .reduced-motion') || !!navigator.connection?.saveData;
     let mode = 0, visible = true, frame, last = 0, time = 0, dx = 0, dy = 0, x = 0, y = 0, size = 0;
-    let effect, typing;
+    let lastStory = -1, typing;
+    const rainDensity = [.22,.58,1];
     const nexus = p.id === 'nexus';
     const points = Array.from({length: nexus ? 164 : 92}, (_,i) => ({
       u:Math.random(), v:Math.random(), w:Math.random(), f:2.399963*i,
@@ -145,7 +198,7 @@
     }
 
     // The opening lines are immediately available to assistive technology.
-    if (!nexus && !quiet() && p.id !== 'afterlife') {
+    if (data.opening && !quiet() && p.id !== 'afterlife') {
       const lines = data.opening[lang].split('\n');
       response.replaceChildren(...lines.map((line,i) => {
         const s = document.createElement('span');
@@ -156,21 +209,23 @@
     }
 
     function choose(i) {
+      if (data.shuffle) {
+        const count = data.choices.length;
+        // First draw from all stories, then skip the last one shown.
+        i = lastStory < 0 ? Math.floor(Math.random()*count) :
+          (lastStory + 1 + Math.floor(Math.random()*(count-1))) % count;
+        lastStory = i;
+        options[0].textContent = en ? 'Draw another' : 'Kolejny fragment';
+      }
       mode = i ?? 0;
       page.dataset.scene = i === null ? 0 : i+1;
       updateText((i === null ? data.opening : data.choices[i][1])[lang]);
-      if (nexus) {
+      if (data.selectable) {
         options.forEach((b,j) => b.setAttribute('aria-pressed',j===i));
-      } else {
+      } else if (reset) {
         reset.hidden = i === null;
         options.forEach(b => b.hidden = !reset.hidden);
         (reset.hidden ? options[0] : reset).focus({preventScroll:true});
-      }
-      effect?.cancel();
-      if (!quiet() && p.id === 'offline' && art.animate) {
-        effect = art.animate([
-          {transform:'translateX(0)'},{transform:'translateX(-1.6%)',filter:'contrast(1.7)'},
-          {transform:'translateX(1%)'},{transform:'translateX(0)'}], {duration:260,easing:'steps(3)'});
       }
       refresh();
     }
@@ -223,14 +278,32 @@
       ctx.clearRect(0,0,1,1);
       if (nexus) drawCore();
       else {
-        const snow = p.id === 'offline', joy = p.id === 'joi';
-        ctx.fillStyle = snow ? '#edffff' : joy ? '#f5dcff' : '#e4f8ff';
+        const rain = p.id === 'somnia', joy = p.id === 'joi';
+        ctx.fillStyle = joy ? '#f5dcff' : p.color || '#e4f8ff';
+        if (rain) {
+          ctx.strokeStyle = '#d6e6ff';
+          ctx.lineWidth = 1.2/size;
+        }
         for(const pt of points) {
           const vel = time*(pt.w+.2), phase = pt.u*44 + vel*.5;
           let u = pt.u, v = pt.v;
-          if (snow) {
-            u = (u+vel*.034+.013*Math.sin(phase))%1;
-            v = (v+vel*.10)%1;
+          if (rain) {
+            if (pt.w > rainDensity[mode]) continue;
+            v = (pt.v + time*(.22+pt.w*.42)*(mode+1))%1;
+            const len = (.005 + pt.w*.022)*(mode+1);
+            ctx.globalAlpha = .12+.35*pt.u;
+            ctx.beginPath();
+            ctx.moveTo(u,v);
+            ctx.lineTo(u+len*.09,v-len);
+            ctx.stroke();
+            continue;
+          } else if (p.id === 'parallel') {
+            u = .5 + (pt.u-.5)*(.055 + .035*Math.cos(phase));
+            v = (pt.v + time*(.018+pt.w*.06))%1;
+          } else if (p.id === 'memento') {
+            const spread = page.dataset.scene === '1' ? .92 : .48;
+            v = 1-((pt.v + vel*.15)%1);
+            u = .5 + (pt.u-.5)*(1-v)*spread + .02*Math.sin(phase);
           } else if (joy) {
             u = .33+pt.u*.42;
             v = .38 + Math.sin(4*u+time*.67+pt.v*.75)*.085 + (pt.w-.5)*.11;
@@ -248,6 +321,10 @@
             const left=radius*Math.cos(phase*4), right=radius*Math.sin(phase*4);
             ctx.beginPath();ctx.moveTo(u+left,v+right);ctx.lineTo(u-right,v+left);ctx.lineTo(u-left,v-right);ctx.fill();
             continue;
+          }
+          if (p.id === 'human' || p.id === 'fragments') {
+            v = (v+vel*.032)%1;
+            u += .009*Math.sin(phase);
           }
           ctx.globalAlpha = (.18+pt.w*.6)*(.65+.35*Math.sin(phase+time));
           ctx.beginPath(); ctx.arc(u,v,.0009+pt.w*.0026,0,Math.PI*2); ctx.fill();
@@ -273,7 +350,6 @@
       if (size !== target) canvas.width = canvas.height = size = target;
       if (quiet()) {
         typing?.cancel();
-        effect?.cancel();
       } else frame = requestAnimationFrame(tick);
       paint();
     }
@@ -300,7 +376,6 @@
       observer.disconnect();
       resize.disconnect();
       cancelAnimationFrame(frame);
-      effect?.cancel();
       typing?.cancel();
     };
   };
