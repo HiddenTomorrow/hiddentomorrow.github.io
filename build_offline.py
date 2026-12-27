@@ -1,4 +1,4 @@
-"""Build the CTS service worker from the final site. Usage: python build_offline.py [site_root]"""
+"""Build the HT service worker from the final site. Usage: python build_offline.py [site_root]"""
 import hashlib,json,sys
 from pathlib import Path
 from html.parser import HTMLParser
@@ -24,7 +24,7 @@ for path in sorted(root.iterdir()):
  data=path.read_bytes()
  manifest[path.name]=[links.get(path.name,path.name),hashlib.sha256(data).hexdigest(),len(data)]
 assert 'offline26.js' in manifest and 'index.html' in manifest and len([n for n in manifest if n.endswith('.mp3')])==7
-source=r"""/* CTS offline. Generated from the release. All data stays on this origin.
+source=r"""/* HT offline. Generated from the release. All data stays on this origin.
    Existing cache entries are immutable. Never clear a visitor's stored data. */
 'use strict';
 const assets=__FILES__;

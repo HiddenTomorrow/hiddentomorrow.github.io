@@ -17,7 +17,7 @@
     future:t('Sygnał z przyszłości',window.L26("Signal from the future","Signal aus der Zukunft","Signaal uit de toekomst")),
     help:t('Wpisz polecenie lub wybierz je z listy.',window.L26("Type a command or choose one from the list.","Gib einen Befehl ein oder wähle einen aus der Liste.","Typ een opdracht of kies er een uit de lijst.")),
     warsaw:t('Pierwsza Warszawa',window.L26("The first Warsaw","Warschau im ersten Entwurf","De eerste versie van Warschau")),
-    origins:t('Narodziny CTS',window.L26("The birth of CTS","Die Anfänge von CTS","Het ontstaan van CTS")),
+    origins:t('Narodziny HT',window.L26("The birth of HT","Die Anfänge von HT","Het ontstaan van HT")),
     echo:t('Drugi brzeg',window.L26("The far shore","Das andere Ufer","De overkant")),
     scene:t('Próba sceny',window.L26("Scene study","Szenenstudie","Scènestudie")),
     eclipse:'Eclipse'
@@ -37,11 +37,11 @@
         <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
         <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
         <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="${window.L26("Hologram","Hologramm","Hologram")} · ${process}" aria-haspopup="dialog" title="${process}"></button>
-        <button type="button" class="portal" data-action="portal" aria-label="${t('Znak CTS',window.L26("CTS emblem","CTS-Emblem","CTS-embleem"))}"></button>
+        <button type="button" class="portal" data-action="portal" aria-label="${t('Znak HT',window.L26("HT emblem","HT-Emblem","HT-embleem"))}"></button>
       </div>
       <p class="apt-clock">${t('Czas lokalny',window.L26("Local time","Ortszeit","Lokale tijd"))} <time></time></p>
       <div class="apt-copy">
-        <p class="apt-over">02 &nbsp; / &nbsp; ${t('Za kulisami CTS',window.L26("Inside CTS","Hinter den Kulissen von CTS","Achter de schermen bij CTS"))}
+        <p class="apt-over">02 &nbsp; / &nbsp; ${t('Za kulisami HT',window.L26("Inside HT","Hinter den Kulissen von HT","Achter de schermen bij HT"))}
           <svg viewBox="0 0 124 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path pathLength="1" d="M4 35Q33 18 42 5C35 14 29 30 29 40M9 29Q27 22 48 22C29 20 48 43 53 24Q49 29 48 27Q45 23 50 22Q54 22 46 37C44 42 35 46 37 40C42 34 57 29 59 22C47 27 57 32 64 22L60 28C70 16 62 38 79 11L69 31Q68 35 84 21M54 19L88 14M93 8Q79 28 76 41M112 6Q104 10 84 22C95 24 92 43 120 31"/>
             <path pathLength="1" d="M21 45Q39 34 108 29Q62 34 41 41" stroke-width="1.1"/>
@@ -58,7 +58,7 @@
       <button type="button" class="apt-sound tool" data-action="sound" aria-label="${t('Muzyka',window.L26("Music","Musik","Muziek"))}"></button>
       <dialog id="apt-terminal" aria-labelledby="apt-name">
         <div class="apt-screen">
-          <header><span id="apt-name" lang="en">CTS Terminal</span><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
+          <header><span id="apt-name" lang="en">HT Terminal</span><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
           <div class="apt-desktop">
             <div class="apt-cli">
               <p>${t('Witaj, Agencie K.',window.L26("Welcome, Agent K.","Willkommen, Agent K.","Welkom, Agent K."))}</p>
@@ -107,18 +107,18 @@
         const events=[
           ['2026',t('Pierwsze eksperymenty z AI',window.L26("First experiments with AI","Erste Experimente mit KI","Eerste experimenten met AI"))],
           ['2026',t('Początek prac nad Rainpunk 2091',window.L26("Work begins on Rainpunk 2091","Die Arbeit an Rainpunk 2091 beginnt","De ontwikkeling van Rainpunk 2091 begint"))],
-          ['2026',t('Powstaje Creative Technology Studio',window.L26("Creative Technology Studio is born","Creative Technology Studio entsteht","Creative Technology Studio ontstaat"))],
+          ['2026',t('Powstaje Hidden Tomorrow Studio',window.L26("Hidden Tomorrow Studio is born","Hidden Tomorrow Studio entsteht","Hidden Tomorrow Studio ontstaat"))],
           ['2026',t('Pierwsze koncepcje JOY i NEXUS',window.L26("Early concepts for JOY and NEXUS","Erste Ideen für JOY und NEXUS","Eerste ideeën voor JOY en NEXUS"))],
           ['2027',t('Planowana premiera Rainpunk 2091',window.L26("Rainpunk 2091 planned release","Geplante Veröffentlichung von Rainpunk 2091","Geplande release van Rainpunk 2091"))],
           ['∞',t('Dalsza historia właśnie się pisze.',window.L26("The future is being written.","Die Geschichte geht weiter.","Het verhaal gaat verder."))]
         ];
-        return `<article class="apt-story"><figure class="apt-emblem">${photo('ring','CTS')}<canvas aria-hidden="true"></canvas></figure>
+        return `<article class="apt-story"><figure class="apt-emblem">${photo('ring','HT')}<canvas aria-hidden="true"></canvas></figure>
         <p>${t('Na pierwszej stronie studia stał samotny wędrowiec przed ogromnym pierścieniem. Kiedy zmieniłem krajobraz, ten znak został ze mną.',window.L26("On the first homepage, a solitary traveller stood before an enormous ring. When I changed the landscape, that symbol stayed with me.","Auf der ersten Startseite stand ein einsamer Wanderer vor einem gewaltigen Ring. Als ich die Landschaft änderte, blieb mir dieses Zeichen erhalten.","Op de eerste startpagina stond een eenzame wandelaar voor een enorme ring. Toen ik het landschap veranderde, behield ik dat symbool."))}</p>
         <ol class="apt-timeline">${events.map(([stamp,body])=>`<li><span>${stamp}</span>${body}</li>`).join('')}</ol>
         <div>${back}${links('home',t('Zobacz światy',window.L26("Explore worlds","Welten entdecken","Verken de werelden")))}</div></article>`;
       }
       case 'eclipse':
-        return story('eclipse',t('W czwartym świecie CTS pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.',window.L26("In the fourth world of CTS, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.","In der vierten Welt von CTS findest du den Ring am Himmel. Für einen Augenblick bricht Licht am Rand der dunklen Scheibe hervor. Erst dann siehst du den Weg durch die Berge.","In de vierde wereld van CTS vind je de ring aan de hemel. Heel even breekt het licht langs de rand van de donkere schijf. Pas dan zie je de weg door de bergen.")),links('home',t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))));
+        return story('eclipse',t('W czwartym świecie HT pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.',window.L26("In the fourth world of HT, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.","In der vierten Welt von HT findest du den Ring am Himmel. Für einen Augenblick bricht Licht am Rand der dunklen Scheibe hervor. Erst dann siehst du den Weg durch die Berge.","In de vierde wereld van HT vind je de ring aan de hemel. Heel even breekt het licht langs de rand van de donkere schijf. Pas dan zie je de weg door de bergen.")),links('home',t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))));
       case 'whoami':
         return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.',window.L26("I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.","Ich leite das Studio allein. Ich schreibe die Geschichten, entwerfe die Spielregeln und wähle die Bilder aus. Ich entscheide, was die Spieler zu sehen bekommen.","Ik run de studio in mijn eentje. Ik schrijf de scenario’s, bedenk de spelregels en kies de beelden. Ik beslis wat de spelers te zien krijgen.")))}
         ${credit(window.L26("Astra · AI","Astra · KI","Astra · AI"),t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.',window.L26("With Astra I turn ideas into code, design visuals and shape the sound of each world.","Mit Astra setze ich Ideen in Code um, gestalte Bilder und entwickle den Klang jeder Welt.","Met Astra zet ik ideeën om in code, ontwerp ik beelden en geef ik elke wereld een eigen geluid.")))}

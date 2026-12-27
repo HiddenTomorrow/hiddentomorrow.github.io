@@ -183,7 +183,7 @@ Kiedy tworzyłem to miejsce, nie wiedziałem, czy ktokolwiek zechce je odwiedzi�
     const action=project(r)?t('Odkryj','Explore','Entdecke','Ontdek'):t('Wróć do','Return to','Zurück zu','Terug naar');
     const link=r.id===56?'#timeline':target?'#'+target.id:'#projects';
     const name=r.id===56?t('Historia studia','Studio timeline','Studiogeschichte','Studiogeschiedenis'):target?action+' '+target.name:t('Odkryj projekty','Explore projects','Projekte entdecken','Ontdek de projecten');
-    el.innerHTML=`<div class="tx-top"><img alt="" src="mark.svg"><span>Agent K <b> / ${num(r.id)}</b></span>
+    el.innerHTML=`<div class="tx-top"><img alt="" src="ht-mark.svg"><span>Agent K <b> / ${num(r.id)}</b></span>
        <button type="button" class="tx-prefs" aria-label="${settingsLabel}" title="${settingsLabel}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
        <button type="button" class="tx-close" aria-label="${close}" title="${close}">×</button></div>
        ${lead?'<strong>'+lead+'</strong>':''}<p>${text}</p>

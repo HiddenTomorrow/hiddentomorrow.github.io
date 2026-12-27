@@ -1,4 +1,4 @@
-/* CTS offline controls. No automatic music downloads or forced page reloads. */
+/* HT offline controls. No automatic music downloads or forced page reloads. */
 (() => {
   'use strict';
   const t=window.T26;
@@ -48,7 +48,7 @@
     };
     box.innerHTML=`
       <div style="display:grid;gap:14px;line-height:1.55">
-        <p><strong>${online?'Online':'Offline'} · CTS ${window.CTS.version}</strong><br>${state}</p>
+        <p><strong>${online?'Online':'Offline'} · HT ${window.CTS.version}</strong><br>${state}</p>
         ${info?`<p>${t('Bieżąca kopia','Current copy','Aktuelle Kopie','Huidige kopie')} · ${mb(info.bytes)}<br>${song} · ${info.sound} / ${info.tracks} <br><small>${storage}</small></p>`:''}
         ${info&&!info.ready?button('repair',t('Uzupełnij pliki','Get missing files','Fehlende Dateien laden','Ontbrekende bestanden ophalen'),!online):''}
         ${info&&info.sound<info.tracks?button('music',t('Pobierz dźwięk offline','Download offline audio','Audio offline speichern','Audio offline opslaan')+' · '+mb(info.musicBytes),!online):''}

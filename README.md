@@ -1,10 +1,14 @@
-[![Creative Technology Studio](share-studio.jpg)](https://ctshq.github.io/)
+[![Hidden Tomorrow Studio](ht-share.jpg)](https://ctshq.github.io/)
 
-# Creative Technology Studio · Portfolio
+# Hidden Tomorrow Studio · Portfolio
 
-[Open the studio](https://ctshq.github.io/) · [Projects](https://ctshq.github.io/#projects) · [Rainpunk 2091](https://ctshq.github.io/rainpunk.html) · [Studio journal](https://ctshq.github.io/#journal) · [Press kit · PL / EN (ZIP)](https://ctshq.github.io/CTS-Press-Kit.zip)
+[Open the studio](https://ctshq.github.io/) · [Projects](https://ctshq.github.io/#projects) · [Rainpunk 2091](https://ctshq.github.io/rainpunk.html) · [Studio journal](https://ctshq.github.io/#journal) · [Original CTS press kit · PL / EN (ZIP)](https://ctshq.github.io/CTS-Press-Kit.zip)
 
 Agent K’s portfolio in Polish, English, German and Dutch. Explore four animated worlds with their own soundtracks and browse the studio’s projects. The playable game and private development files live separately.
+
+## Hidden Tomorrow Studio 3.0.0
+
+The navigation uses the [HT monogram](ht-a.svg). The introduction and Showcase use the [full studio signature](ht-d.svg). The eclipse, four worlds, nine projects and existing links carry over from Creative Technology Studio. Keep the original browser storage keys so returning visitors retain their choices. The original press archive and the release notes below document previous editions.
 
 ## Preview locally
 

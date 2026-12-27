@@ -1,4 +1,4 @@
-/* CTS 2.6.0 · Beyond Borders. State lives in this browser only. */
+/* HT 3.0.0 · New Identity. State lives in this browser only. */
 window.C26=(()=>{
 'use strict';
 const t=T26, {read,write}=Locale26,$=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
@@ -15,7 +15,7 @@ const world=key=>{if(cfg.worlds[key])saveOnce('worlds',key);if(Object.keys(cfg.w
 function chapter(i){if(read("resume",true)&&i>=0&&i<7)write('chapter',i);if(i===6)award(8)}
 const quiet=()=>document.hidden||!!(window.Deck26?.cinema||window.Showcase26?.active||$('dialog[open],#lang26-menu:not([hidden]),#mast.expanded,#aud-panel:not([hidden]),.aud-hint:not([hidden]),#jump.jumping,iframe:focus')||document.fullscreenElement);
 const labels=()=>({
- home:'My CTS',show:'Showcase Mode',transmissions:t('Wiadomości Agenta K','Agent K transmissions','Nachrichten von Agent K','Berichten van Agent K'),
+ home:'My HT',show:'Showcase Mode',transmissions:t('Wiadomości Agenta K','Agent K transmissions','Nachrichten von Agent K','Berichten van Agent K'),
  inbox:t('Skrzynka odbiorcza','Inbox','Posteingang','Postvak IN'),
  favorites:t('Moja kolekcja','My collection','Meine Sammlung','Mijn collectie'),
  discoveries:t('Odkrycia','Discoveries','Entdeckungen','Ontdekkingen'),
@@ -40,15 +40,15 @@ function command(k,terminal){
 function pulse(){
  const v=t('światy','worlds','Welten','werelden'), l=t('języki','languages','Sprachen','talen'), n=+(document.documentElement.lang!=='pl');
  const pad=x=>String(x).padStart(2,'0');
- return `<div class="b26-pulse"><span>${pad(Object.keys(cfg.worlds).length)} ${v} &nbsp;·&nbsp; ${pad(Locale26.codes.length)} ${l}</span><a href="#timeline">27.12.2026 · CTS 2.6.0 ↗</a></div>
+ return `<div class="b26-pulse"><span>${pad(Object.keys(cfg.worlds).length)} ${v} &nbsp;·&nbsp; ${pad(Locale26.codes.length)} ${l}</span><a href="#timeline">27.12.2026 · HT 3.0.0 ↗</a></div>
  <details class="pulse26-list"><summary>${pad(projects.filter(p=>['concept','research'].includes(p.phase)).length)} ${t('koncepcji, w tym badania nad NEXUS','concepts, including NEXUS research','Konzepte, inklusive NEXUS-Forschung','concepten, met inbegrip van NEXUS-onderzoek')}</summary>
  ${projects.map(p=>`<a href="#${p.id}"><strong>${p.name}</strong><span>${(p.id==='rainpunk'?p.roadmap[p.stage]:p.status)[n]}${Number.isFinite(p.progress)?' · '+p.progress+'%':''}</span></a>`).join('')}</details>`
 }
 const letter=()=>t(
- 'Wszystko zaczęło się od ciekawości, jednego komiksu i niewielkiego pliku HTML. Chciałem sprawdzić, czy potrafię stworzyć grę, w którą sam chciałbym zagrać. Tak powstał Rainpunk, a wokół niego Creative Technology Studio. To mój osobisty, niezależny projekt. Stoję za nim sam, korzystając ze wsparcia sztucznej inteligencji. Nie kieruje mną chęć zysku. Największą frajdę sprawia mi chwila, w której udaje się zrobić coś, czego jeszcze wczoraj nie umiałem. Dziękuję, że tutaj jesteś.',
- 'It started with curiosity, a comic and a small HTML file. I wanted to see if I could make a game I’d want to play. That became Rainpunk, and Creative Technology Studio grew around it. This is my personal, independent project. I run it on my own, with help from AI. I’m not in it for profit. My favourite part is the moment I get something working that I didn’t know how to do yesterday. Thank you for being here.',
- 'Alles begann mit Neugier, einem Comic und einer kleinen HTML-Datei. Ich wollte wissen, ob ich ein Spiel entwickeln kann, das ich selbst gerne spielen würde. So entstand Rainpunk und daraus Creative Technology Studio. Es ist mein persönliches, unabhängiges Projekt. Ich betreibe es allein, mit Unterstützung von KI und ohne Gewinnabsicht. Am meisten freue ich mich, wenn mir etwas gelingt, das ich gestern noch nicht konnte. Danke, dass du hier bist.',
- 'Het begon met nieuwsgierigheid, een stripverhaal en een klein HTML-bestand. Ik wilde weten of ik een spel kon maken dat ik zelf graag zou spelen. Zo ontstond Rainpunk en daaromheen groeide Creative Technology Studio. Het is mijn eigen, onafhankelijke project. Ik werk er in mijn eentje aan, met hulp van AI en zonder winstoogmerk. Het mooiste moment is als me iets lukt wat ik gisteren nog niet kon. Dank je dat je hier bent.'
+ 'Wszystko zaczęło się od ciekawości, jednego komiksu i niewielkiego pliku HTML. Chciałem sprawdzić, czy potrafię stworzyć grę, w którą sam chciałbym zagrać. Tak powstał Rainpunk, a wokół niego Hidden Tomorrow Studio. To mój osobisty, niezależny projekt. Stoję za nim sam, korzystając ze wsparcia sztucznej inteligencji. Nie kieruje mną chęć zysku. Największą frajdę sprawia mi chwila, w której udaje się zrobić coś, czego jeszcze wczoraj nie umiałem. Dziękuję, że tutaj jesteś.',
+ 'It started with curiosity, a comic and a small HTML file. I wanted to see if I could make a game I’d want to play. That became Rainpunk, and Hidden Tomorrow Studio grew around it. This is my personal, independent project. I run it on my own, with help from AI. I’m not in it for profit. My favourite part is the moment I get something working that I didn’t know how to do yesterday. Thank you for being here.',
+ 'Alles begann mit Neugier, einem Comic und einer kleinen HTML-Datei. Ich wollte wissen, ob ich ein Spiel entwickeln kann, das ich selbst gerne spielen würde. So entstand Rainpunk und daraus Hidden Tomorrow Studio. Es ist mein persönliches, unabhängiges Projekt. Ich betreibe es allein, mit Unterstützung von KI und ohne Gewinnabsicht. Am meisten freue ich mich, wenn mir etwas gelingt, das ich gestern noch nicht konnte. Danke, dass du hier bist.',
+ 'Het begon met nieuwsgierigheid, een stripverhaal en een klein HTML-bestand. Ik wilde weten of ik een spel kon maken dat ik zelf graag zou spelen. Zo ontstond Rainpunk en daaromheen groeide Hidden Tomorrow Studio. Het is mijn eigen, onafhankelijke project. Ik werk er in mijn eentje aan, met hulp van AI en zonder winstoogmerk. Het mooiste moment is als me iets lukt wat ik gisteren nog niet kon. Dank je dat je hier bent.'
 );
 const message=()=>`<article class="letter26"><p class="kicker">${t('List od Agenta K','A message from Agent K','Ein Brief von Agent K','Een brief van Agent K')}</p><p>${letter()}</p><strong>— Agent K</strong></article>`;
 const dialog=document.createElement('dialog');dialog.id='my26';dialog.setAttribute('aria-labelledby','my26-title');document.body.append(dialog);
@@ -83,7 +83,7 @@ function home(){
  <label class="b26-choice">${Locale26.label()}<select id="lang26-select">${Locale26.options()}</select></label>
  ${nav('favorites',list('favorites').length)}${nav('discoveries',list('discoveries').length+' / 10')}
  ${['transmissions','inbox','themes','sound','experience','offline','about','privacy'].map(k=>nav(k)).join('')}
- <small class="b26-label">CTS 2.6.0 &nbsp; / &nbsp; Beyond Borders</small>`
+ <small class="b26-label">HT 3.0.0 &nbsp; / &nbsp; New Identity</small>`
 }
 function jump(ch){
  const rows=all('.hq-chapter');if(!rows[ch])return;
@@ -103,12 +103,12 @@ function open(k='home'){
   if(k==='resume'){const ch=read('chapter',0);if(location.hash!=='#timeline')location.hash='timeline';setTimeout(()=>jump(ch),120)}
   return
  }
- dialog.innerHTML=`<div class="bar26"><div>${k==='home'?'<small>CREATIVE TECHNOLOGY STUDIO</small>':'<button data-go26="home">← &nbsp; My CTS</button>'}<h2 id="my26-title">${labels()[k]}</h2></div><button data-close26 aria-label="${closeLabel()}" autofocus>×</button></div><div class="inside26"></div>`;
+ dialog.innerHTML=`<div class="bar26"><div>${k==='home'?'<small>HIDDEN TOMORROW STUDIO</small>':'<button data-go26="home">← &nbsp; My HT</button>'}<h2 id="my26-title">${labels()[k]}</h2></div><button data-close26 aria-label="${closeLabel()}" autofocus>×</button></div><div class="inside26"></div>`;
  const box=dialog.querySelector('.inside26');
  if(k==='inbox')Transmissions.inbox(box);
  else if(k==='transmissions'){box.innerHTML=nav('message')+nav('inbox')+'<div></div>';Transmissions.settings(box.lastElementChild)}
  else if(k==='offline')Offline26.panel(box);
- else if(k==='about')box.innerHTML='<small>CTS 2.6.0 · Beyond Borders</small>'+message()+'<a class="b26-action" href="#timeline">'+labels().resume+' →</a>';
+ else if(k==='about')box.innerHTML='<small>HT 3.0.0 · New Identity</small>'+message()+'<a class="b26-action" href="#timeline">'+labels().resume+' →</a>';
  else if(k==='experience')box.innerHTML=controls()+nav('themes',t('Animacje i jakość','Motion and quality','Animationen und Qualität','Animaties en kwaliteit'));
  else if(k==='discoveries')box.innerHTML=milestones();
  else if(k==='favorites'){

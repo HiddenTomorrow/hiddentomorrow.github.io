@@ -67,9 +67,9 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   const layer = document.createElement('div');
   layer.className = 'observatory';
   layer.innerHTML = `
-    <div class="obs-id obs-hide">CTS <i></i> ${window.L26("Observatory","Observatorium","Observatorium")}</div>
+    <div class="obs-id obs-hide">HT <i></i> ${window.L26("Observatory","Observatorium","Observatorium")}</div>
     <div class="obs-face" hidden><time></time><span></span></div>
-    <div class="obs-dock obs-hide" role="group" aria-label="${window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium")}">
+    <div class="obs-dock obs-hide" role="group" aria-label="${window.L26("HT Observatory","HT-Observatorium","HT-observatorium")}">
       <div class="obs-row obs-player">
         <img class="obs-cover" alt="">
         <div class="obs-titles"><span class="obs-name" aria-live="polite"></span><span class="obs-track"></span></div>
