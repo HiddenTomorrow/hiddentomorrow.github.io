@@ -27,7 +27,10 @@ small:before{content:"";width:2.6em;height:1px;background:currentColor}
 p{margin:1em 0 1.65em;color:#e3e1ee}
 main a{gap:.75em;border-bottom:1px solid currentColor;min-height:44px;font-weight:700;letter-spacing:-.035em}
 main a:hover,button:hover{color:#ffcca0}
-html[lang=pl] [lang=en],html[lang=en] [lang=pl]{display:none}
+main [lang]{display:none}html[lang=pl] main [lang=pl],html[lang=en] main [lang=en],html[lang=de] main [lang=de],html[lang=nl] main [lang=nl]{display:inline}
+header div{display:flex;align-items:center;font-size:.95rem}header div[hidden]{display:none}
+@media(max-width:420px){header{flex-wrap:wrap;gap:8px}header div{font-size:.875rem}header a{font-size:26px}}
+
 @media(min-aspect-ratio:5/2){main{padding-bottom:1em}h1{font-size:min(9vw,38vh)}}
 @media(max-aspect-ratio:1/1){
 body{background:linear-gradient(#05061066,transparent 22%,transparent 42%,#090a0d 75%),url(/eclipse-m.webp) center top / max(100vw,75svh) auto no-repeat}
@@ -43,23 +46,29 @@ main a:hover svg{transform:translateX(-4px)}
 }
 </style>
 <script>
-try{if(localStorage.getItem('cts:lang')==='en')document.documentElement.lang='en'}catch{}
+(()=>{
+  let saved;try{saved=localStorage.getItem('cts:lang')}catch{}
+  const query=new URLSearchParams(location.search).get('lang');
+  const list=[query,saved,...(navigator.languages||[]),navigator.language,'en'];
+  document.documentElement.lang=list.map(a=>String(a||'').toLowerCase().split(/[-_]/)[0]).find(a=>['pl','en','de','nl'].includes(a));
+})()
 </script>
 </head>
 <body>
 <header>
 <a href="/" aria-label="Creative Technology Studio"><span class="silver-logo" aria-hidden="true"><span class="disc"></span><span class="letters"></span></span></a>
-<div hidden><button type="button" lang="pl-PL" aria-label="Polski">PL</button> / <button type="button" lang="en-GB" aria-label="English">EN</button></div>
+<div hidden><button type="button" lang="pl-PL" aria-label="Polski">PL</button> / <button type="button" lang="en-GB" aria-label="English">EN</button> / <button type="button" lang="de-DE" aria-label="Deutsch">DE</button> / <button type="button" lang="nl-NL" aria-label="Nederlands">NL</button></div>
 </header>
 <main>
-<h1><small><span lang="pl">Utracono sygnał</span><span lang="en">Signal lost</span></small>404</h1>
-<p><span lang="pl">Ten świat nie istnieje.</span><span lang="en">This world does not exist.</span></p>
-<a href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4l-6 6 6 6M2 10h16"/></svg><span lang="pl">Wróć do studia</span><span lang="en">Return to the studio</span></a>
+<h1><small><span lang="pl">Utracono sygnał</span><span lang="en">Signal lost</span><span lang="de">Signal verloren</span><span lang="nl">Signaal verloren</span></small>404</h1>
+<p><span lang="pl">Ten świat nie istnieje.</span><span lang="en">This world does not exist.</span><span lang="de">Diese Welt existiert nicht.</span><span lang="nl">Deze wereld bestaat niet.</span></p>
+<a href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4l-6 6 6 6M2 10h16"/></svg><span lang="pl">Wróć do studia</span><span lang="en">Return to the studio</span><span lang="de">Zurück zum Studio</span><span lang="nl">Terug naar de studio</span></a>
 </main>
 <script>
 const languages=document.querySelectorAll('button')
 function update(lang){
   document.documentElement.lang=lang
+  document.querySelectorAll('a[href]').forEach(a=>a.href="/?lang="+lang)
   for(const button of languages)button.setAttribute('aria-pressed',String(button.lang.startsWith(lang)))
 }
 for(const button of languages)button.onclick=()=>{

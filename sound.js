@@ -134,7 +134,7 @@ window.ambience = (() => {
         const src=cx.createBufferSource();
         src.buffer=buffer;src.loop=true;src.connect(gain);src.start();return src;
       });
-      const scene={name,gain,sources};
+      const scene={name,gain,sources,start:cx.currentTime,duration:data.duration};
       const now=cx.currentTime;
       fade(scene,true,now,current?2.45:3);
       if(current)fade(current,false,now,2.45);
@@ -176,5 +176,5 @@ window.ambience = (() => {
   document.addEventListener('click',ev=>{
     if(!ev.target.closest('[data-action="sound"]'))resume();
   },true);
-  return {play,stop,logo,volume,focus,get meter(){return meter},get blocked(){return enabled&&cx?.state!=='running'&&!document.hidden}};
+  return {play,stop,logo,volume,focus,get position(){return current&&cx.state==='running'?{name:current.name,elapsed:cx.currentTime-current.start,duration:current.duration}:null},get meter(){return meter},get blocked(){return enabled&&cx?.state!=='running'&&!document.hidden}};
 })();

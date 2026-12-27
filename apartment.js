@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 /* Apartment K. The terminal is a local, fixed set of interactive stories. */
 (() => {
   'use strict';
@@ -10,37 +11,37 @@
   const enter = icon('M20 5v10H4m5 5-5-5 5-5');
   const author = () => html(window.CTS.author || 'Agent K');
   const panes = (t) => ({
-    archive:t('Archiwum wspomnień','Memory archive'),
-    projects:t('Projekty studia','Studio projects'),
-    whoami:t('Proces twórczy','Creative process'),
-    future:t('Sygnał z przyszłości','Signal from the future'),
-    help:t('Wpisz polecenie lub wybierz je z listy.','Type a command or choose one from the list.'),
-    warsaw:t('Pierwsza Warszawa','The first Warsaw'),
-    origins:t('Narodziny CTS','The birth of CTS'),
-    echo:t('Drugi brzeg','The far shore'),
-    scene:t('Próba sceny','Scene study'),
+    archive:t('Archiwum wspomnień',window.L26("Memory archive","Erinnerungsarchiv","Herinneringenarchief")),
+    projects:t('Projekty studia',window.L26("Studio projects","Studioprojekte","Studioprojecten")),
+    whoami:t('Proces twórczy',window.L26("Creative process","Kreativprozess","Creatief proces")),
+    future:t('Sygnał z przyszłości',window.L26("Signal from the future","Signal aus der Zukunft","Signaal uit de toekomst")),
+    help:t('Wpisz polecenie lub wybierz je z listy.',window.L26("Type a command or choose one from the list.","Gib einen Befehl ein oder wähle einen aus der Liste.","Typ een opdracht of kies er een uit de lijst.")),
+    warsaw:t('Pierwsza Warszawa',window.L26("The first Warsaw","Warschau im ersten Entwurf","De eerste versie van Warschau")),
+    origins:t('Narodziny CTS',window.L26("The birth of CTS","Die Anfänge von CTS","Het ontstaan van CTS")),
+    echo:t('Drugi brzeg',window.L26("The far shore","Das andere Ufer","De overkant")),
+    scene:t('Próba sceny',window.L26("Scene study","Szenenstudie","Scènestudie")),
     eclipse:'Eclipse'
   });
   const commands = ['archive','projects','whoami','scene','rainpunk','city','future','exit'];
   const commandButton = (id,label=id) => `<button type="button" data-apt-cmd="${html(id)}">${label}</button>`;
   window.apartmentHTML = function apartmentHTML(en){
     const t = translate(en), process = panes(t).whoami, studio=window.CTS.studio;
-    const terminal = t('Otwórz terminal','Open terminal');
-    const city = t('Zobacz panoramę Warszawy','View the Warsaw skyline');
-    const dismiss = t('Zamknij','Close');
+    const terminal = t('Otwórz terminal',window.L26("Open terminal","Terminal öffnen","Terminal openen"));
+    const city = t('Zobacz panoramę Warszawy',window.L26("View the Warsaw skyline","Blick auf die Skyline von Warschau","Bekijk de skyline van Warschau"));
+    const dismiss = t('Zamknij',window.L26("Close","Schließen","Sluiten"));
     return `<section class="apt" id="studio" aria-labelledby="apt-title">
       <div class="apt-wall">
         <picture><source media="(max-width:760px)" srcset="${html(studio.mobile)}">
-        <img loading="lazy" decoding="async" draggable="false" alt="${t('Agent K przy biurku z widokiem na nocną Warszawę','Agent K at his desk overlooking Warsaw at night')}" src="${html(studio.desktop)}"></picture>
+        <img loading="lazy" decoding="async" draggable="false" alt="${t('Agent K przy biurku z widokiem na nocną Warszawę',window.L26("Agent K at his desk overlooking Warsaw at night","Agent K am Schreibtisch mit Blick auf das nächtliche Warschau","Agent K aan zijn bureau met uitzicht op Warschau bij nacht"))}" src="${html(studio.desktop)}"></picture>
         <canvas aria-hidden="true"></canvas>
         <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
         <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
-        <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="Hologram · ${process}" aria-haspopup="dialog" title="${process}"></button>
-        <button type="button" class="portal" data-action="portal" aria-label="${t('Znak CTS','CTS emblem')}"></button>
+        <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="${window.L26("Hologram","Hologramm","Hologram")} · ${process}" aria-haspopup="dialog" title="${process}"></button>
+        <button type="button" class="portal" data-action="portal" aria-label="${t('Znak CTS',window.L26("CTS emblem","CTS-Emblem","CTS-embleem"))}"></button>
       </div>
-      <p class="apt-clock">${t('Czas lokalny','Local time')} <time></time></p>
+      <p class="apt-clock">${t('Czas lokalny',window.L26("Local time","Ortszeit","Lokale tijd"))} <time></time></p>
       <div class="apt-copy">
-        <p class="apt-over">02 &nbsp; / &nbsp; ${t('Za kulisami CTS','Inside CTS')}
+        <p class="apt-over">02 &nbsp; / &nbsp; ${t('Za kulisami CTS',window.L26("Inside CTS","Hinter den Kulissen von CTS","Achter de schermen bij CTS"))}
           <svg viewBox="0 0 124 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path pathLength="1" d="M4 35Q33 18 42 5C35 14 29 30 29 40M9 29Q27 22 48 22C29 20 48 43 53 24Q49 29 48 27Q45 23 50 22Q54 22 46 37C44 42 35 46 37 40C42 34 57 29 59 22C47 27 57 32 64 22L60 28C70 16 62 38 79 11L69 31Q68 35 84 21M54 19L88 14M93 8Q79 28 76 41M112 6Q104 10 84 22C95 24 92 43 120 31"/>
             <path pathLength="1" d="M21 45Q39 34 108 29Q62 34 41 41" stroke-width="1.1"/>
@@ -54,35 +55,35 @@
           <button type="button" data-apt-cmd="whoami" aria-haspopup="dialog">${process} ${down}</button>
         </div>
       </div>
-      <button type="button" class="apt-sound tool" data-action="sound" aria-label="${t('Muzyka','Music')}"></button>
+      <button type="button" class="apt-sound tool" data-action="sound" aria-label="${t('Muzyka',window.L26("Music","Musik","Muziek"))}"></button>
       <dialog id="apt-terminal" aria-labelledby="apt-name">
         <div class="apt-screen">
           <header><span id="apt-name" lang="en">CTS Terminal</span><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
           <div class="apt-desktop">
             <div class="apt-cli">
-              <p>${t('Witaj, Agencie K.','Welcome, Agent K.')}</p>
+              <p>${t('Witaj, Agencie K.',window.L26("Welcome, Agent K.","Willkommen, Agent K.","Welkom, Agent K."))}</p>
               <div role="status" aria-atomic="true"></div>
               <form autocomplete="off">
-                <input aria-label="${t('Polecenie terminala','Terminal command')}" placeholder="HELP" autocomplete="off" spellcheck="false" maxlength="40" autocapitalize="characters" enterkeyhint="go">
-                <button type="submit" aria-label="${t('Wykonaj polecenie','Run command')}">${enter}</button>
+                <input aria-label="${t('Polecenie terminala',window.L26("Terminal command","Terminalbefehl","Terminalopdracht"))}" placeholder="HELP" autocomplete="off" spellcheck="false" maxlength="40" autocapitalize="characters" enterkeyhint="go">
+                <button type="submit" aria-label="${t('Wykonaj polecenie',window.L26("Run command","Befehl ausführen","Opdracht uitvoeren"))}">${enter}</button>
               </form>
             </div>
-            <div class="apt-panel" role="region" aria-label="${t('Zawartość terminala','Terminal results')}"></div>
+            <div class="apt-panel" role="region" aria-label="${t('Zawartość terminala',window.L26("Terminal results","Terminalausgabe","Terminaluitvoer"))}"></div>
           </div>
           <footer>${['help','archive','projects','whoami','exit'].map(k=>commandButton(k)).join('')}</footer>
         </div>
       </dialog>
       <dialog id="apt-city" aria-label="${city}"><div>
-        <img alt="${t('Nocne światła nad Warszawą','Night lights over Warsaw')}" loading="lazy" src="city.webp">
+        <img alt="${t('Nocne światła nad Warszawą',window.L26("Night lights over Warsaw","Lichter über Warschau bei Nacht","Lichtjes boven Warschau bij nacht"))}" loading="lazy" src="city.webp">
         <canvas aria-hidden="true"></canvas>
-        <div class="apt-city-label">${t('Warszawa','Warsaw')} <strong>2091</strong></div>
+        <div class="apt-city-label">${t('Warszawa',window.L26("Warsaw","Warschau","Warschau"))} <strong>2091</strong></div>
         <button type="button" class="tool" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button>
       </div></dialog>
     </section>`;
   };
 
   function terminalContent(command,t,titles,en) {
-    const back = commandButton('archive',t('← Archiwum','← Archive'));
+    const back = commandButton('archive',t('← Archiwum',window.L26("← Archive","← Archiv","← Archief")));
     const photo = (image,alt='') => `<img src="${image}.webp" alt="${alt}">`;
     const tile = (k,i,file) => commandButton(k,`${photo(file)}<span>0${i+1}</span> ${titles[k]}`);
     const story = (image,body,more='') => `<article class="apt-story">${photo(image)}<p>${body}</p><div>${back} ${more}</div></article>`;
@@ -90,45 +91,45 @@
     const credit = (name,body) => `<div class="apt-credit"><strong>${name}</strong><p>${body}</p></div>`;
     switch(command) {
       case 'echo':
-        return story('horizon',t('Zdejmij czerwoną kurtkę. Powieś ją na krześle. Widzisz teraz jezioro za oknem? Dobrze. To znaczy, że już jesteś w domu. Tylko proszę, nie gaś lampy. Ktoś po drugiej stronie wciąż szuka drogi.','Take off the red jacket. Hang it on the chair. Can you see the lake through the window now? Good. That means you’re home. Please leave the lamp on. Someone across the water is still looking for a way back.'),links('contact',t('Wróć nad jezioro','Return to the lake')));
+        return story('horizon',t('Zdejmij czerwoną kurtkę. Powieś ją na krześle. Widzisz teraz jezioro za oknem? Dobrze. To znaczy, że już jesteś w domu. Tylko proszę, nie gaś lampy. Ktoś po drugiej stronie wciąż szuka drogi.',window.L26("Take off the red jacket. Hang it on the chair. Can you see the lake through the window now? Good. That means you’re home. Please leave the lamp on. Someone across the water is still looking for a way back.","Zieh die rote Jacke aus. Häng sie über den Stuhl. Siehst du jetzt den See vor dem Fenster? Gut. Dann bist du zu Hause. Lass bitte die Lampe an. Am anderen Ufer sucht noch jemand den Weg zurück.","Trek je rode jas uit. Hang hem over de stoel. Zie je nu het meer als je uit het raam kijkt? Mooi. Dan ben je thuis. Laat alsjeblieft de lamp aan. Aan de overkant zoekt iemand nog de weg terug.")),links('contact',t('Wróć nad jezioro',window.L26("Return to the lake","Zurück zum See","Terug naar het meer"))));
       case 'scene':
         return `<article class="apt-story">${photo('city')}
-          ${credit(t('Szkic sceny','Scene sketch'),t('Telefon dzwoni o 2.17. Nera rozpoznaje numer. Jak mogłaby wyglądać ta noc? Z Neonem mogę rozważyć dwie wersje.','The phone rings at 2:17 am. Nera recognises the number. How might the night unfold? I can explore two versions with Neon.'))}
-          ${credit(t('A · Odbiera','A · Pick up'),t('„Podejdź do okna”. W budynku naprzeciwko gasną wszystkie światła naraz.','“Go to the window.” Every light in the building across the street goes out at once.'))}
-          ${credit(t('B · Czeka','B · Wait'),t('Dzwonek milknie. Teraz słychać go w szufladzie.','The phone goes quiet. Now the ringing is coming from the drawer.'))}
-          <p>${t('Gdybym wybrał drugi wariant, z Astrą sprawdziłbym w prototypie, jak długo powinna trwać cisza między dzwonkami.','If I picked the second version, I’d work with Astra on a prototype to test how long the silence between rings should last.')}</p>
+          ${credit(t('Szkic sceny',window.L26("Scene sketch","Szenenskizze","Schets van een scène")),t('Telefon dzwoni o 2.17. Nera rozpoznaje numer. Jak mogłaby wyglądać ta noc? Z Neonem mogę rozważyć dwie wersje.',window.L26("The phone rings at 2:17 am. Nera recognises the number. How might the night unfold? I can explore two versions with Neon.","Um 02:17 Uhr klingelt das Telefon. Nera kennt die Nummer. Wie könnte diese Nacht verlaufen? Mit Neon spiele ich zwei Varianten durch.","Om 02.17 uur gaat de telefoon. Nera herkent het nummer. Hoe zou deze nacht kunnen verlopen? Met Neon verken ik twee versies.")))}
+          ${credit(t('A · Odbiera',window.L26("A · Pick up","A · Sie nimmt ab","A · Ze neemt op")),t('„Podejdź do okna”. W budynku naprzeciwko gasną wszystkie światła naraz.',window.L26("“Go to the window.” Every light in the building across the street goes out at once.","„Geh zum Fenster.“ Im Haus gegenüber gehen alle Lichter gleichzeitig aus.","‘Loop naar het raam.’ In het gebouw aan de overkant gaan alle lichten tegelijk uit.")))}
+          ${credit(t('B · Czeka',window.L26("B · Wait","B · Sie wartet","B · Ze wacht")),t('Dzwonek milknie. Teraz słychać go w szufladzie.',window.L26("The phone goes quiet. Now the ringing is coming from the drawer.","Das Telefon verstummt. Jetzt kommt das Klingeln aus der Schublade.","De telefoon valt stil. Nu komt het gerinkel uit de la.")))}
+          <p>${t('Gdybym wybrał drugi wariant, z Astrą sprawdziłbym w prototypie, jak długo powinna trwać cisza między dzwonkami.',window.L26("If I picked the second version, I’d work with Astra on a prototype to test how long the silence between rings should last.","Würde ich die zweite Variante wählen, würde ich mit Astra in einem Prototyp testen, wie lange die Stille zwischen den Klingeltönen dauern sollte.","Als ik de tweede versie koos, zou ik met Astra in een prototype testen hoelang het stil moet blijven voordat de telefoon weer overgaat."))}</p>
           <div>${commandButton('whoami',titles.whoami)}${links('rainpunk','Rainpunk 2091')}</div></article>`;
       case 'archive':
         return `<div class="apt-memories">${tile('warsaw',0,'city')}${tile('origins',1,'horizon')}${tile('eclipse',2,'eclipse')}</div>`;
       case 'warsaw':
-        return story('shot1',t('Warszawa, rok 2091. Z balkonu na 42. piętrze widać miasto, w którym zaginione kobiety wciąż odpisują na wiadomości. W Rainpunku to ty decydujesz, czy Nera wyjdzie tej nocy z domu.','Warsaw, 2091. From the 42nd-floor balcony, you look out on a city where missing women still reply to messages. In Rainpunk, you decide if Nera leaves home tonight.'),links('rainpunk','Rainpunk 2091'));
+        return story('shot1',t('Warszawa, rok 2091. Z balkonu na 42. piętrze widać miasto, w którym zaginione kobiety wciąż odpisują na wiadomości. W Rainpunku to ty decydujesz, czy Nera wyjdzie tej nocy z domu.',window.L26("Warsaw, 2091. From the 42nd-floor balcony, you look out on a city where missing women still reply to messages. In Rainpunk, you decide if Nera leaves home tonight.","Warschau, 2091. Vom Balkon im 42. Stock blickst du auf eine Stadt, in der vermisste Frauen noch immer auf Nachrichten antworten. In Rainpunk entscheidest du, ob Nera heute Nacht die Wohnung verlässt.","Warschau, 2091. Vanaf het balkon op de 42e verdieping kijk je uit over een stad waar vermiste vrouwen nog steeds op berichten reageren. In Rainpunk bepaal jij of Nera vannacht de deur uitgaat.")),links('rainpunk','Rainpunk 2091'));
       case 'origins': {
         const events=[
-          ['2026',t('Pierwsze eksperymenty z AI','First experiments with AI')],
-          ['2026',t('Początek prac nad Rainpunk 2091','Work begins on Rainpunk 2091')],
-          ['2026',t('Powstaje Creative Technology Studio','Creative Technology Studio is born')],
-          ['2026',t('Pierwsze koncepcje JOY i NEXUS','Early concepts for JOY and NEXUS')],
-          ['2027',t('Planowana premiera Rainpunk 2091','Rainpunk 2091 planned release')],
-          ['∞',t('Dalsza historia właśnie się pisze.','The future is being written.')]
+          ['2026',t('Pierwsze eksperymenty z AI',window.L26("First experiments with AI","Erste Experimente mit KI","Eerste experimenten met AI"))],
+          ['2026',t('Początek prac nad Rainpunk 2091',window.L26("Work begins on Rainpunk 2091","Die Arbeit an Rainpunk 2091 beginnt","De ontwikkeling van Rainpunk 2091 begint"))],
+          ['2026',t('Powstaje Creative Technology Studio',window.L26("Creative Technology Studio is born","Creative Technology Studio entsteht","Creative Technology Studio ontstaat"))],
+          ['2026',t('Pierwsze koncepcje JOY i NEXUS',window.L26("Early concepts for JOY and NEXUS","Erste Ideen für JOY und NEXUS","Eerste ideeën voor JOY en NEXUS"))],
+          ['2027',t('Planowana premiera Rainpunk 2091',window.L26("Rainpunk 2091 planned release","Geplante Veröffentlichung von Rainpunk 2091","Geplande release van Rainpunk 2091"))],
+          ['∞',t('Dalsza historia właśnie się pisze.',window.L26("The future is being written.","Die Geschichte geht weiter.","Het verhaal gaat verder."))]
         ];
         return `<article class="apt-story"><figure class="apt-emblem">${photo('ring','CTS')}<canvas aria-hidden="true"></canvas></figure>
-        <p>${t('Na pierwszej stronie studia stał samotny wędrowiec przed ogromnym pierścieniem. Kiedy zmieniłem krajobraz, ten znak został ze mną.','On the first homepage, a solitary traveller stood before an enormous ring. When I changed the landscape, that symbol stayed with me.')}</p>
+        <p>${t('Na pierwszej stronie studia stał samotny wędrowiec przed ogromnym pierścieniem. Kiedy zmieniłem krajobraz, ten znak został ze mną.',window.L26("On the first homepage, a solitary traveller stood before an enormous ring. When I changed the landscape, that symbol stayed with me.","Auf der ersten Startseite stand ein einsamer Wanderer vor einem gewaltigen Ring. Als ich die Landschaft änderte, blieb mir dieses Zeichen erhalten.","Op de eerste startpagina stond een eenzame wandelaar voor een enorme ring. Toen ik het landschap veranderde, behield ik dat symbool."))}</p>
         <ol class="apt-timeline">${events.map(([stamp,body])=>`<li><span>${stamp}</span>${body}</li>`).join('')}</ol>
-        <div>${back}${links('home',t('Zobacz światy','Explore worlds'))}</div></article>`;
+        <div>${back}${links('home',t('Zobacz światy',window.L26("Explore worlds","Welten entdecken","Verken de werelden")))}</div></article>`;
       }
       case 'eclipse':
-        return story('eclipse',t('W czwartym świecie CTS pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.','In the fourth world of CTS, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.'),links('home',t('Wybierz świat','Choose a world')));
+        return story('eclipse',t('W czwartym świecie CTS pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.',window.L26("In the fourth world of CTS, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.","In der vierten Welt von CTS findest du den Ring am Himmel. Für einen Augenblick bricht Licht am Rand der dunklen Scheibe hervor. Erst dann siehst du den Weg durch die Berge.","In de vierde wereld van CTS vind je de ring aan de hemel. Heel even breekt het licht langs de rand van de donkere schijf. Pas dan zie je de weg door de bergen.")),links('home',t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))));
       case 'whoami':
-        return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.','I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.'))}
-        ${credit('Astra · AI',t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.','With Astra I turn ideas into code, design visuals and shape the sound of each world.'))}
-        ${credit('Neon · AI',t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?','I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?'))}<div class="apt-story">${commandButton('scene',t('Sprawdź oba warianty →','Explore both versions →'))}</div></div>`;
+        return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.',window.L26("I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.","Ich leite das Studio allein. Ich schreibe die Geschichten, entwerfe die Spielregeln und wähle die Bilder aus. Ich entscheide, was die Spieler zu sehen bekommen.","Ik run de studio in mijn eentje. Ik schrijf de scenario’s, bedenk de spelregels en kies de beelden. Ik beslis wat de spelers te zien krijgen.")))}
+        ${credit(window.L26("Astra · AI","Astra · KI","Astra · AI"),t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.',window.L26("With Astra I turn ideas into code, design visuals and shape the sound of each world.","Mit Astra setze ich Ideen in Code um, gestalte Bilder und entwickle den Klang jeder Welt.","Met Astra zet ik ideeën om in code, ontwerp ik beelden en geef ik elke wereld een eigen geluid.")))}
+        ${credit(window.L26("Neon · AI","Neon · KI","Neon · AI"),t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?',window.L26("I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?","Mit Neon probiere ich andere Fassungen einer Szene aus. Was ändert sich an der Geschichte, wenn die Hauptfigur nicht ans Telefon geht?","Met Neon verken ik andere versies van een scène. Wat verandert er aan het verhaal als de hoofdpersoon de telefoon niet opneemt?")))}<div class="apt-story">${commandButton('scene',t('Sprawdź oba warianty →',window.L26("Explore both versions →","Beide Varianten entdecken →","Ontdek beide versies →")))}</div></div>`;
       case 'future':
-        return story('cover3',t('2091. W skrzynce czeka nagranie z jutrzejszą datą. Rozpoznajesz swój głos. „Jeśli ktoś po drugiej stronie pamięta ten dzień inaczej, poproś o drugie zdjęcie”.','2091. There’s a recording in your inbox dated tomorrow. You recognise your voice. “If someone on the other side remembers this day differently, ask for the second photograph.”'),links('afterlife','AFTERLIFE'));
+        return story('cover3',t('2091. W skrzynce czeka nagranie z jutrzejszą datą. Rozpoznajesz swój głos. „Jeśli ktoś po drugiej stronie pamięta ten dzień inaczej, poproś o drugie zdjęcie”.',window.L26("2091. There’s a recording in your inbox dated tomorrow. You recognise your voice. “If someone on the other side remembers this day differently, ask for the second photograph.”","2091. In deinem Posteingang wartet eine Aufnahme mit dem Datum von morgen. Du erkennst deine Stimme. „Wenn sich jemand auf der anderen Seite anders an diesen Tag erinnert, frag nach dem zweiten Foto.“","2091. In je inbox staat een opname met de datum van morgen. Je herkent je eigen stem. ‘Als iemand aan de andere kant zich deze dag anders herinnert, vraag dan om de tweede foto.’")),links('afterlife','AFTERLIFE'));
       case 'projects':
         return `<div class="apt-files">${window.CTS.projects.filter(p=>p.visible&&/^[a-z0-9-]+$/.test(p.id)).map(p=>commandButton(p.id==='joi'?'joy':p.id,html(p.name)+' '+ne)).join('')}</div>`;
       case 'help': {
-        const labels = {...titles,rainpunk:'Rainpunk 2091',city:t('Widok z okna','Window view'),exit:t('Zamknij','Close')};
-        return `<div class="apt-help">${commands.map(k=>commandButton(k,`<b>${k}</b> ${labels[k]}`)).join('')}</div>`;
+        const labels = {...titles,rainpunk:'Rainpunk 2091',city:t('Widok z okna',window.L26("Window view","Blick aus dem Fenster","Uitzicht uit het raam")),exit:t('Zamknij',window.L26("Close","Schließen","Sluiten"))};
+        return `<div class="apt-help">${commands.map(k=>commandButton(k,`<b>${k}</b> ${labels[k]}`)).join('')}${C26.help()}</div>`;
       }
     }
   }
@@ -144,7 +145,7 @@
     const panel = terminal.querySelector('.apt-panel');
     const stopEffects = effects(root);
     const clock = root.querySelector('.apt-clock time');
-    const format = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    const format = new Intl.DateTimeFormat(en ? window.L26('en-GB','de-DE','nl-NL') : 'pl-PL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
     let clockTask;
     function tick(){
       clearTimeout(clockTask);
@@ -160,6 +161,7 @@
     function dismissCity(){endCity?.();endCity=null}
     city.addEventListener('close',dismissCity);
     function run(command) {
+      if(C26.command(command,terminal))return;
       if(command==='ai')command='whoami';
       if(command==='status')command='projects';
       if(command==='exit') {if(city.open)city.close();else terminal.close();return}
@@ -176,10 +178,10 @@
         const progress=Number.isFinite(project.progress)?' · '+project.progress+'%':'';
         const label=html(project.status[+en])+progress;
         status.innerHTML=`<p>${title}</p><span>${label}</span>`;
-        panel.innerHTML=`<article class="apt-story"><img src="${html(project.image)}" alt="">
+        panel.innerHTML=`<article class="apt-story"><img src="${html(project.image||project.banner)}" alt="">
           <p>${html((project.hook||project.description)[+en])}</p>
           <div>${commandButton('projects',titles.projects)}
-          <a href="#${href}">${t('Zobacz projekt','Explore project')} ${ne}</a></div></article>`;
+          <a href="#${href}">${t('Zobacz projekt',window.L26("Explore project","Zum Projekt","Bekijk het project"))} ${ne}</a></div></article>`;
         panel.scrollTop=terminal.scrollTop=0;
         if(document.activeElement===document.body)terminal.querySelector('[autofocus]').focus({preventScroll:true});
         terminal.querySelectorAll('footer button').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -187,7 +189,7 @@
       }
       if(!terminal.open)terminal.showModal();
       const known=Object.hasOwn(titles,command);
-      const label=known?titles[command]:t('Nieznane polecenie. Wybierz z listy.','Unknown command. Choose one from the list.');
+      const label=known?titles[command]:t('Nieznane polecenie. Wybierz z listy.',window.L26("Unknown command. Choose one from the list.","Unbekannter Befehl. Wähle einen aus der Liste.","Onbekende opdracht. Kies er een uit de lijst."));
       const key=known?command:'help';
       dismissRing();
       status.innerHTML=`<p>${key.toUpperCase()}</p><span>${label}</span>`;

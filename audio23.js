@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 /* One set of sound controls for the header, Observatory and preferences. */
 window.CTSPlayer=(()=>{
   'use strict';
@@ -69,7 +70,7 @@ window.CTSPlayer=(()=>{
        document.body.classList.contains('cinema')||!panel.hidden||document.hidden)return;
     const label=get('.quickSound .aud-label');
     if(label?.offsetWidth)return;
-    hint.textContent=state.t('Włącz muzykę','Play music');
+    hint.textContent=state.t('Włącz muzykę',window.L26("Play music","Musik starten","Muziek aan"));
     hint.hidden=false;place();
     clearTimeout(blink);
     blink=setTimeout(hideHint,4100);
@@ -78,11 +79,11 @@ window.CTSPlayer=(()=>{
     hideHint();
     if(!panel.hidden){close();return}
     const {t,icon}=state;
-    panel.setAttribute('aria-label',t('Odtwarzacz','Player'));
+    panel.setAttribute('aria-label',t('Odtwarzacz',window.L26("Player","Player","Speler")));
     panel.innerHTML=`<div class="aud-meta"><img alt=""><div><small></small><strong></strong></div>
-      <button type="button" class="aud-close" aria-label="${t('Zamknij','Close')}">${icon('close')}</button></div>
+      <button type="button" class="aud-close" aria-label="${t('Zamknij',window.L26("Close","Schließen","Sluiten"))}">${icon('close')}</button></div>
       <div class="rangeRow"><button data-action="sound"></button>
-      <input id="aud-level" data-level type="range" min="0" max="100" step="1" aria-label="${t('Głośność','Volume')}"><output for="aud-level"></output></div>
+      <input id="aud-level" data-level type="range" min="0" max="100" step="1" aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}"><output for="aud-level"></output></div>
       <span class="aud-info" role="status"></span>`;
     panel.querySelector('.aud-close').onclick=()=>close(true);
     panel.hidden=false;
@@ -96,8 +97,8 @@ window.CTSPlayer=(()=>{
     state=next;
     const {playing,blocked,volume,icon,t,title,world,key,error,muted}=state;
     if(playing||muted)hideHint();
-    const label=blocked?t('Wznów muzykę','Resume music'):playing?t('Wycisz muzykę','Mute music'):t('Włącz muzykę','Play music');
-    const info=error?t('Błąd odtwarzania','Playback error'):blocked?label:playing?title:t('Muzyka wyłączona','Music off');
+    const label=blocked?t('Wznów muzykę',window.L26("Resume music","Musik fortsetzen","Muziek hervatten")):playing?t('Wycisz muzykę',window.L26("Mute music","Musik stummschalten","Muziek dempen")):t('Włącz muzykę',window.L26("Play music","Musik starten","Muziek aan"));
+    const info=error?t('Błąd odtwarzania',window.L26("Playback error","Wiedergabefehler","Afspeelfout")):blocked?label:playing?title:t('Muzyka wyłączona',window.L26("Music off","Musik aus","Muziek uit"));
     if(!panel.hidden){
       panel.querySelector('strong').textContent=title;
       panel.querySelector('small').textContent=world;
@@ -112,15 +113,15 @@ window.CTSPlayer=(()=>{
       if(b.classList.contains('quickSound')){
         b.hidden=false;
         if(!b.querySelector('canvas'))b.innerHTML=eq+'<span class="aud-label"></span>';
-        b.querySelector('span').textContent=playing?t('Muzyka','Music'):label;
-        if(playing)text=t('Sterowanie muzyką','Music controls')+' · '+title;
+        b.querySelector('span').textContent=playing?t('Muzyka',window.L26("Music","Musik","Muziek")):label;
+        if(playing)text=t('Sterowanie muzyką',window.L26("Music controls","Musiksteuerung","Muziekbediening"))+' · '+title;
         b.setAttribute('aria-controls',panel.id);
         b.setAttribute('aria-expanded',!panel.hidden);
         b.setAttribute('aria-haspopup','dialog');
       }else if(b.hasAttribute('data-speaker')||panel.contains(b)){
         b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z${playing?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6'}"/></svg>`;
       }else{
-        b.innerHTML=icon(playing?'audio':'muted')+(b.classList.contains('musicSwitch')?' '+t('Muzyka','Music'):'');
+        b.innerHTML=icon(playing?'audio':'muted')+(b.classList.contains('musicSwitch')?' '+t('Muzyka',window.L26("Music","Musik","Muziek")):'');
       }
       b.title=text;b.setAttribute('aria-label',text);
       b.setAttribute('aria-pressed',String(playing));

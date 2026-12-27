@@ -1,0 +1,50 @@
+/* Sound Experience · controls sit between the original mixer and the world selector. */
+#cts-listen .listen26{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);
+  width:min(100%,29rem);margin-top:clamp(18px,3.8vh,44px);
+  font-size:clamp(13px,1vw,17px);line-height:1.35;letter-spacing:0
+}
+#cts-listen .listen26>div{min-width:0}
+#cts-listen .listen26 label,#cts-listen .listen26-head{
+  display:flex;align-items:center;gap:7px;min-height:20px
+}
+#cts-listen .listen26 label{color:#f3f2fb;cursor:pointer}
+#cts-listen .listen26-head{justify-content:space-between}
+#cts-listen .listen26 svg,#cts-listen .listen26-left{color:var(--listen-tone);flex:none}
+#cts-listen .listen26-left{font-weight:700;font-variant-numeric:tabular-nums}
+#cts-listen .listen26-field{display:block;position:relative;margin-top:7px}
+#cts-listen .listen26-field svg{
+  position:absolute;top:50%;right:13px;transform:translateY(-50%);pointer-events:none
+}
+#cts-listen .listen26 select{
+  appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:44px;
+  padding:9px 36px 9px 14px;cursor:pointer;border:1px solid #fff5;border-radius:12px;
+  background:#080b138f;color:#fff;font:inherit;font-size:max(15px,1em);
+  transition:background .2s,border-color .2s
+}
+#cts-listen .listen26 select:focus-visible{outline:2px solid var(--listen-tone);outline-offset:3px}
+#cts-listen .listen26 select:hover{border-color:var(--listen-tone);background:#10141cd9}
+#cts-listen .listen26 option{background:#12141d;color:white}
+@media(max-width:740px){
+  #cts-listen .listen-info{padding-block:clamp(28px,6vh,60px) 25px}
+  #cts-listen .listen26{margin-top:18px}
+  #cts-listen .listen26 select{font-size:16px;padding-inline:10px 24px}
+  #cts-listen .listen26-field svg{right:7px}
+}
+@media(max-width:390px){
+  #cts-listen .listen26{font-size:12px}
+  #cts-listen .listen26 label svg{display:none}
+}
+@media(max-width:360px){
+  #cts-listen .listen26 select{padding-inline:7px 21px;font-size:14px}
+}
+@media(max-height:520px){
+  #cts-listen .listen-info{padding-block:8px 12px}
+  #cts-listen .listen26{margin-top:10px}
+  #cts-listen .listen26-field{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#cts-listen .listen26 select{transition:none}}
+@media(forced-colors:active){
+  #cts-listen .listen26 select{appearance:auto}
+  #cts-listen .listen26-field svg{display:none}
+}

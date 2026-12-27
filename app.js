@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 (() => {
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -28,7 +29,7 @@ function clearWorldLink(){
   history.replaceState(history.state,'',url);
 }
 let autoWorld=!sharedWorld&&saved==='auto', lastHourWorld=localWorld();
-let theme=sharedWorld||(autoWorld?lastHourWorld:Object.hasOwn(worlds,saved)?saved:cfg.theme), en=pref('lang')==='en',
+let theme=sharedWorld||(autoWorld?lastHourWorld:Object.hasOwn(worlds,saved)?saved:cfg.theme), en=html.lang!=='pl',
     quiet=motion.matches||pref('motion')==='off'||!!navigator.connection?.saveData,
     sound=pref("music")==="on", cinema=false, route, cleanup, rings=0, ringTimer, introTimer, switching=false;
 const qualities=['auto','eco','balanced','cinematic'], lighting=['classic','auto','dawn','day','dusk','night'];
@@ -38,7 +39,7 @@ let quality=qualities.includes(pref('quality'))?pref('quality'):cfg.quality,
     refreshScene, endObservatory, backTo, transit, audioError=false;
 ambience.volume(volume/100);
 function resolvedQuality(){
-  if(quality!=='auto')return quality;
+  if(quality!=='auto')return quality;if(C26.eco)return 'eco';
   if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)return 'eco';
   return navigator.deviceMemory>=8&&navigator.hardwareConcurrency>=8&&innerWidth>1000?'cinematic':'balanced';
 }
@@ -81,22 +82,23 @@ let stopFinale;
 function chrome(){
   stopFinale?.();
   head.classList.remove('expanded');
-  html.lang=t('pl','en');
+
   head.classList.toggle('floating',(!route||route==='home')&&scrollY<75);
   head.innerHTML=`<a href="#home" class="brand" aria-label="${esc(cfg.brand)}">${logo()}</a>
-  <nav id="nav" aria-label="${t('Główne','Main')}">${link('projects',t('Projekty','Projects'))}${link('studio','Studio')}${link('journal',t('Dziennik','Journal'))}${link('media','Media')}${link('contact',t('Kontakt','Contact'))}</nav>
+  <nav id="nav" aria-label="${t('Główne',window.L26("Main","Hauptmenü","Hoofdmenu"))}">${link('projects',t('Projekty',window.L26("Projects","Projekte","Projecten")))}${link('studio','Studio')}${link('journal',t('Dziennik',window.L26("Journal","Tagebuch","Dagboek")))}${link('media',window.L26("Media","Medien","Media"))}${link('contact',t('Kontakt',window.L26("Contact","Kontakt","Contact")))}</nav>
   <button data-action="sound" class="quickSound" hidden></button>
-  <button id="pickTheme" data-action="settings" aria-haspopup="dialog" aria-controls="settings" title="${t('Motywy i ustawienia','Themes and settings')}" aria-label="${t('Motywy i ustawienia','Themes and settings')}"><i></i><span>${worlds[theme].name}</span>${icon('chevron')}</button>
-  <div class="langs"><button data-lang="pl" aria-pressed="${!en}">PL</button><span>/</span><button data-lang="en" aria-pressed="${en}">EN</button></div>
-  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-action="menu">${icon('menu')}</button>`;
-  foot.innerHTML=`<div class="footTop"><div><p class="kicker">${t('Kontakt','Contact')} &nbsp; / &nbsp; ${esc(cfg.author)}</p>
-  <h2>${tr(cfg.motto)}</h2></div><div class="links"><button type="button" class="send-icon" data-action="share" aria-label="${t('Udostępnij','Share')}" title="${t('Udostępnij','Share')}">${icon('share')}<span>${t('Udostępnij','Share')}</span></button>${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
+  <button id="pickTheme" data-action="settings" aria-haspopup="dialog" aria-controls="settings" title="${t('Motywy i ustawienia',window.L26("Themes and settings","Welten und Einstellungen","Werelden en instellingen"))}" aria-label="${t('Motywy i ustawienia',window.L26("Themes and settings","Welten und Einstellungen","Werelden en instellingen"))}"><i></i><span>${worlds[theme].name}</span>${icon('chevron')}</button>
+  ${Locale26.header()}
+  <button id="menu" aria-label="${window.L26('Menu','Menü','Menu')}" aria-expanded="false" aria-controls="nav" data-action="menu">${icon('menu')}</button>`;
+  foot.innerHTML=`<div class="footTop"><div><p class="kicker">${t('Kontakt',window.L26("Contact","Kontakt","Contact"))} &nbsp; / &nbsp; ${esc(cfg.author)}</p>
+  <h2>${tr(cfg.motto)}</h2></div><div class="links"><button type="button" class="send-icon" data-action="share" aria-label="${t('Udostępnij',window.L26("Share","Teilen","Delen"))}" title="${t('Udostępnij',window.L26("Share","Teilen","Delen"))}">${icon('share')}<span>${t('Udostępnij',window.L26("Share","Teilen","Delen"))}</span></button>${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
   ${finaleHTML(en)}
-  <p class="studio-signature" lang="en">One human. Multiple intelligences. Infinite worlds.</p>
+  <p class="studio-signature" lang="${window.L26("en","de","nl")}">${window.L26("One human. Multiple intelligences. Infinite worlds.","Ein Mensch. Viele Intelligenzen. Unendliche Welten.","Eén mens. Vele intelligenties. Oneindig veel werelden.")}</p>
   ${CTSHub.footer(en)}
-  <div class="footBottom"><button class="brand" data-action="intro" aria-label="${t('Powtórz intro','Replay intro')} · ${esc(cfg.short)}" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
-  <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
-  <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
+  <div class="footBottom"><button class="brand" data-action="intro" aria-label="${t('Powtórz intro',window.L26("Replay intro","Intro wiederholen","Intro opnieuw afspelen"))} · ${esc(cfg.short)}" title="${t('Powtórz intro',window.L26("Replay intro","Intro wiederholen","Intro opnieuw afspelen"))}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
+  <button data-action="settings">${t('Wygląd i tapety',window.L26("Themes & wallpapers","Welten und Hintergründe","Werelden en achtergronden"))}</button>
+  <button data-action="motion"></button>${btn('top',t('Na górę',window.L26("Back to top","Nach oben","Naar boven")),'back')}</div>`;
+  foot.querySelector('.hq-foot').insertAdjacentHTML('beforeend','<button class="my26-open" data-go26="home">My CTS ↗</button>');
   Signature.footer(en);
   stopFinale=startFinale(en);
   const nav=$('#nav');
@@ -124,14 +126,14 @@ function apply(){
 function home(){
   return `<section id="home">
   <div class="vista"><img class="sceneArt" src="${panorama(theme)}" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas>
-  <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS','CTS ring')}"></button></div>
+  <button class="portal" data-action="portal" aria-label="${t('Pierścień CTS',window.L26("CTS ring","CTS-Ring","CTS-ring"))}"></button></div>
   <div class="heroCopy"><h1${cfg.brand==='Creative Technology Studio'?' class="silver-title"':''}>${esc(cfg.brand).split(' ').join('<br>')}<span>.</span></h1>
-  <a class="explore" href="#studio">${t('Poznaj studio','About the studio')} ${icon('down')}</a></div>
+  <a class="explore" href="#studio">${t('Poznaj studio',window.L26("About the studio","Über das Studio","Over de studio"))} ${icon('down')}</a></div>
   ${worldDock()}
-  <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić','Cinema mode · tap to return'),'film')}${btn('cinema',t('CTS Observatory','CTS Observatory'),'eye')}</div>
+  <div class="sceneTools">${btn('screen',t('Tryb kinowy · stuknij ekran, aby wrócić',window.L26("Cinema mode · tap to return","Kinomodus · Zum Zurückkehren tippen","Bioscoopmodus · Tik om terug te gaan")),'film')}${btn('cinema',t(window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium"),window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium")),'eye')}</div>
   </section>
-  <nav class="chapterRail" aria-label="${t('Sekcje strony','Page chapters')}">
-    ${[['home',t('Światy','Worlds')],['projects',t('Projekty','Projects')],...(game?[['production','Rainpunk']]:[]),['studio','Agent K'],['journal',t('Dziennik','Journal')],['contact',t('Kontakt','Contact')]].map(([id,label])=>`<a href="#${id}" aria-label="${label}"><span>${label}</span></a>`).join('')}
+  <nav class="chapterRail" aria-label="${t('Sekcje strony',window.L26("Page chapters","Seitenabschnitte","Onderdelen van de pagina"))}">
+    ${[['home',t('Światy',window.L26("Worlds","Welten","Werelden"))],['projects',t('Projekty',window.L26("Projects","Projekte","Projecten"))],...(game?[['production','Rainpunk']]:[]),['studio','Agent K'],['journal',t('Dziennik',window.L26("Journal","Tagebuch","Dagboek"))],['contact',t('Kontakt',window.L26("Contact","Kontakt","Contact"))]].map(([id,label])=>`<a href="#${id}" aria-label="${label}"><span>${label}</span></a>`).join('')}
   </nav>
   <section id="projects">
   ${collectionHTML(en)}
@@ -140,9 +142,9 @@ function home(){
   ${game?rainProgressHTML(en):''}
   </section>
   ${apartmentHTML(en)}
-  <section id="journal"><div class="kicker logLabel">03 &nbsp; / &nbsp; ${t("Zapiski ze studia","Studio notes")}</div><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><button class="pulse" data-pulse aria-haspopup="dialog"><i></i>Studio Pulse</button></div>
-  <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz','Explore')} ${icon('up')}</a></details>`).join('')}<a class="explore hq-log" href="#timeline">${t('Historia studia','Studio timeline')} ${icon('up')}</a></div>
-  <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji','In development'):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
+  <section id="journal"><div class="kicker logLabel">03 &nbsp; / &nbsp; ${t("Zapiski ze studia",window.L26("Studio notes","Notizen aus dem Studio","Notities uit de studio"))}</div><div class="sectionHead"><h2>${t('Dziennik',window.L26("Journal","Tagebuch","Dagboek"))}<span>.</span></h2><button class="pulse" data-pulse aria-haspopup="dialog"><i></i>Studio Pulse</button></div>
+  <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz',window.L26("Explore","Entdecken","Ontdek meer"))} ${icon('up')}</a></details>`).join('')}<a class="explore hq-log" href="#timeline">${t('Historia studia',window.L26("Studio timeline","Studiogeschichte","Studiogeschiedenis"))} ${icon('up')}</a></div>
+  <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji',window.L26("In development","In Entwicklung","In ontwikkeling")):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
 }
 function startHome(){
   const vista=$('.vista'), art=$('.sceneArt'), hit=$('.vista .portal');
@@ -201,7 +203,7 @@ function updateWallpaper(){
   const current=$('[data-skin=genesis] img');
   current.src=link.href;
   $('#nowLight').textContent=lightName();
-  $('.localTime time').textContent=new Date().toLocaleTimeString(en?'en-GB':'pl',{hour:'2-digit',minute:'2-digit'});
+  $('.localTime time').textContent=new Date().toLocaleTimeString(html.lang,{hour:'2-digit',minute:'2-digit'});
   for(const button of $$('.skins [data-skin]')){
     const active=button.dataset.skin===theme;
     button.setAttribute('aria-pressed',String(active));
@@ -213,18 +215,18 @@ function updateWallpaper(){
 function showSettings(){
   stopTour();
   settings.setAttribute('aria-labelledby','themeHeading');
-  settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat','Choose a world')}</h2>${btn('close',t('Zamknij','Close'),'close')}</div>
-  <button type="button" class="localTime" data-action="automatic" aria-pressed="${autoWorld}">${icon('clock')} <span>${t('Świat według godziny','Match local time')}</span><time></time><i></i></button>
-  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}${id==='eclipse'?'<small class="seal" lang="en">Studio Signature</small>':''}</strong>${id===theme?icon('check'):''}</button>
-  <a download="CTS-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}" aria-label="${t('Pobierz tapetę','Download wallpaper')} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
+  settings.innerHTML=`<div class="dialogHead"><h2 id="themeHeading">${t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))}</h2>${btn('close',t('Zamknij',window.L26("Close","Schließen","Sluiten")),'close')}</div>
+  <button type="button" class="localTime" data-action="automatic" aria-pressed="${autoWorld}">${icon('clock')} <span>${t('Świat według godziny',window.L26("Match local time","Welt nach Ortszeit","Wereld op basis van lokale tijd"))}</span><time></time><i></i></button>
+  <div class="skins">${Object.entries(worlds).map(([id,w])=>`<div><button data-skin="${id}" aria-pressed="${id===theme}"><img src="${esc(w.image||id+'.webp')}" alt=""><strong>${w.name}${id==='eclipse'?'<small class="seal" lang="'+window.L26('en','de','nl')+'">'+window.L26('Studio Signature','Handschrift des Studios','Handtekening van de studio')+'</small>':''}</strong>${id===theme?icon('check'):''}</button>
+  <a download="CTS-${id}.webp" href="${esc(w.image||id+'.webp')}" title="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}" aria-label="${t('Pobierz tapetę',window.L26("Download wallpaper","Hintergrundbild herunterladen","Achtergrond downloaden"))} · ${w.name}">${icon('download')}</a></div>`).join('')}</div>
   <div class="prefRows">
-  <label for="lightSelect">Genesis · ${t('Światło','Light')}<small id="nowLight"></small></label>
-  <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i])}</option>`).join('')}</select>
-  <label for="qualitySelect">${t('Jakość','Quality')}</label>
-  <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto','Eco','Balanced','Cinematic'][i]}</option>`).join('')}</select>
-  <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu','System setting'):''}</span>
-  <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność','Volume')}"><output for="volume">${volume}%</output></div>
-  </div><button class="send-scene" data-action="share-world">${icon('share')}${t('Udostępnij świat','Share world')} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety','Wallpapers')} ${icon('download')}</span></div>`;
+  <label for="lightSelect">Genesis · ${t('Światło',window.L26("Light","Licht","Licht"))}<small id="nowLight"></small></label>
+  <select id="lightSelect">${lighting.map((v,i)=>`<option value="${v}" ${daylight===v?'selected':''}>${t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],[window.L26("Classic","Klassisch","Klassiek"),window.L26("Local time","Ortszeit","Lokale tijd"),window.L26("Dawn","Morgengrauen","Dageraad"),window.L26("Day","Tag","Dag"),window.L26("Sunset","Sonnenuntergang","Zonsondergang"),window.L26("Night","Nacht","Nacht")][i])}</option>`).join('')}</select>
+  <label for="qualitySelect">${t('Jakość',window.L26("Quality","Qualität","Kwaliteit"))}</label>
+  <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto',window.L26("Eco","Öko","Eco"),window.L26("Balanced","Ausgewogen","Evenwichtig"),window.L26("Cinematic","Kino","Filmisch")][i]}</option>`).join('')}</select>
+  <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu',window.L26("System setting","Systemeinstellung","Systeeminstelling")):''}</span>
+  <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}"><output for="volume">${volume}%</output></div>
+  </div><button class="send-scene" data-go26="home">My CTS <span aria-hidden="true">→</span></button><button class="send-scene"  data-action="share-world">${icon('share')}${t('Udostępnij świat',window.L26("Share world","Welt teilen","Wereld delen"))} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety',window.L26("Wallpapers","Hintergründe","Achtergronden"))} ${icon('download')}</span></div>`;
   updateWallpaper();motionUI();soundUI();settings.showModal();
 }
 document.addEventListener('input',e=>{
@@ -243,7 +245,7 @@ settings.addEventListener('change',e=>{
 });
 function motionUI(){
   $$('[data-action=motion]').forEach(b=>{
-    b.textContent=t('Animacje','Motion')+' · '+(quiet?t('wył.','off'):t('wł.','on'));
+    b.textContent=t('Animacje',window.L26("Motion","Animationen","Animaties"))+' · '+(quiet?t('wył.',window.L26("off","aus","uit")):t('wł.',window.L26("on","an","aan")));
     b.setAttribute('aria-pressed',String(!quiet));b.disabled=motion.matches;
   });
 }
@@ -253,12 +255,13 @@ function soundUI(){
     key:gameAudio?'rain':theme,world:gameAudio?'Rainpunk 2091':worlds[theme].name,
     title:gameAudio?'Warsaw After Dark':worlds[theme].track||worlds[theme].name,error:audioError});
 }
+let showTrack=null;
 function audio(){
   pref('music',sound?'on':'off');
   audioError=false;
-  ambience.focus(route==='home'||route==='rainpunk'?1:.38);
+  ambience.focus(showTrack||route==='home'||route==='rainpunk'?1:.38);
   if(!sound)ambience.stop();
-  else ambience.play(route==='rainpunk'?'rain':theme).catch(()=>{sound=false;audioError=true;soundUI()});
+  else ambience.play(showTrack||(route==='rainpunk'?'rain':theme)).catch(()=>{sound=false;audioError=true;soundUI()});
   soundUI();
 }
 function musicChoice(on){
@@ -269,7 +272,7 @@ function musicChoice(on){
   audio();
 }
 window.addEventListener('cts-audio',soundUI);
-function cinematic(value,plain=false){
+function cinematic(value,plain=false,transfer=false){
   if(route!=='home')return;
   stopTour();
   const pure=value?plain:body.classList.contains('screen-only');
@@ -280,13 +283,13 @@ function cinematic(value,plain=false){
   [head,foot,$('#projects'),$('#studio'),$('#journal'),$('.heroCopy')].forEach(el=>el.inert=value);
   const b=$('[data-action=cinema]');
   b.innerHTML=icon(value?'close':'eye');
-  b.title=value?t('Zakończ pokaz','Exit cinema'):'CTS Observatory';
+  b.title=value?t('Zakończ pokaz',window.L26("Exit cinema","Kinomodus verlassen","Bioscoopmodus afsluiten")):window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium");
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',value);
   if(value){
     window.scrollTo(0,0);
     CTSPlayer.close();
-    endObservatory=window.observatory({en,theme,worlds,pure,change:changeWorld,exit:()=>cinematic(false)});
-  }else{endObservatory?.();endObservatory=null}
+    endObservatory=window.observatory({en,theme,worlds,pure,change:changeWorld,exit:()=>cinematic(false)});C26.cinema(pure);
+  }else{endObservatory?.(transfer);endObservatory=null}
   track();soundUI();
   if(pure&&!value)$('[data-action=screen]').focus({preventScroll:true});
   if(!pure)b.focus({preventScroll:true});
@@ -296,7 +299,7 @@ function portal(point){
   if(!quiet)point?.animate([{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 38px 7px var(--accent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:540});
   if(++rings<3){ringTimer=setTimeout(()=>rings=0,2000);return}
   rings=0;
-  vault.innerHTML=`${btn('close',t('Zamknij','Close'),'close')}<div><p class="kicker">CTS / ${t('Archiwum wewnętrzne','Internal archive')}</p><h2>Project 00</h2><p>${t('Dostęp przyznany','Access granted')}</p><p>${t('Coś już się obudziło.','Something is already awake.')}</p></div>`;
+  vault.innerHTML=`${btn('close',t('Zamknij',window.L26("Close","Schließen","Sluiten")),'close')}<div><p class="kicker">CTS / ${t('Archiwum wewnętrzne',window.L26("Internal archive","Internes Archiv","Intern archief"))}</p><h2>${window.L26("Project 00","Projekt 00","Project 00")}</h2><p>${t('Dostęp przyznany',window.L26("Access granted","Zugriff gewährt","Toegang verleend"))}</p><p>${t('Coś już się obudziło.',window.L26("Something is already awake.","Etwas ist schon wach.","Er is al iets wakker."))}</p></div>`;
   vault.showModal();
 }
 const legacy=['story','world','cast','shots','rp-log'];
@@ -324,13 +327,13 @@ function navigate(force=false,keep=false){
       anchor.insertAdjacentHTML('afterend',projectRoadmap(p,en));
     }
     if(p===game&&game){
-      const label=t('Muzyka i deszcz','Music and rain');
+      const label=t('Muzyka i deszcz',window.L26("Music and rain","Musik und Regen","Muziek en regen"));
       $('.rp-hero').insertAdjacentHTML('beforeend','<div class="sceneTools" style="top:22px;bottom:auto">'+btn('sound',label,'muted')+'</div>');
     }
     $$('.notes details').forEach((el,i)=>el.open=!!opened[i]);
     cleanup=hub?CTSHub.start(id,en):p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
     document.title=(hub?CTSHub.title(id,en)+' • ':p?p.name+' • ':'')+cfg.brand;
-    if(changed)Signature.visit(route,theme);
+    C26.route(route,theme);if(changed)Signature.visit(route,theme);
     if(changed&&sound)audio();
     soundUI();
     if(changed&&!quiet)main.animate([{opacity:.32},{opacity:1}],{duration:390});
@@ -353,10 +356,10 @@ function navigate(force=false,keep=false){
 let touring=false, tourTimer, tourVersion=0, tourIndex=0, remaining=0, deadline=0, requested=null;
 function lightName(){
   const i=lighting.indexOf(lightFor('genesis'));
-  return t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],['Classic','Local time','Dawn','Day','Sunset','Night'][i]);
+  return t(['Klasyczne','Pora dnia','Świt','Dzień','Zachód','Noc'][i],[window.L26("Classic","Klassisch","Klassiek"),window.L26("Local time","Ortszeit","Lokale tijd"),window.L26("Dawn","Morgengrauen","Dageraad"),window.L26("Day","Tag","Dag"),window.L26("Sunset","Sonnenuntergang","Zonsondergang"),window.L26("Night","Nacht","Nacht")][i]);
 }
 function worldDock(){
-  return `<div class="worldDock" role="group" aria-label="${t('Odkryj światy','Explore worlds')}">
+  return `<div class="worldDock" role="group" aria-label="${t('Odkryj światy',window.L26("Explore worlds","Welten entdecken","Verken de werelden"))}">
   ${ids.map(id=>`<button type="button" class="worldKey" aria-pressed="${theme===id}" data-world="${id}" aria-label="${worlds[id].name}" title="${worlds[id].name}"><img alt="" src="${esc(worlds[id].thumb||'thumb-'+id+'.webp')}" width="46" height="46"></button>`).join('')}
   <span class="worldName" aria-live="polite"></span>
   <button type="button" data-action="tour" class="tour"></button></div>`;
@@ -365,11 +368,11 @@ function updateDock(){
   const dock=$('.worldDock');if(!dock)return;
   for(const btn of dock.querySelectorAll('[data-world]'))btn.setAttribute('aria-pressed',String(btn.dataset.world===theme));
   const toggle=dock.querySelector('.tour');
-  toggle.title=touring?t('Zatrzymaj pokaz światów','Stop the world tour'):t('Odtwórz pokaz światów','Play the world tour');
+  toggle.title=touring?t('Zatrzymaj pokaz światów',window.L26("Stop the world tour","Weltenreise beenden","Stop de wereldreis")):t('Odtwórz pokaz światów',window.L26("Play the world tour","Weltenreise starten","Start de wereldreis"));
   toggle.setAttribute('aria-label',toggle.title);
   toggle.setAttribute('aria-pressed',String(touring));
   toggle.innerHTML=touring?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
-  toggle.insertAdjacentHTML('beforeend',`<span class="full">${touring?t('Zatrzymaj','Stop tour'):t('Pokaz światów','World tour')}</span><span class="brief">${touring?'Stop':t('Pokaz','Tour')}</span>`);
+  toggle.insertAdjacentHTML('beforeend',`<span class="full">${touring?t('Zatrzymaj',window.L26("Stop tour","Reise beenden","Reis stoppen")):t('Pokaz światów',window.L26("World tour","Weltenreise","Wereldreis"))}</span><span class="brief">${touring?window.L26("Stop","Stopp","Stop"):t('Pokaz',window.L26("Tour","Tour","Tour"))}</span>`);
   dock.querySelector('.worldName').textContent=worlds[theme].name;
 }
 let progressAnim;
@@ -463,7 +466,7 @@ async function changeWorld(key,automatic=false){
       await passage.cover();
     }
     if(automatic&&tourVersion!==version)return;
-    theme=key;if(!automatic){pref('appearance:v2',key);Signature.world(key)}apply();
+    theme=key;C26.world(key);if(!automatic){pref('appearance:v2',key);Signature.world(key)}apply();
     refreshScene?.();
     if(sound)audio();
     if(animated&&stage.isConnected)await passage.reveal();
@@ -520,6 +523,9 @@ function track(){
     Signature.progress(ratio,!cinema&&scrollY>innerHeight*.95);
     const rail=$('.chapterRail');
     if(rail){
+      const arrow=$('.cs-next')?.getBoundingClientRect();
+      const near=arrow&&arrow.width&&Math.abs(arrow.top+arrow.height/2-innerHeight/2)<rail.offsetHeight/2+30;
+      rail.style.top=near?(arrow.top+arrow.height/2<innerHeight*0.5?'77%':'25%'):'';
       rail.inert=cinema||scrollY<90;
       rail.classList.toggle('visible',!rail.inert);
       for(const a of rail.children){
@@ -555,10 +561,10 @@ function opening(){
   intro.setAttribute('aria-label',cfg.brand);
   intro.innerHTML=`<div class="wordmark"><span class="brand">${logo()}</span><p>${esc(cfg.brand)}</p>
     ${ask?`<div class="aud-choice">
-      <small>${t('Najlepiej w słuchawkach','Best with headphones')}</small>
-      <button type="button" data-intro="on">${icon('audio')} ${t('Wejdź z muzyką','Enter with music')}</button>
-      <button type="button" data-intro="off">${t('Kontynuuj bez dźwięku','Continue without sound')}</button>
-      </div>`:''}</div><button type="button">${t('Pomiń','Skip')} ${icon('up')}</button>`;
+      <small>${t('Najlepiej w słuchawkach',window.L26("Best with headphones","Am besten mit Kopfhörern","Het mooist met een koptelefoon"))}</small>
+      <button type="button" data-intro="on">${icon('audio')} ${t('Wejdź z muzyką',window.L26("Enter with music","Mit Musik starten","Start met muziek"))}</button>
+      <button type="button" data-intro="off">${t('Kontynuuj bez dźwięku',window.L26("Continue without sound","Ohne Ton fortfahren","Ga verder zonder geluid"))}</button>
+      </div>`:''}</div><button type="button">${t('Pomiń',window.L26("Skip","Überspringen","Overslaan"))} ${icon('up')}</button>`;
   intro.showModal();if(sound)ambience.logo();
   introTimer=setTimeout(skip,ask?5700:quiet?900:3500);pref('intro233','1',true);
 }
@@ -674,6 +680,14 @@ document.addEventListener('keydown',e=>{
 motion.addEventListener('change',motionChange);
 history.scrollRestoration='manual';
 window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();$('#send').close();settings.close();vault.close();menu(false);navigate()});
+window.Deck26={
+ toggle:musicChoice, get active(){return sound},get theme(){return theme},get cinema(){return cinema},
+ get busy(){return switching||touring},get quality(){return quality},
+ step(k){return changeWorld(k,true)},track(k){showTrack=k;if(sound)audio()},
+ prepare(){const moving=cinema&&!!(document.fullscreenElement||document.webkitFullscreenElement);stopTour();if(cinema)cinematic(false,false,moving);menu(false);CTSPlayer.close();return moving},
+ autoEco(){if(quality==='auto'&&!cinema){C26.eco=true;apply()}}
+};
+window.addEventListener('cts-language',()=>{en=html.lang!=='pl';chrome();navigate(true,true);Transmissions.refresh()});
 apply();chrome();navigate();
 if(cfg.intro&&!quiet&&!pref('intro233',undefined,true)&&(!location.hash||location.hash==='#home'))opening();
 else if(!sound)CTSPlayer.suggest();

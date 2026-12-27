@@ -1,7 +1,8 @@
+/* CTS UI locales 2.6 */
 // The catalogue is the source of truth. Re-use the original links, images and canvases.
 (() => {
   'use strict';
-  let remembered = 0, hinted = false;
+  let remembered = Locale26.read('resume',true)?Number(Locale26.read('position',0))||0:0, hinted = false;
   function mount(root, en, restoreId) {
     const grid = root.matches?.('.covers') ? root : root.querySelector('.collection .covers');
     const cards = grid ? Array.from(grid.children) : [];
@@ -16,8 +17,8 @@
     const wrap = document.createElement('div');
     wrap.className = 'cs-carousel';
     wrap.setAttribute('role','group');
-    wrap.setAttribute('aria-roledescription',en?'carousel':'karuzela');
-    wrap.setAttribute('aria-label',en?'Studio projects':'Projekty studia');
+    wrap.setAttribute('aria-roledescription',en?window.L26("carousel","Karussell","Carrousel"):'karuzela');
+    wrap.setAttribute('aria-label',en?window.L26("Studio projects","Studioprojekte","Studioprojecten"):'Projekty studia');
     grid.before(wrap);
     const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     wrap.innerHTML = '<div class="cs-window"></div><div class="cs-controls">'+
@@ -45,7 +46,7 @@
       const old = document.activeElement;
       const focus = grid.contains(old) ? Array.from(grid.children).slice(0,4).indexOf(old) : -1;
       index=pos;
-      remembered=start(pos);
+      remembered=start(pos);if(Locale26.read('resume',true))Locale26.write('position',remembered);
       // DOM order follows the visible left-to-right sequence, including the wrap.
       current.forEach((card,i)=>{
         if(grid.children[i]!==card)grid.insertBefore(card,grid.children[i]);
@@ -82,14 +83,14 @@
       total=mobile?Math.ceil(count/4):count;
       let pos=mobile?Math.floor(cards.indexOf(previous)/4):cards.indexOf(previous);
       if(chosen&&!page(pos).includes(chosen))pos=mobile?Math.floor(cards.indexOf(chosen)/4):cards.indexOf(chosen);
-      prev.setAttribute('aria-label', mobile?(en?'Previous group':'Poprzednia grupa'):(en?'Previous project':'Poprzedni projekt'));
-      next.setAttribute('aria-label', mobile?(en?'Next group':'Następna grupa'):(en?'Next project':'Następny projekt'));
+      prev.setAttribute('aria-label', mobile?(en?window.L26("Previous group","Vorherige Gruppe","Vorige groep"):'Poprzednia grupa'):(en?window.L26("Previous project","Vorheriges Projekt","Vorig project"):'Poprzedni projekt'));
+      next.setAttribute('aria-label', mobile?(en?window.L26("Next group","Nächste Gruppe","Volgende groep"):'Następna grupa'):(en?window.L26("Next project","Nächstes Projekt","Volgend project"):'Następny projekt'));
       steps.replaceChildren();
       for(let i=0;i<total;i++){
         const el=document.createElement(mobile?'button':'i');
         if(mobile){
           el.type='button';
-          el.setAttribute('aria-label',(en?'Project group ':'Grupa projektów ')+(i+1));
+          el.setAttribute('aria-label',(en?window.L26("Project group ","Projektgruppe ","Projectgroep "):'Grupa projektów ')+(i+1));
           el.onclick=()=>{if(i!==index)move(Math.sign(i-index),i)};
         } else el.setAttribute('aria-hidden','true');
         steps.append(el);
@@ -158,6 +159,30 @@
         }
       };
     }
+    // Only the two gutters respond to a deliberate mouse hover.
+    let edge=0, edgeTimer, power=0;
+    function leave(){clearTimeout(edgeTimer);edge=0;wrap.removeAttribute('data-edge')}
+    function eligible(){return !mobile && !still() && !gesture && !document.hidden && !C26.quiet() && Locale26.read('edges',true)}
+    function roll(){
+      if(!edge||!eligible())return leave();
+      if(!motion){move(edge);motion?.updatePlaybackRate?.(1+power*.5)}
+      edgeTimer=setTimeout(roll,1280-power*555);
+    }
+    on(window,'pointermove',ev=>{
+      if(ev.target?.closest?.('.chapterRail')||ev.pointerType!=='mouse'||ev.buttons||mobile||innerWidth<981)return leave();
+      const x=ev.clientX, w=document.documentElement.clientWidth;
+      if(x>95&&x<w-95){if(edge)leave();return}
+      const r=wrap.getBoundingClientRect(), zone=Math.min(90,Math.max(28,r.left-2));
+      const d=Math.min(x,w-x);
+      if(d>zone||ev.clientY<r.top+r.height*.12||ev.clientY>r.top+r.height*.78||!eligible())return leave();
+      power=Math.max(0,1-d/zone);
+      const dir=x<w/2?-1:1;
+      if(edge===dir)return;
+      leave();edge=dir;wrap.dataset.edge=dir;edgeTimer=setTimeout(roll,480)
+    },{passive:true});
+    on(window,'blur',leave);on(window,'scroll',leave,{passive:true});on(window,'pointerdown',leave);on(document,'visibilitychange',leave);on(document.documentElement,'mouseleave',leave);on(ctrl.signal,'abort',leave);
+
+
     on(prev,'click',()=>move(-1));
     on(next,'click',()=>move(1));
     on(wrap,'keydown',e=>{

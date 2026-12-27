@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 'use strict';
 /* CTS Observatory. The scene and audio remain owned by the main site. */
 window.observatory = ({en, theme, worlds, pure, change, exit}) => {
@@ -33,7 +34,7 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   if(pure){
     const dismiss=document.createElement('button');
     dismiss.className='screen-return';
-    dismiss.setAttribute('aria-label',en?'Exit cinema':'Wyjdź z kina');
+    dismiss.setAttribute('aria-label',en?window.L26("Exit cinema","Kinomodus verlassen","Bioscoopmodus afsluiten"):'Wyjdź z kina');
     home.append(dismiss);
     on(dismiss,'click',exit);
     dismiss.focus({preventScroll:true});
@@ -50,9 +51,9 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
     } catch {}
   };
   const labels = {
-    left: t('Poprzedni świat','Previous world'), right: t('Następny świat','Next world'),
-    clock: t('Zegar','Clock'), timer: t('Automatyczna zmiana świata','Rotate worlds every'),
-    eco: t('Oszczędzanie energii','Power saving'), play:t('Pokaz światów','World tour')
+    left: t('Poprzedni świat',window.L26("Previous world","Vorherige Welt","Vorige wereld")), right: t('Następny świat',window.L26("Next world","Nächste Welt","Volgende wereld")),
+    clock: t('Zegar',window.L26("Clock","Uhr","Klok")), timer: t('Automatyczna zmiana świata',window.L26("Rotate worlds every","Welt wechseln alle","Wissel van wereld om de")),
+    eco: t('Oszczędzanie energii',window.L26("Power saving","Energiesparmodus","Energiebesparing")), play:t('Pokaz światów',window.L26("World tour","Weltenreise","Wereldreis"))
   };
   const art = {
     left:'M14 5l-7 7 7 7', right:'M10 5l7 7-7 7',
@@ -66,16 +67,16 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   const layer = document.createElement('div');
   layer.className = 'observatory';
   layer.innerHTML = `
-    <div class="obs-id obs-hide">CTS <i></i> Observatory</div>
+    <div class="obs-id obs-hide">CTS <i></i> ${window.L26("Observatory","Observatorium","Observatorium")}</div>
     <div class="obs-face" hidden><time></time><span></span></div>
-    <div class="obs-dock obs-hide" role="group" aria-label="CTS Observatory">
+    <div class="obs-dock obs-hide" role="group" aria-label="${window.L26("CTS Observatory","CTS-Observatorium","CTS-observatorium")}">
       <div class="obs-row obs-player">
         <img class="obs-cover" alt="">
         <div class="obs-titles"><span class="obs-name" aria-live="polite"></span><span class="obs-track"></span></div>
         <div class="obs-cues">${button('left')}${button('play')}${button('right')}</div>
         <canvas aria-hidden="true" width="300" height="66" class="aud-eq"></canvas>
         <div class="obs-audio"><button data-action="sound" data-speaker></button>
-          <input type="range" min="0" max="100" step="1" data-level aria-label="${t('Głośność','Volume')}">
+          <input type="range" min="0" max="100" step="1" data-level aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}">
         </div>
       </div>
       <div class="obs-row">
@@ -110,7 +111,7 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   refreshName();
   const listener = new MutationObserver(refreshName);
   listener.observe(body, {attributes:true, attributeFilter:['data-theme']});
-  const locale = en ? 'en-GB' : 'pl-PL';
+  const locale = en ? window.L26('en-GB','de-DE','nl-NL') : 'pl-PL';
   const hours = new Intl.DateTimeFormat(locale, {hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
   const day = new Intl.DateTimeFormat(locale, {weekday:'long', month:'long', day:'numeric'});
   function tick() {
@@ -133,7 +134,7 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
     clearTimeout(rotateID);
     if(reset||!remaining)remaining=+timer.value*60000;
     get('label span').textContent=timer.selectedOptions[0].textContent;
-    play.title=rotating?t('Zatrzymaj pokaz','Pause tour'):t('Wznów pokaz','Resume tour');
+    play.title=rotating?t('Zatrzymaj pokaz',window.L26("Pause tour","Reise pausieren","Reis pauzeren")):t('Wznów pokaz',window.L26("Resume tour","Reise fortsetzen","Reis hervatten"));
     play.setAttribute('aria-label',play.title);
     play.setAttribute('aria-pressed',String(rotating));
     play.innerHTML=icon(rotating?'pause':'play');
@@ -188,13 +189,13 @@ window.observatory = ({en, theme, worlds, pure, change, exit}) => {
   on(document,'visibilitychange',()=>{retain(); tick(); schedule(); wake()});
   tick(); applyEco(); schedule(); wake();
 
-  return () => {
+  return transfer => {
     disposed=true; controller.abort(); listener.disconnect();
     clearTimeout(idleID); clearTimeout(clockID); clearTimeout(rotateID);
     layer.remove();
     home.classList.remove('obs-idle');
     if (oldQuality === undefined) delete body.dataset.quality;
     else body.dataset.quality = oldQuality;
-    release();
+    if(!transfer)release();
   };
 };

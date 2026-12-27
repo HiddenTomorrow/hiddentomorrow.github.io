@@ -1,12 +1,13 @@
+/* CTS UI locales 2.6 */
 /* CTS Listening Room. Reuse the site's mixer, equaliser, consent and preferences. */
 (() => {
   'use strict';
   const player=window.CTSPlayer, cfg=window.CTS, body=document.body;
   if (!player || !cfg || window.CTSSound) return;
   const panel=document.getElementById('aud-panel');
-  const t=(pl,en)=>document.documentElement.lang==='en'?en:pl;
-  const label=()=>t('Odsłuch','Listening room');
-  const pauseLabel=()=>t('Wygaś ekran','Dim screen');
+  const t=(pl,en)=>document.documentElement.lang!=='pl'?en:pl;
+  const label=()=>t('Odsłuch',window.L26("Listening room","Hörraum","Luisterruimte"));
+  const pauseLabel=()=>t('Wygaś ekran',window.L26("Dim screen","Bildschirm abdunkeln","Scherm dimmen"));
   const game=()=>body.dataset.route==='rainpunk';
   const room=document.createElement('dialog');
   room.id='cts-listen';
@@ -68,8 +69,8 @@
       <div class="listen-main">
         <img class="listen-art" alt="">
         <div class="listen-top">
-          <span lang="en">CTS <i></i> Sound Experience</span>
-          <button type="button" class="listen-close" aria-label="${t('Zamknij odsłuch','Close listening room')}" autofocus>${glyph('M5 5l14 14M19 5 5 19')}</button>
+          <span lang="${window.L26("en","de","nl")}">CTS <i></i> ${window.L26("Sound Experience","Klangwelt","Klankwereld")}</span>
+          <button type="button" class="listen-close" aria-label="${t('Zamknij odsłuch',window.L26("Close listening room","Hörraum schließen","Luisterruimte sluiten"))}" autofocus>${glyph('M5 5l14 14M19 5 5 19')}</button>
         </div>
         <div class="listen-info">
           <div class="listen-line">
@@ -79,14 +80,15 @@
           <h2 lang="en" aria-live="polite" id="cts-listen-name"></h2>
           <div class="listen-controls">
             <button type="button" data-action="sound" data-speaker></button>
-            <input id="cts-listen-vol" type="range" min="0" max="100" step="1" data-level aria-label="${t('Głośność','Volume')}">
+            <input id="cts-listen-vol" type="range" min="0" max="100" step="1" data-level aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}">
             <output for="cts-listen-vol"></output>
             <button type="button" class="listen-night">${glyph('M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z')}${pauseLabel()}</button>
           </div>
         </div>
-        ${game()?'':'<div class="listen-worlds" role="group" aria-label="'+t('Zmień świat i jego muzykę','Change the world and its music')+'"></div>'}
+        ${game()?'':'<div class="listen-worlds" role="group" aria-label="'+t('Zmień świat i jego muzykę',window.L26("Change the world and its music","Welt und Musik wechseln","Wissel van wereld en muziek"))+'"></div>'}
       </div>
-      <button type="button" class="listen-wake" hidden>${t('Dotknij ekranu lub naciśnij klawisz, aby wrócić','Tap or press any key to return')}</button>`;
+      <button type="button" class="listen-wake" hidden>${t('Dotknij ekranu lub naciśnij klawisz, aby wrócić',window.L26("Tap or press any key to return","Tippen oder Taste drücken, um zurückzukehren","Tik of druk op een toets om terug te gaan"))}</button>`;
+    find('.listen-info').insertAdjacentHTML('beforeend',C26.audioOptions(game()));
     if(!game())for(const [id,world] of Object.entries(cfg.worlds)){
       const button=document.createElement('button');
       button.type='button';

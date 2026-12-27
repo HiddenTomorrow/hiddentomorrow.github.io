@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 /* Rainpunk 2091 project page. All copy shared with the home page lives in config.js. */
 (() => {
   'use strict';
@@ -16,8 +17,8 @@
   const info=(key,en)=>list(en)(window.CTS.extra[key]);
   function media(en) {
     const t=tr(en);
-    const screens=['After Dark · '+t('Menu główne','Main menu'),t('Azyl · Salon na 42. piętrze','Haven · 42nd-floor lounge'),t('Jagoda · Rozmowa offline','Jagoda · Offline conversation'),t('Sezon 1 · Pierwszy pogłos','Season 1 · First Echo'),t('Mapa · Prawy brzeg Wisły','Map · East bank of the Vistula'),t('Pulse · Stolik numer siedem','Pulse · Table seven')];
-    return [screens.map((s,i)=>['shot'+(i+1)+'.webp',s]),[['city.webp',t('Warszawa nocą','Warsaw at night')],['nera.webp','Nera'],['d4.webp','Praga-Północ']]];
+    const screens=['After Dark · '+t('Menu główne',window.L26("Main menu","Hauptmenü","Hoofdmenu")),t('Azyl · Salon na 42. piętrze',window.L26("Haven · 42nd-floor lounge","Zuflucht · Wohnzimmer im 42. Stock","Toevlucht · Woonkamer op de 42e verdieping")),t('Jagoda · Rozmowa offline',window.L26("Jagoda · Offline conversation","Jagoda · Offline-Gespräch","Jagoda · Offlinegesprek")),t('Sezon 1 · Pierwszy pogłos',window.L26("Season 1 · First Echo","Staffel 1 · Erstes Echo","Seizoen 1 · Eerste echo")),t('Mapa · Prawy brzeg Wisły',window.L26("Map · East bank of the Vistula","Karte · Östliches Weichselufer","Kaart · Oostoever van de Wisła")),t('Pulse · Stolik numer siedem',window.L26("Pulse · Table seven","Pulse · Tisch sieben","Pulse · Tafel zeven"))];
+    return [screens.map((s,i)=>['shot'+(i+1)+'.webp',s]),[['city.webp',t('Warszawa nocą',window.L26("Warsaw at night","Warschau bei Nacht","Warschau bij nacht"))],['nera.webp','Nera'],['d4.webp','Praga-Północ']]];
   }
   function district(i,en){
     return `<div class="rp-landscape">${image('d'+(i+1)+'.webp',districts[i])}</div>
@@ -26,7 +27,7 @@
   }
   function map(en){
     const t=tr(en);
-    return `<div class="rp-map" role="group" aria-label="${t('Wybierz dzielnicę','Choose a district')}">
+    return `<div class="rp-map" role="group" aria-label="${t('Wybierz dzielnicę',window.L26("Choose a district","Stadtteil wählen","Kies een wijk"))}">
       <svg viewBox="0 0 600 456" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <pattern id="rp-grid" width="70" height="60" patternTransform="rotate(-16)" patternUnits="userSpaceOnUse">
@@ -47,20 +48,20 @@
           <path id="rp-bridges" stroke-width="9" d="M296 150L370 93M350 226L428 191M371 263L441 235M392 330L468 314"/>
           <use href="#rp-bridges" stroke="#8898a0" stroke-width="3"/>
         </g>
-        <text transform="translate(459 409) rotate(60)" text-anchor="middle" fill="#b9fdff" letter-spacing="3" font-size="12">${t('WISŁA','VISTULA')}</text>
+        <text transform="translate(459 409) rotate(60)" text-anchor="middle" fill="#b9fdff" letter-spacing="3" font-size="12">${t('WISŁA',window.L26("VISTULA","WEICHSEL","WISŁA"))}</text>
       </svg>
       ${points.map(([x,y],i)=>`<button type="button" data-rp-district="${i}" style="left:${x}%;top:${y}%" aria-pressed="${i===0}" aria-controls="rp-district"><b>${num(i)}</b><span>${districts[i]}</span></button>`).join('')}
     </div>`;
   }
   window.rainHTML = (p,en) => {
     const t=tr(en), text=list(en);
-    const headings = [[t('O grze','Story'),'story'],[t('Mapa','Map'),'world'],[t('Postacie','Cast'),'cast'],[t('Galeria','Gallery'),'shots'],[t('Dziennik','Devlog'),'rp-log']];
+    const headings = [[t('O grze',window.L26("Story","Handlung","Verhaal")),'story'],[t('Mapa',window.L26("Map","Karte","Kaart")),'world'],[t('Postacie',window.L26("Cast","Figuren","Personages")),'cast'],[t('Galeria',window.L26("Gallery","Galerie","Galerij")),'shots'],[t('Dziennik',window.L26("Devlog","Entwicklertagebuch","Ontwikkeldagboek")),'rp-log']];
     const steps = [
-      [t('Życie na 42. piętrze','Life on the 42nd floor'),t('Urządź Azyl, zaplanuj pracę i wydatki. Kiedy zabraknie ci pomysłu na wieczór, porozmawiaj z Jagodą.','Make the Haven your own. Plan your work and spending, or ask Jagoda how to spend a free evening.')],
-      [t('Miasto po zmroku','After dark'),t('Przemierzaj pięć dzielnic. W każdej czekają inne miejsca, znajomi i tropy.','Move between five districts, each with its own meeting spots, contacts and leads.')],
-      [t('Ślady w Pulse','Traces on Pulse'),t('Czytaj rozmowy, wracaj do wiadomości i szukaj powiązań w szesnastu odcinkach pierwszego sezonu.','Trace connections in old messages and new conversations across the first season’s sixteen episodes.')]
+      [t('Życie na 42. piętrze',window.L26("Life on the 42nd floor","Leben im 42. Stock","Leven op de 42e verdieping")),t('Urządź Azyl, zaplanuj pracę i wydatki. Kiedy zabraknie ci pomysłu na wieczór, porozmawiaj z Jagodą.',window.L26("Make the Haven your own. Plan your work and spending, or ask Jagoda how to spend a free evening.","Richte die Zuflucht ein und plane deine Arbeit und deine Ausgaben. Wenn du einen Abend frei hast, frag Jagoda nach Ideen.","Richt de Toevlucht in en plan je werk en uitgaven. Vraag Jagoda om ideeën voor een vrije avond."))],
+      [t('Miasto po zmroku',window.L26("After dark","Nach Einbruch der Dunkelheit","Na zonsondergang")),t('Przemierzaj pięć dzielnic. W każdej czekają inne miejsca, znajomi i tropy.',window.L26("Move between five districts, each with its own meeting spots, contacts and leads.","Erkunde fünf Stadtteile mit eigenen Treffpunkten, Kontakten und Spuren.","Verken vijf wijken met elk hun eigen ontmoetingsplekken, contacten en aanwijzingen."))],
+      [t('Ślady w Pulse',window.L26("Traces on Pulse","Spuren auf Pulse","Sporen op Pulse")),t('Czytaj rozmowy, wracaj do wiadomości i szukaj powiązań w szesnastu odcinkach pierwszego sezonu.',window.L26("Trace connections in old messages and new conversations across the first season’s sixteen episodes.","Lies alte Nachrichten und neue Gespräche. Welche Zusammenhänge entdeckst du in den sechzehn Folgen der ersten Staffel?","Lees oude berichten en nieuwe gesprekken. Welke verbanden ontdek je in de zestien afleveringen van het eerste seizoen?"))]
     ];
-    const controls = which => `<div class="rp-controls">${[-1,1].map(n=>`<button type="button" data-rp-${which}="${n}" aria-label="${n===-1?t('Wstecz','Previous'):t('Dalej','Next')}">${arrow(n===-1?180:0)}</button>`).join('')}</div>`;
+    const controls = which => `<div class="rp-controls">${[-1,1].map(n=>`<button type="button" data-rp-${which}="${n}" aria-label="${n===-1?t('Wstecz',window.L26("Previous","Zurück","Vorige")):t('Dalej',window.L26("Next","Weiter","Volgende"))}">${arrow(n===-1?180:0)}</button>`).join('')}</div>`;
     return `<div class="rp">
       <section class="rp-hero">
         ${image(p.image||'nera.webp','',true)}
@@ -70,8 +71,8 @@
           <h1>${p.name==='Rainpunk 2091'?image('rainpunk.svg',p.name,true):e(p.name)}</h1>
           <p class="rp-lead">${info('Hasło gry',en)}</p>
           <div class="rp-actions">
-            <button type="button" data-rp-jump="story">${t('Poznaj grę','Explore the game')}${arrow(90)}</button>
-            <button type="button" data-rp-jump="shots">${icon}${t('Galeria','Gallery')}</button>
+            <button type="button" data-rp-jump="story">${t('Poznaj grę',window.L26("Explore the game","Spiel entdecken","Ontdek de game"))}${arrow(90)}</button>
+            <button type="button" data-rp-jump="shots">${icon}${t('Galeria',window.L26("Gallery","Galerie","Galerij"))}</button>
           </div>
         </div>
       </section>
@@ -80,43 +81,43 @@
       </nav>
       <section id="story" class="rp-wrap" tabindex="-1">
         <div class="rp-story">
-          <div><p class="rp-kicker">${t('Sezon 01','Season 01')} / RPG</p><h2>${t('Pierwszy pogłos','First Echo')}</h2></div>
+          <div><p class="rp-kicker">${t('Sezon 01',window.L26("Season 01","Staffel 01","Seizoen 01"))} / RPG</p><h2>${t('Pierwszy pogłos',window.L26("First Echo","Erstes Echo","Eerste echo"))}</h2></div>
           <p>${text(p.description)}</p>
         </div>
         <div class="rp-steps">${steps.map(([head,copy],i)=>`<div><span class="rp-kicker">${num(i)}</span><h3>${head}</h3><p>${copy}</p></div>`).join('')}</div>
       </section>
       <section id="world" class="rp-wrap" tabindex="-1">
-        <div class="rp-row"><div><p class="rp-kicker">${t('Wybierz dzielnicę','Choose a district')}</p><h2>${t('Warszawa','Warsaw')} 2091</h2></div>${controls('next')}</div>
+        <div class="rp-row"><div><p class="rp-kicker">${t('Wybierz dzielnicę',window.L26("Choose a district","Stadtteil wählen","Kies een wijk"))}</p><h2>${t('Warszawa',window.L26("Warsaw","Warschau","Warschau"))} 2091</h2></div>${controls('next')}</div>
         <div class="rp-world">${map(en)}<div id="rp-district" aria-live="polite" aria-atomic="true">${district(0,en)}</div></div>
       </section>
-      <section id="cast" tabindex="-1" aria-label="${t('Postacie','Cast')}">
+      <section id="cast" tabindex="-1" aria-label="${t('Postacie',window.L26("Cast","Figuren","Personages"))}">
         <div class="rp-face" aria-hidden="true">${faces.map((s,i)=>`<img src="${src(''+s.toLowerCase()+'.webp')}" alt="" loading="lazy" class="rp-face${i} ${i===0?'rp-selected':''}">`).join('')}</div>
-        <div class="rp-profile"><p class="rp-kicker">${t('Postacie','Cast')} / Dossier</p>
+        <div class="rp-profile"><p class="rp-kicker">${t('Postacie',window.L26("Cast","Figuren","Personages"))} / Dossier</p>
           <div id="rp-bio" aria-live="polite" aria-atomic="true"><h2>Nera</h2><p>${info('Nera',en)}</p></div>
-          <div class="rp-people" role="group" aria-label="${t('Wybierz postać','Choose a character')}">${faces.map((s,i)=>`<button type="button" aria-controls="rp-bio" data-rp-person="${i}" aria-pressed="${i===0}">${image(''+s.toLowerCase()+'.webp')}<span>${s}</span></button>`).join('')}</div>
+          <div class="rp-people" role="group" aria-label="${t('Wybierz postać',window.L26("Choose a character","Figur wählen","Kies een personage"))}">${faces.map((s,i)=>`<button type="button" aria-controls="rp-bio" data-rp-person="${i}" aria-pressed="${i===0}">${image(''+s.toLowerCase()+'.webp')}<span>${s}</span></button>`).join('')}</div>
         </div>
       </section>
       <section id="shots" class="rp-wrap" tabindex="-1">
-        <div class="rp-row"><h2>${t('Galeria','Gallery')}</h2>
-          <div class="rp-filter" role="group" aria-label="${t('Rodzaj grafik','Image type')}">${[t('Rozgrywka','Gameplay'),t('Grafiki koncepcyjne','Concept art')].map((s,i)=>`<button type="button" data-rp-filter="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div>
+        <div class="rp-row"><h2>${t('Galeria',window.L26("Gallery","Galerie","Galerij"))}</h2>
+          <div class="rp-filter" role="group" aria-label="${t('Rodzaj grafik',window.L26("Image type","Bildtyp","Soort afbeelding"))}">${[t('Rozgrywka',window.L26("Gameplay","Spielablauf","Gameplay")),t('Grafiki koncepcyjne',window.L26("Concept art","Konzeptbilder","Conceptbeelden"))].map((s,i)=>`<button type="button" data-rp-filter="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div>
         </div>
-        ${media(en).map((slides,k)=>`<div class="rp-album" ${k?'hidden':''}><p>${[t('Zrzuty z wersji rozwojowej','Development screenshots'),t('Postacie i miejsca','Characters and locations')][k]}</p>
+        ${media(en).map((slides,k)=>`<div class="rp-album" ${k?'hidden':''}><p>${[t('Zrzuty z wersji rozwojowej',window.L26("Development screenshots","Bilder aus der Entwicklungsversion","Schermafbeeldingen van de ontwikkelversie")),t('Postacie i miejsca',window.L26("Characters and locations","Figuren und Orte","Personages en locaties"))][k]}</p>
           <div class="rp-grid">${slides.map(([path,label],i)=>`<button type="button" data-rp-pic="${i}" aria-haspopup="dialog">${image(path)}<span>${e(label)}${arrow(-45)}</span></button>`).join('')}</div></div>`).join('')}
-        <dialog class="rp-viewer" aria-label="${t('Galeria','Gallery')}">
-          <button type="button" data-rp-close aria-label="${t('Zamknij','Close')}" autofocus>${svg('M5 5l14 14M19 5L5 19')}</button>
+        <dialog class="rp-viewer" aria-label="${t('Galeria',window.L26("Gallery","Galerie","Galerij"))}">
+          <button type="button" data-rp-close aria-label="${t('Zamknij',window.L26("Close","Schließen","Sluiten"))}" autofocus>${svg('M5 5l14 14M19 5L5 19')}</button>
           <div class="rp-stage"><img alt=""></div>
           <div class="rp-caption"><span aria-live="polite"></span>${controls('step')}</div>
         </dialog>
       </section>
       <section id="rp-log" class="rp-wrap" tabindex="-1">
         <div class="rp-story">
-          <div><p class="rp-kicker">${t('Wersja 2.2','Build 2.2')}</p><h2>${t('Dziennik produkcji','Devlog')}</h2></div>
+          <div><p class="rp-kicker">${t('Wersja 2.2',window.L26("Build 2.2","Version 2.2","Versie 2.2"))}</p><h2>${t('Dziennik produkcji',window.L26("Devlog","Entwicklertagebuch","Ontwikkeldagboek"))}</h2></div>
           <p>${info('Dziennik',en)}</p>
         </div>
-        <details><summary>${t('Materiały do pobrania','Media downloads')}</summary>
-          <div>${[['rainpunk.svg','Logo · SVG'],['city.webp',t('Panorama','Skyline')+' · WebP'],['nera.webp','Nera · WebP']].map(([file,label])=>`<a download="${file.split('/').pop()}" href="${src(file)}">${label}${arrow(90)}</a>`).join('')}</div>
+        <details><summary>${t('Materiały do pobrania',window.L26("Media downloads","Material herunterladen","Media downloaden"))}</summary>
+          <div>${[['rainpunk.svg','Logo · SVG'],['city.webp',t('Panorama',window.L26("Skyline","Panorama","Panorama"))+' · WebP'],['nera.webp','Nera · WebP']].map(([file,label])=>`<a download="${file.split('/').pop()}" href="${src(file)}">${label}${arrow(90)}</a>`).join('')}</div>
         </details>
-        <a href="#projects">${arrow(180)} ${t('Wszystkie projekty','All projects')}</a>
+        <a href="#projects">${arrow(180)} ${t('Wszystkie projekty',window.L26("All projects","Alle Projekte","Alle projecten"))}</a>
       </section>
     </div>`;
   };

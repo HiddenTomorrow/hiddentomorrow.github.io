@@ -1,0 +1,334 @@
+/* CTS Showcase. Keep the colour grade and crop local to the presentation. */
+#cts-showcase {
+  --side:clamp(20px,4vw,108px);
+  --foot:clamp(22px,4.2vh,64px);
+  --sc26-color:#d7caff;
+  --sc26-time:8500ms;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  overscroll-behavior:contain;
+  background:#04050a;
+  color:#fff;
+  border:0;
+  color-scheme:dark;
+  text-align:left;
+  isolation:isolate;
+}
+#cts-showcase::backdrop {background:#04050a;backdrop-filter:none}
+#cts-showcase img {user-select:none;pointer-events:none}
+.sc26-stage,.sc26-frame,.sc26-frame picture,.sc26-frame::before,
+.sc26-frame::after,.sc26-glow {
+  position:absolute;
+  inset:0;
+}
+.sc26-stage {touch-action:pan-y pinch-zoom}
+.sc26-frame {
+  overflow:hidden;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  background:#050609;
+  padding:0 max(7vw,env(safe-area-inset-right)) 0 max(7vw,env(safe-area-inset-left));
+}
+.sc26-frame picture {
+  display:block;
+  z-index:-2;
+}
+.sc26-frame picture img,.sc26-glow {
+  object-fit:cover;
+  width:100%;
+  height:100%;
+  object-position:var(--focus,72%) 50%;
+  transform-origin:var(--focus,72%) 50%;
+}
+.sc26-frame::before,.sc26-frame::after {
+  content:"";
+  z-index:-1;
+  pointer-events:none;
+}
+.sc26-frame::before {
+  background:linear-gradient(90deg,rgba(2,4,10,.88),rgba(4,5,11,.5) 40%,transparent 68%);
+}
+.sc26-frame::after {
+  background:linear-gradient(180deg,#01030aa6,transparent 23%,transparent 68%,#01030a40 78%,#01030ade);
+}
+.sc26-glow {
+  z-index:-3;
+  filter:blur(40px);
+  opacity:.45;
+  transform:scale(1.13);
+  object-position:50% 40%;
+}
+.sc26-concept picture {
+  --fade:linear-gradient(90deg,transparent,#000 22%,#000 84%,transparent);
+  inset:0 auto 0 74%;
+  width:min(63vw,116vh);
+  transform:translateX(-50%);
+  -webkit-mask-image:var(--fade);
+  mask-image:var(--fade);
+}
+.sc26-concept picture img {
+  object-position:center 36%;
+  transform-origin:50% 36%;
+}
+.sc26-concept[data-project="joi"] picture {
+  left:71%;
+  width:min(55vw,103vh);
+}
+.sc26-frame.sc26-concept[data-project="joi"] picture img {
+  object-position:95% 36%;
+  transform-origin:76% 36%;
+}
+.sc26-concept::before {
+  background:linear-gradient(90deg,#030410aa,transparent 73%);
+}
+.sc26-copy {
+  max-width:52vw;
+  text-shadow:0 2px 24px #020308a6;
+}
+.sc26-genre,.sc26-id,.sc26-count {
+  font-size:clamp(11px,min(1.1vw,1.8vh),22px);
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.sc26-genre {
+  display:flex;
+  align-items:center;
+  gap:1.2em;
+  margin-bottom:clamp(16px,2.4vh,40px);
+  color:var(--sc26-color);
+}
+.sc26-genre::before {
+  content:"";
+  flex:none;
+  width:2.6em;
+  height:1px;
+  background:currentColor;
+  box-shadow:0 0 11px currentColor;
+}
+.sc26-copy h2 {
+  width:fit-content;
+  max-width:100%;
+  font-size:min(9vw,15vh);
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-.069em;
+  margin-left:-.055em;
+  text-wrap:balance;
+}
+.sc26-copy h2.sc26-long {font-size:min(7vw,14vh)}
+.sc26-line {
+  color:#fff;
+  font-size:clamp(18px,min(2vw,3.8vh),44px);
+  line-height:1.34;
+  font-weight:400;
+  letter-spacing:-.03em;
+  max-width:min(28em,42vw);
+  margin-top:clamp(16px,2.9vh,48px);
+  text-wrap:balance;
+}
+.sc26-world .sc26-line,.sc26-studio .sc26-line {max-width:min(23em,40vw)}
+.sc26-closing .sc26-copy h2 {max-width:11em;font-size:min(5.1vw,9.3vh);line-height:1.04}
+.sc26-closing .sc26-line {letter-spacing:.045em;font-size:clamp(16px,min(1.7vw,3.2vh),35px)}
+.sc26-game .sc26-copy h2 {margin-left:0}
+.sc26-game h2 img {width:min(43vw,74vh);height:auto}
+.sc26-opening {
+  justify-content:center;
+  text-align:center;
+}
+.sc26-opening::before {background:radial-gradient(ellipse,#06061399 10%,#030414b5 76%,#02030ade)}
+.sc26-opening .sc26-copy {max-width:100%}
+.sc26-opening .sc26-copy h2 {
+  margin:0 auto;
+  font-size:clamp(12px,min(1.45vw,2.5vh),35px);
+  line-height:1.35;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+}
+.sc26-opening h2 img {
+  width:min(44vw,70vh);
+  height:auto;
+  margin:0 auto 1.15em;
+  filter:drop-shadow(0 0 14px #b5c8ff23);
+}
+.sc26-opening .sc26-line {
+  margin:1em auto 0;
+  font-size:clamp(16px,min(1.5vw,2.9vh),34px);
+  max-width:100%;
+  color:#ececf6;
+}
+.sc26-top,.sc26-foot {
+  position:absolute;
+  left:max(var(--side),env(safe-area-inset-left));
+  right:max(var(--side),env(safe-area-inset-right));
+  pointer-events:none;
+}
+.sc26-top {
+  top:max(2.8vh,env(safe-area-inset-top));
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+.sc26-id {
+  margin-right:auto;
+  display:flex;
+  gap:1em;
+  align-items:center;
+  font-size:clamp(10px,min(1vw,1.75vh),19px);
+  text-shadow:0 1px 5px #0008;
+}
+.sc26-id i {
+  width:.5em;
+  height:.5em;
+  border-radius:50%;
+  background:var(--sc26-color);
+  box-shadow:0 0 10px var(--sc26-color);
+}
+.sc26-foot {bottom:max(var(--foot),env(safe-area-inset-bottom))}
+.sc26-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  margin-bottom:clamp(14px,2.2vh,32px);
+}
+.sc26-count {
+  position:absolute;
+  left:0;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.12em;
+  font-weight:400;
+  color:#dddde5;
+  text-shadow:0 2px 7px #0009;
+}
+.sc26-count b {font-weight:700;color:white}
+.sc26-playback {
+  display:flex;
+  gap:clamp(8px,1vw,22px);
+  align-items:center;
+}
+#cts-showcase button:not([hidden]) {
+  display:grid;
+  place-items:center;
+  width:clamp(44px,3.4vw,68px);
+  height:auto;
+  aspect-ratio:1;
+  border:1px solid #ffffff59;
+  border-radius:50%;
+  color:white;
+  background:#090b1499;
+  pointer-events:auto;
+}
+#cts-showcase button[data-sc26="play"] {
+  width:clamp(51px,4.2vw,82px);
+  color:#101014;
+  border-color:white;
+  background:white;
+  box-shadow:0 1px 18px #0003;
+}
+#cts-showcase button:focus-visible {outline:2px solid white;outline-offset:3px}
+#cts-showcase button svg {width:48%;height:48%}
+#cts-showcase [data-sc26="play"] svg {stroke-width:2.3}
+@media (hover:hover) {
+  #cts-showcase button:not([hidden]):hover {
+    border-color:var(--sc26-color);
+    color:#08090f;
+    background:var(--sc26-color);
+  }
+}
+.sc26-progress {
+  display:flex;
+  gap:clamp(3px,.45vw,10px);
+  height:3px;
+}
+.sc26-progress span {flex:1;background:#ffffff50;border-radius:4px;overflow:hidden}
+.sc26-progress .sc26-done {background:#eeeef6}
+.sc26-progress i {
+  display:block;
+  height:100%;
+  background:var(--sc26-color);
+  transform-origin:0 50%;
+  animation:sc26-fill var(--sc26-time) linear both;
+}
+.sc26-frame.sc26-past {visibility:hidden}
+@keyframes sc26-fill {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sc26-in {from{opacity:0}to{opacity:1}}
+@keyframes sc26-drift {from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes sc26-rise {from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference) {
+  #cts-showcase:not(.sc26-still) .sc26-frame:not(.sc26-past) {animation:sc26-in .75s both}
+  #cts-showcase:not(.sc26-still) .sc26-past {visibility:visible}
+  #cts-showcase:not(.sc26-still) .sc26-copy {animation:sc26-rise .86s .13s cubic-bezier(.15,.55,.3,1) both}
+  #cts-showcase:not(.sc26-still) .sc26-frame picture img {animation:sc26-drift var(--sc26-time) linear both}
+  #cts-showcase:not(.sc26-still) button {transition:background .24s,color .24s,border-color .24s}
+}
+#cts-showcase.sc26-hold .sc26-progress i,
+#cts-showcase.sc26-hold .sc26-frame picture img {animation-play-state:paused!important}
+#cts-showcase.sc26-still .sc26-progress i {animation:none}
+@media (max-aspect-ratio:1/1) {
+  .sc26-frame {
+    align-items:flex-end;
+    padding:0 7vw max(21vh,136px);
+    padding-bottom:max(21dvh,calc(108px + max(var(--foot),env(safe-area-inset-bottom))));
+  }
+  .sc26-frame::before {
+    background:linear-gradient(0deg,#02040b 0%,#030410dd 27%,#06061373 49%,transparent 74%);
+  }
+  .sc26-frame:not(.sc26-opening) picture {
+    inset:0;
+    height:71%;
+    width:100%;
+    transform:none;
+    --fade:linear-gradient(#000 63%,transparent);
+    -webkit-mask-image:var(--fade);
+    mask-image:var(--fade);
+  }
+  .sc26-frame:not(.sc26-opening) picture img {object-position:calc(var(--focus,50%) + 6%) 50%}
+  .sc26-frame.sc26-concept picture img {object-position:50% 37%}
+  .sc26-frame .sc26-copy,.sc26-frame .sc26-line {max-width:86vw}
+  .sc26-frame .sc26-line {font-size:clamp(17px,4.7vw,31px);margin-top:1em;line-height:1.31}
+  .sc26-genre {margin-bottom:1.1em;font-size:clamp(10px,2.6vw,16px);letter-spacing:.12em}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2 {font-size:14vw}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2.sc26-long {font-size:11.5vw}
+  .sc26-frame.sc26-closing .sc26-copy h2.sc26-long {font-size:8.6vw}
+  .sc26-frame.sc26-game .sc26-copy h2 img {width:78vw}
+  .sc26-opening {align-items:center;padding-bottom:0}
+  .sc26-opening h2 img {width:min(78vw,50vh);margin-bottom:1.5em}
+  .sc26-opening .sc26-copy h2 {font-size:3.3vw;letter-spacing:.15em}
+  .sc26-opening .sc26-line {font-size:clamp(15px,4vw,26px)}
+}
+@media (max-width:410px) {
+  .sc26-count {font-size:10px;letter-spacing:.05em}
+  .sc26-top {gap:4px}
+}
+@media (max-height:590px) {
+  #cts-showcase {--foot:14px}
+  .sc26-top {top:max(9px,env(safe-area-inset-top))}
+  .sc26-controls {margin-bottom:9px}
+  #cts-showcase button:not([hidden]) {width:44px}
+  .sc26-progress {height:2px}
+  .sc26-frame .sc26-genre {font-size:10px;letter-spacing:.1em;margin-bottom:10px}
+  .sc26-frame .sc26-line {font-size:clamp(14px,3.6vh,19px);margin-top:10px;max-width:48vw}
+  .sc26-opening .sc26-line {max-width:80vw}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2 {font-size:min(8vw,13.2vh)}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2.sc26-long {font-size:min(6.6vw,12vh)}
+  .sc26-frame.sc26-closing .sc26-copy h2.sc26-long {font-size:min(4.5vw,8.2vh)}
+  .sc26-frame.sc26-game .sc26-copy h2 img {width:min(40vw,60vh)}
+}
+@media (max-height:590px) and (max-aspect-ratio:1/1) {
+  .sc26-frame:not(.sc26-opening) {padding-bottom:100px}
+  .sc26-frame .sc26-line {max-width:86vw}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2 {font-size:min(13.5vw,10vh)}
+  .sc26-frame:not(.sc26-opening) .sc26-copy h2.sc26-long {font-size:min(11vw,10vh)}
+  .sc26-frame.sc26-closing .sc26-copy h2.sc26-long {font-size:min(8vw,9vh)}
+  .sc26-frame.sc26-game .sc26-copy h2 img {width:min(68vw,51vh)}
+}

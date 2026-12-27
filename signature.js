@@ -1,3 +1,4 @@
+/* CTS UI locales 2.6 */
 /* CTS 2.3.3 · utilities shared between the project dossiers and the studio. */
 window.Signature=(()=>{
   'use strict';
@@ -33,7 +34,7 @@ window.Signature=(()=>{
   }
   const glyph=path=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   function footer(en){
-    up.title=en?'Back to top':'Na górę';up.setAttribute('aria-label',up.title);
+    up.title=en?window.L26("Back to top","Nach oben","Naar boven"):'Na górę';up.setAttribute('aria-label',up.title);
     const bar=document.createElement('div');
     bar.className='cts-social';
     bar.innerHTML=`
@@ -46,7 +47,7 @@ window.Signature=(()=>{
         .cts-social nav a:focus-visible{outline:2px solid var(--accent)}
         .cts-social svg{width:21px;height:21px}
       </style>
-      <nav aria-label="${en?'CTS social media':'Media społecznościowe CTS'}">
+      <nav aria-label="${en?window.L26("CTS social media","CTS in den sozialen Medien","CTS op sociale media"):'Media społecznościowe CTS'}">
       ${[
         ['Instagram','https://www.instagram.com/ctshq.studio/','<rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r=".65" fill="currentColor"/>'],
         ['Facebook','https://www.facebook.com/ctshq.studio/','<path stroke="none" fill="currentColor" d="M14 23v-10h3.5l.55-4H14V6.6C14 5.3 14.5 5 16 5h2.2V1.4C17.3 1.2 16.3 1 15 1c-3.5 0-5.4 2-5.4 5.5V9H6v4h3.6v10Z"/>'],
@@ -58,7 +59,7 @@ window.Signature=(()=>{
     const privacy=document.createElement('details');
     privacy.className='privacy';
     privacy.innerHTML=en?
-      '<summary>Privacy</summary><p>CTS stores your preferences and discoveries in this browser. With your permission, GoatCounter measures visits, projects, worlds, referring sites, approximate location and device type. You can change your choice here at any time. <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer" target="_blank">How it works ↗</a></p><label><input type="checkbox"> Allow optional statistics</label>':
+      window.L26("<summary>Privacy</summary><p>CTS stores your preferences and discoveries in this browser. With your permission, GoatCounter measures visits, projects, worlds, referring sites, approximate location and device type. You can change your choice here at any time. <a href=\"https://www.goatcounter.com/help/privacy\" rel=\"noreferrer\" target=\"_blank\">How it works ↗</a></p><label><input type=\"checkbox\"> Allow optional statistics</label>","<summary>Datenschutz</summary><p>CTS speichert deine Einstellungen und Entdeckungen in diesem Browser. Mit deiner Zustimmung erfasst GoatCounter Besuche, Projekte, Welten, verweisende Seiten, ungefähren Standort und Gerätetyp. Du kannst deine Wahl hier jederzeit ändern. <a href=\"https://www.goatcounter.com/help/privacy\" rel=\"noreferrer\" target=\"_blank\">So funktioniert es ↗</a></p><label><input type=\"checkbox\"> Optionale Statistik erlauben</label>","<summary>Privacy</summary><p>CTS bewaart je voorkeuren en ontdekkingen in deze browser. Met jouw toestemming meet GoatCounter bezoeken, projecten, werelden, verwijzende sites, locatie bij benadering en het soort apparaat. Je kunt je keuze hier altijd aanpassen. <a href=\"https://www.goatcounter.com/help/privacy\" rel=\"noreferrer\" target=\"_blank\">Zo werkt het ↗</a></p><label><input type=\"checkbox\"> Optionele statistieken toestaan</label>"):
       '<summary>Prywatność</summary><p>CTS zapisuje ustawienia i odkrycia w tej przeglądarce. Za Twoją zgodą GoatCounter mierzy odwiedziny, projekty, światy, źródła ruchu, przybliżoną lokalizację i typ urządzenia. Możesz tu zmienić decyzję w każdej chwili. <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer" target="_blank">Jak to działa ↗</a></p><label><input type="checkbox"> Zgadzam się na opcjonalne statystyki</label>';
     bar.prepend(privacy);
     const input=privacy.querySelector('input');
@@ -76,7 +77,7 @@ window.Signature=(()=>{
     const project=cfg.projects.find(p=>p.visible&&p.id===kind);
     const scene=kind==='world';
     const title=scene?cfg.worlds[key].name+' · CTS':project?project.name+' · CTS':cfg.brand;
-    const url=site+(scene?'?world='+key:kind==='rainpunk'?'rainpunk.html':project?(['joi','afterlife','nexus','parallel','somnia','fragments','human','memento'].includes(project.id)?project.id+'.html':'#'+project.id):['media','timeline'].includes(kind)?'#'+kind:'');
+    const url=Locale26.share(site+(scene?'?world='+key:kind==='rainpunk'?'rainpunk.html':project?(['joi','afterlife','nexus','parallel','somnia','fragments','human','memento'].includes(project.id)?project.id+'.html':'#'+project.id):['media','timeline'].includes(kind)?'#'+kind:''));
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){
       try{await navigator.share({title,url});return}
       catch(e){if(e.name==='AbortError')return}
@@ -84,23 +85,23 @@ window.Signature=(()=>{
     const enc=encodeURIComponent;
     const social=(name,href)=>`<a href="${href}" rel="noopener noreferrer" target="_blank">${name}${glyph('M5 19 19 5M5 5h14v14')}</a>`;
     dialog.innerHTML=`<div class="send-card">
-      <div class="dialogHead"><h2 id="send-heading">${t('Udostępnij','Share')}</h2>
-      <button class="tool" aria-label="${t('Zamknij','Close')}" data-action="close">${glyph('M6 6l12 12M6 18 18 6')}</button></div>
+      <div class="dialogHead"><h2 id="send-heading">${t('Udostępnij',window.L26("Share","Teilen","Delen"))}</h2>
+      <button class="tool" aria-label="${t('Zamknij',window.L26("Close","Schließen","Sluiten"))}" data-action="close">${glyph('M6 6l12 12M6 18 18 6')}</button></div>
       <img alt="" src="${scene?cfg.worlds[key].image:kind==='rainpunk'?'share-rainpunk.jpg':project?.image||'share-studio.jpg'}">
       <strong></strong>
       <div class="send-row">${social('Facebook','https://www.facebook.com/sharer/sharer.php?u='+enc(url))}
       ${social('WhatsApp','https://wa.me/?text='+enc(title+' '+url))}</div>
-      <label class="copy-field"><input readonly aria-label="URL"><button type="button">${glyph('M9 9h12v12H9zM15 5V3H3v12h2')}<span role="status">${t('Kopiuj link','Copy link')}</span></button></label>
+      <label class="copy-field"><input readonly aria-label="URL"><button type="button">${glyph('M9 9h12v12H9zM15 5V3H3v12h2')}<span role="status">${t('Kopiuj link',window.L26("Copy link","Link kopieren","Link kopiëren"))}</span></button></label>
     </div>`;
     $('#send strong').textContent=title;
     const field=$('#send input'), label=$('#send [role=status]');
     field.value=url;
     field.onclick=()=>field.select();
     $('#send .copy-field button').onclick=async()=>{
-      try{await navigator.clipboard.writeText(url);label.textContent=t('Skopiowano','Copied')}
+      try{await navigator.clipboard.writeText(url);label.textContent=t('Skopiowano',window.L26("Copied","Kopiert","Gekopieerd"))}
       catch{
         field.focus();field.select();
-        label.textContent=t('Kopiuj ręcznie','Copy manually');
+        label.textContent=t('Kopiuj ręcznie',window.L26("Copy manually","Manuell kopieren","Handmatig kopiëren"));
       }
     };
     dialog.showModal();
