@@ -84,7 +84,7 @@ function chrome(){
   html.lang=t('pl','en');
   head.classList.toggle('floating',(!route||route==='home')&&scrollY<75);
   head.innerHTML=`<a href="#home" class="brand" aria-label="${esc(cfg.brand)}">${logo()}</a>
-  <nav id="nav" aria-label="${t('Główne','Main')}">${link('projects',t('Projekty','Projects'))}${link('studio','Studio')}${link('journal',t('Dziennik','Journal'))}${link('contact',t('Kontakt','Contact'))}</nav>
+  <nav id="nav" aria-label="${t('Główne','Main')}">${link('projects',t('Projekty','Projects'))}${link('studio','Studio')}${link('journal',t('Dziennik','Journal'))}${link('media','Media')}${link('contact',t('Kontakt','Contact'))}</nav>
   <button data-action="sound" class="quickSound" hidden></button>
   <button id="pickTheme" data-action="settings" aria-haspopup="dialog" aria-controls="settings" title="${t('Motywy i ustawienia','Themes and settings')}" aria-label="${t('Motywy i ustawienia','Themes and settings')}"><i></i><span>${worlds[theme].name}</span>${icon('chevron')}</button>
   <div class="langs"><button data-lang="pl" aria-pressed="${!en}">PL</button><span>/</span><button data-lang="en" aria-pressed="${en}">EN</button></div>
@@ -93,6 +93,7 @@ function chrome(){
   <h2>${tr(cfg.motto)}</h2></div><div class="links"><button type="button" class="send-icon" data-action="share" aria-label="${t('Udostępnij','Share')}" title="${t('Udostępnij','Share')}">${icon('share')}<span>${t('Udostępnij','Share')}</span></button>${cfg.email?`<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)} ${icon('up')}</a>`:''}<a href="${esc(cfg.github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('up')}</a></div></div>
   ${finaleHTML(en)}
   <p class="studio-signature" lang="en">One human. Multiple intelligences. Infinite worlds.</p>
+  ${CTSHub.footer(en)}
   <div class="footBottom"><button class="brand" data-action="intro" aria-label="${t('Powtórz intro','Replay intro')} · ${esc(cfg.short)}" title="${t('Powtórz intro','Replay intro')}">${logo()}</button><small>© ${new Date().getFullYear()} ${esc(cfg.brand)} · v${esc(cfg.version)}</small>
   <button data-action="settings">${t('Wygląd i tapety','Themes & wallpapers')}</button>
   <button data-action="motion"></button>${btn('top',t('Na górę','Back to top'),'back')}</div>`;
@@ -140,7 +141,7 @@ function home(){
   </section>
   ${apartmentHTML(en)}
   <section id="journal"><div class="kicker logLabel">03 &nbsp; / &nbsp; ${t("Zapiski ze studia","Studio notes")}</div><div class="sectionHead"><h2>${t('Dziennik','Journal')}<span>.</span></h2><button class="pulse" data-pulse aria-haspopup="dialog"><i></i>Studio Pulse</button></div>
-  <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz','Explore')} ${icon('up')}</a></details>`).join('')}</div>
+  <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz','Explore')} ${icon('up')}</a></details>`).join('')}<a class="explore hq-log" href="#timeline">${t('Historia studia','Studio timeline')} ${icon('up')}</a></div>
   <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji','In development'):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
 }
 function startHome(){
@@ -303,7 +304,8 @@ function navigate(force=false,keep=false){
   let id=location.hash.slice(1)||'home';
   if(id==='joy')id='joi';
   const p=projects.find(x=>x.id===id)||(legacy.includes(id)?game:null);
-  const next=p?.id||'home', changed=route!==next, y=scrollY;
+  const hub=id==='media'||id==='timeline';
+  const next=p?.id||(hub?id:'home'), changed=route!==next, y=scrollY;
   const leaving=route==='home'&&!!p;
   const card=leaving?bounds($('#projects a[href="#'+p.id+'"]')):null;
   const returning=changed&&next==='home'&&backTo&&(id==='projects'||history.state?.restore===true);
@@ -316,7 +318,7 @@ function navigate(force=false,keep=false){
   if(changed||force){
     cleanup?.();route=next;body.dataset.route=route;
     if(p?.color)head.style.setProperty("--ink",p.color);else head.style.removeProperty("--ink");
-    main.innerHTML=p?(p===game?rainHTML(p,en):dossierHTML(p,en)):home();
+    main.innerHTML=hub?CTSHub.html(id,en):p?(p===game?rainHTML(p,en):dossierHTML(p,en)):home();
     if(p){
       const anchor=$(p===game?'#rp-log':'.dx-about');
       anchor.insertAdjacentHTML('afterend',projectRoadmap(p,en));
@@ -326,8 +328,8 @@ function navigate(force=false,keep=false){
       $('.rp-hero').insertAdjacentHTML('beforeend','<div class="sceneTools" style="top:22px;bottom:auto">'+btn('sound',label,'muted')+'</div>');
     }
     $$('.notes details').forEach((el,i)=>el.open=!!opened[i]);
-    cleanup=p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
-    document.title=(p?p.name+' • ':'')+cfg.brand;
+    cleanup=hub?CTSHub.start(id,en):p?(p===game?startRain(p,en):startDossier(p,en)):startHome();
+    document.title=(hub?CTSHub.title(id,en)+' • ':p?p.name+' • ':'')+cfg.brand;
     if(changed)Signature.visit(route,theme);
     if(changed&&sound)audio();
     soundUI();
@@ -507,7 +509,7 @@ function track(){
   if(scrollFrame)return;
   scrollFrame=requestAnimationFrame(()=>{
     scrollFrame=0;scrollState();
-    let active=route==='home'?'home':'projects';
+    let active=route==='home'?'home':route==='media'||route==='timeline'?'media':'projects';
     const y=head.offsetHeight+innerHeight*.28;
     if(scrollY+innerHeight>=html.scrollHeight-4)active='contact';
     else for(const id of ['projects','production','studio','journal','contact']){

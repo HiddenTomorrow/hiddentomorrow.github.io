@@ -76,7 +76,7 @@ window.Signature=(()=>{
     const project=cfg.projects.find(p=>p.visible&&p.id===kind);
     const scene=kind==='world';
     const title=scene?cfg.worlds[key].name+' · CTS':project?project.name+' · CTS':cfg.brand;
-    const url=site+(scene?'?world='+key:kind==='rainpunk'?'rainpunk.html':project?'#'+project.id:'');
+    const url=site+(scene?'?world='+key:kind==='rainpunk'?'rainpunk.html':project?(['joi','afterlife','nexus','parallel','somnia','fragments','human','memento'].includes(project.id)?project.id+'.html':'#'+project.id):['media','timeline'].includes(kind)?'#'+kind:'');
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){
       try{await navigator.share({title,url});return}
       catch(e){if(e.name==='AbortError')return}
@@ -128,10 +128,10 @@ window.Signature=(()=>{
   }
   function visit(route,key){
     const home=route==='home',p=cfg.projects.find(item=>item.id===route);
-    if(!home&&!p)return;
+    if(!home&&!p&&!['media','timeline'].includes(route))return;
     let referrer='';
     try{referrer=new URL(document.referrer).origin}catch{}
-    count({path:home?'/':'/'+p.id,title:p?.name||cfg.brand,referrer});
+    count({path:home?'/':'/'+route,title:p?.name||(home?cfg.brand:'CTS · '+route),referrer});
     if(home)world(key);
   }
   return {progress,icon,footer,share,visit,world};

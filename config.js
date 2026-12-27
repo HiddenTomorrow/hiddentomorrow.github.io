@@ -1,5 +1,5 @@
 window.CTS = {
- version:"2.4.0",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
+ version:"2.5.0",goatCode:"ctshq",brand:"Creative Technology Studio",short:"CTS",author:"Agent K",logo:"",
  github:"https://github.com/ctshq",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{

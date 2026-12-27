@@ -1,0 +1,79 @@
+/* Full-bleed listening view over the active world's original panorama. */
+#aud-panel .listen-open {
+  display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;
+  padding-inline:10px;border-top:1px solid #fff3;font-size:14px;color:#f8f6ff
+}
+#cts-listen{
+  --listen-pad:clamp(23px,6.6vw,140px);
+  --listen-tone:color-mix(in srgb,var(--accent) 64%,#fff);
+  background:#000;color:#fff;color-scheme:dark;overscroll-behavior:contain;
+  margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:auto
+}
+#cts-listen::backdrop{background:#000;backdrop-filter:none}
+#cts-listen .listen-main{
+  min-height:100%;position:relative;display:flex;flex-direction:column;isolation:isolate;
+  padding:max(env(safe-area-inset-top),4vh) max(env(safe-area-inset-right),var(--listen-pad)) max(env(safe-area-inset-bottom),5vh) max(env(safe-area-inset-left),var(--listen-pad));
+  transition:opacity .42s
+}
+#cts-listen .listen-main::before,#cts-listen .listen-art{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2
+}
+#cts-listen .listen-main::before{
+  content:'';z-index:-1;
+  background:linear-gradient(180deg,#04050a99,transparent 23%,#04050a15 45%,#04050acf 87%,#04050af5),linear-gradient(90deg,#03050abf 0%,transparent 80%)
+}
+#cts-listen button{border-radius:50px;min-height:44px}
+#cts-listen .listen-top,#cts-listen .listen-top span,#cts-listen .listen-line,#cts-listen .listen-controls,#cts-listen .listen-worlds,#cts-listen .listen-worlds button,#cts-listen .listen-night{display:flex;align-items:center}
+#cts-listen .listen-top{justify-content:space-between}
+#cts-listen .listen-top span,#cts-listen .listen-world{
+  gap:15px;font-size:clamp(11px,1vw,17px);letter-spacing:.18em;text-transform:uppercase
+}
+#cts-listen .listen-top i{width:7px;height:7px;border-radius:100%;background:var(--listen-tone);box-shadow:0 0 18px var(--accent)}
+#cts-listen .listen-info{margin-block:auto;padding-block:clamp(36px,8vh,120px)}
+#cts-listen .listen-line{gap:20px;color:var(--listen-tone);font-weight:700}
+#cts-listen .aud-eq{width:clamp(90px,11vw,195px);height:auto;color:inherit}
+#cts-listen h2{
+  font-size:clamp(44px,min(7.7vw,12vh),146px);font-weight:700;letter-spacing:-.07em;
+  line-height:.97;max-width:10em;margin:12px 0 clamp(28px,5vh,60px);text-wrap:balance
+}
+#cts-listen .listen-close,#cts-listen [data-speaker]{
+  width:46px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #fff9;background:#080b1359
+}
+#cts-listen [data-speaker]{background:white;color:#101117}
+#cts-listen .listen-controls{gap:16px;flex-wrap:wrap}
+#cts-listen input{accent-color:var(--listen-tone);width:clamp(156px,18vw,315px);height:44px;margin:0;cursor:pointer}
+#cts-listen output{width:4.7ch;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+#cts-listen .listen-night{gap:9px;padding-inline:16px;font-size:14px;border:1px solid #fff6;background:#090a1244}
+#cts-listen .listen-worlds{gap:clamp(8px,2.4vw,36px);flex-wrap:wrap;border-top:1px solid #fff4;padding-top:clamp(18px,3vh,30px)}
+#cts-listen .listen-worlds button{gap:13px;font-size:clamp(14px,1.14vw,20px);color:#e0e0e4}
+#cts-listen .listen-worlds img{width:clamp(42px,4.6vw,76px);height:auto;border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 1px #fff5}
+#cts-listen .listen-worlds [aria-pressed=true]{color:white;font-weight:700}
+#cts-listen .listen-worlds [aria-pressed=true] img{outline:2px solid var(--listen-tone);outline-offset:3px;box-shadow:0 0 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+#cts-listen button:hover:not(.listen-wake){filter:brightness(1.16)}
+#cts-listen .listen-close:hover,#cts-listen .listen-night:hover{background:#fff3}
+#cts-listen .listen-main[inert]{opacity:0}
+#cts-listen.listen-dim{overflow:hidden}
+#cts-listen .listen-wake{position:fixed;inset:0;width:100%;height:100%;background:#000;color:#c4c6cf;transition:opacity .55s;padding:32px;outline:none;border-radius:0}
+#cts-listen .listen-asleep{opacity:0;cursor:none}
+@media(max-width:740px){
+  #cts-listen .listen-main::before{background:linear-gradient(#05070cb0,transparent 22%,#04050ac9 57%,#040509 99%)}
+  #cts-listen .listen-info{margin:auto 0 0;padding-block:68px 28px}
+  #cts-listen .listen-top span{gap:10px;letter-spacing:.12em}
+  #cts-listen h2{font-size:clamp(38px,11.8vw,68px);margin-bottom:22px}
+  #cts-listen .listen-worlds{justify-content:space-between;gap:6px;padding-inline:4px}
+  #cts-listen .listen-worlds span{display:none}
+  #cts-listen .listen-worlds button{min-width:44px}
+  #cts-listen .listen-worlds img{width:clamp(44px,13vw,60px)}
+  #cts-listen .listen-controls{gap:12px}
+  #cts-listen input{flex:1;min-width:80px}
+  #cts-listen .listen-night{margin-right:50%;white-space:nowrap}
+}
+@media(max-height:520px){
+  #cts-listen .listen-main{padding-block:12px 18px}
+  #cts-listen .listen-info{padding-block:12px}
+  #cts-listen h2{font-size:clamp(29px,5vw,39px);max-width:100%;margin:3px 0 12px}
+  #cts-listen .listen-night{margin-right:0}
+  #cts-listen .listen-worlds{padding-top:12px;justify-content:start;gap:22px}
+  #cts-listen .listen-worlds img{width:42px}
+}
+@media(prefers-reduced-motion:reduce){#cts-listen *{transition:none!important}}

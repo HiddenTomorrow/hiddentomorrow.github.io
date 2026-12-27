@@ -23,3 +23,12 @@ Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and v
 Check the current production commit before branching. Preview the change locally and keep unrelated files out of the commit. After publishing, check [the live collection](https://ctshq.github.io/#projects) and one direct project link, for example [JOY](https://ctshq.github.io/#joi).
 
 [GitHub organisation](https://github.com/ctshq) · [itch.io](https://ctshq.itch.io/) · [YouTube](https://www.youtube.com/@ctshq.studio) · [Contact](mailto:ctshq.studio@gmail.com)
+
+## CTS 2.5 · Media & Timeline
+
+[Timeline](https://ctshq.github.io/#timeline) · [Media](https://ctshq.github.io/#media) · [Press kit](https://ctshq.github.io/CTS-Press-Kit.zip)
+
+- `hq.js` and `hq.css` provide the bilingual timeline, gallery and footer links. Add a milestone in `chapters(en)` using an existing image. Label plans separately from completed work.
+- `sound-hq.js` and `sound-hq.css` extend the existing player. Open the listening room in Media or via the audio panel. Dimming uses a black overlay. A tap or key restores the controls.
+- Share pages keep the existing fragment routes. With a new project, add its static HTML preview, include its id in the preview list in `signature.js` and append its canonical URL to `sitemap.xml`.
+- Never commit analytics exports, credentials, private game builds or internal workspaces to this public site.
