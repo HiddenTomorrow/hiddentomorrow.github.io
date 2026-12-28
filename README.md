@@ -28,7 +28,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and v
 
 Check the current production commit before branching. Preview the change locally and keep unrelated files out of the commit. After publishing, check [the live collection](https://hiddentomorrow.github.io/#projects) and one direct project link, for example [JOY](https://hiddentomorrow.github.io/#joi).
 
-[GitHub organisation](https://github.com/HiddenTomorrow) · [itch.io](https://ctshq.itch.io/) · [YouTube](https://www.youtube.com/@HiddenTomorrowStudio) · [Contact](mailto:ctshq.studio@gmail.com)
+[GitHub organisation](https://github.com/HiddenTomorrow) · [itch.io](https://hiddentomorrow.itch.io/) · [YouTube](https://www.youtube.com/@HiddenTomorrowStudio) · [Contact](mailto:ctshq.studio@gmail.com)
 
 ## CTS 2.5 · Media & Timeline
 

@@ -13,7 +13,7 @@
     const t=i18n(en);
     return `<nav class="hq-foot" aria-label="${t('Więcej o studiu',window.L26("More about the studio","Mehr über das Studio","Meer over de studio"))}">
       <a href="#timeline">${t('Historia studia',window.L26("Studio timeline","Studiogeschichte","Studiogeschiedenis"))}</a><a href="#media">${title('media',en)}</a>
-      <a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} ↓</a>${out('https://ctshq.itch.io/','itch.io')}
+      <a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} ↓</a>${out('https://hiddentomorrow.itch.io/','itch.io')}
       ${out('https://www.youtube.com/@HiddenTomorrowStudio','YouTube')}${out('https://www.instagram.com/hiddentomorrowstudio/','Instagram')}${out('https://www.facebook.com/hiddentomorrowstudio/','Facebook')}
       <a href="mailto:${contact}">${T26('Napisz do studia','Email the studio','Studio kontaktieren','Mail de studio')}</a></nav>`;
   }
