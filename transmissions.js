@@ -223,12 +223,12 @@ Kiedy tworzyłem to miejsce, nie wiedziałem, czy ktokolwiek zechce je odwiedzi�
     }
     tick();
   }
-  function message(){
+  function message(trail=false){
     clearTimeout(arrival);
-    if(state.frequency==='off'){c.open('transmissions');return}
+    if(state.frequency==='off'){c.open('transmissions',trail);return}
     const start=Date.now();
     const tryShow=()=>{
-      if(!muted()){show(true);return}
+      if(!muted()){show(true);if(trail && current)window.Identity31?.signalLink(current.el);return}
       if(Date.now()-start<5500)arrival=setTimeout(tryShow,180)
     };
     tryShow();

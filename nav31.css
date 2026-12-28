@@ -1,0 +1,82 @@
+/* Both labels share one grid cell. Changing the hover copy never shifts controls. */
+#pickTheme .caption31{display:inline-grid;font-weight:inherit;white-space:nowrap;align-items:center}
+#pickTheme .caption31 span,#pickTheme .caption31::after{grid-area:1/1}
+#pickTheme .caption31::after{content:attr(data-hint);opacity:0}
+#pickTheme:focus-visible .caption31 span{opacity:0}
+#pickTheme:focus-visible .caption31::after{opacity:1}
+#pickTheme i{position:relative;flex:none}
+@media(hover:hover) and (pointer:fine){
+  #pickTheme:hover .caption31 span{opacity:0}
+  #pickTheme:hover .caption31::after{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-motion=on] #pickTheme .caption31>*,
+  [data-motion=on] #pickTheme .caption31::after{transition:opacity .2s}
+  [data-motion=on] #pickTheme.flare31 i::before,[data-motion=on] #pickTheme.flare31 i::after{
+    content:"";position:absolute;pointer-events:none;border-radius:100%;
+  }
+  [data-motion=on] #pickTheme.flare31 i::before{
+    inset:-1px;box-shadow:0 0 3px 1px white,0 0 14px 3px var(--ink);
+    animation:corona31 2.25s both;
+  }
+  [data-motion=on] #pickTheme.flare31 i::after{
+    width:1.75em;height:1.75em;top:-.83em;left:calc(50% - .875em);transform-origin:50% calc(50% + .61em);
+    background:radial-gradient(circle,#fff 6%,transparent 36%),radial-gradient(ellipse 52% 5%,white,transparent),radial-gradient(ellipse 6% 45%,white,transparent);
+    filter:drop-shadow(0 0 2px var(--ink));animation:diamond31 2.25s both;
+  }
+  body.ht31-unread #myHT31>span::after{animation:corona31 2s ease-out 2}
+}
+@keyframes corona31{0%,100%{opacity:0}25%{opacity:1}50%{opacity:.55}}
+@keyframes diamond31{0%{opacity:0;transform:rotate(-60deg)}24%{opacity:1;transform:rotate(31deg)}42%{opacity:.9}100%{opacity:0;transform:rotate(118deg)}}
+#myHT31{position:relative;flex:none;display:flex;align-items:center;min-height:44px;font-size:.92em;white-space:nowrap}
+#myHT31>span{display:flex;align-items:center;gap:.45em;position:relative;font-weight:700;border-radius:2em;padding:.5em 1em;border:1px solid color-mix(in srgb,currentColor 53%,transparent)}
+#myHT31:is(:hover,:focus-visible)>span{background:color-mix(in srgb,var(--ink) 17%,transparent);border-color:currentColor}
+body.ht31-unread #myHT31>span::after{content:"";position:absolute;top:-1px;right:3px;border-radius:100%;width:7px;height:7px;background:#67ffd4;box-shadow:0 0 0 1px #063129,0 0 9px #67ffd4}
+.like31{display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;min-height:44px}
+#contact .cts-social .like31{color:#d8dfe9;font-size:14px;gap:8px;margin-left:10px}
+#contact .cts-social .like31::before{content:"";width:1px;height:17px;background:#ffffff42;margin-right:10px}
+body:not(.cinema) #home .sceneTools .like31{font-size:clamp(14px,1vw,22px);border:0;background:none;color:white;text-shadow:0 1px 5px #000b;padding-right:10px}
+body:not(.cinema)[data-theme=genesis]:not([data-light=night]) #home .sceneTools .like31{color:#171410;text-shadow:0 1px 8px white}
+.like31 svg{width:1.3em;height:1.3em}
+.like31:is(:hover,:focus-visible) svg{fill:currentColor}
+body.cinema #home .sceneTools .like31{display:none}
+#social31{width:min(410px,93vw);max-height:92dvh;background:#080e1a;color:white;border:1px solid #ffffff38;border-radius:20px;box-shadow:0 20px 70px #0007}
+#social31>div{padding:clamp(18px,4vw,27px);background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 72%)}
+#social31 header,#social31 a{display:flex;align-items:center;gap:12px}
+#social31 header{font-size:14px;color:#e3e7ed}
+#social31 header>svg{color:var(--accent)}
+#social31 button{font-size:26px;margin:-8px -8px -8px auto;width:44px;height:44px}
+#social31 h2{font-size:clamp(24px,4vw,30px);letter-spacing:-.05em;line-height:1.13;text-wrap:balance;margin:22px 0}
+#social31 a{font-size:clamp(14px,3vw,16px);min-height:52px;border-top:1px solid #ffffff30}
+#social31 a:is(:hover,:focus-visible){color:color-mix(in srgb,var(--accent) 50%,white)}
+#social31 a svg{width:22px;height:22px;flex:none}
+#social31 a span{margin-left:auto}
+@media(max-width:1150px){
+  #mast:not(.floating):has(#myHT31){gap:1.45vw}
+  #mast:not(.floating) #nav{gap:1.4vw}
+  #mast:not(.floating) .quickSound .aud-label{display:none}
+  #myHT31>span{padding:.45em .75em}
+}
+@media(max-width:980px){
+  #pickTheme .caption31{display:none}
+  #mast:not(.floating) #nav{font-size:13px}
+  #mast #pickTheme{min-width:32px;justify-content:center}
+}
+@media(max-width:760px){
+  #mast:not(.floating) #nav{font-size:inherit}
+  #mast:has(#myHT31){gap:clamp(4px,1.8vw,13px)}
+  #myHT31>span{padding:.45em .65em}
+  #myHT31 svg{width:12px}
+  #home .sceneTools .like31{display:none}
+}
+@media(max-width:420px){
+  #myHT31>span{padding:.42em .55em;font-size:13px}
+  #myHT31 svg{display:none}
+  #mast .quickSound .aud-label{display:none}
+}
+@media(max-width:360px){
+  #mast:has(#myHT31){gap:3px;padding-inline:9px}
+  #mast .quickSound{min-width:29px}
+  #contact .cts-social .like31{margin-left:3px;gap:5px;font-size:13px}
+  #contact .cts-social .like31::before{margin-right:5px}
+}

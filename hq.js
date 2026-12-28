@@ -14,8 +14,8 @@
     return `<nav class="hq-foot" aria-label="${t('Więcej o studiu',window.L26("More about the studio","Mehr über das Studio","Meer over de studio"))}">
       <a href="#timeline">${t('Historia studia',window.L26("Studio timeline","Studiogeschichte","Studiogeschiedenis"))}</a><a href="#media">${title('media',en)}</a>
       <a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} ↓</a>${out('https://ctshq.itch.io/','itch.io')}
-      ${out('https://www.youtube.com/@ctshq.studio','YouTube')}${out('https://www.instagram.com/ctshq.studio/','Instagram')}${out('https://www.facebook.com/ctshq.studio/','Facebook')}
-      <a href="mailto:${contact}">${contact}</a></nav>`;
+      ${out('https://www.youtube.com/@HiddenTomorrowStudio','YouTube')}${out('https://www.instagram.com/hiddentomorrowstudio/','Instagram')}${out('https://www.facebook.com/hiddentomorrowstudio/','Facebook')}
+      <a href="mailto:${contact}">${T26('Napisz do studia','Email the studio','Studio kontaktieren','Mail de studio')}</a></nav>`;
   }
   function chapters(en) {
     const t=i18n(en);
@@ -87,7 +87,7 @@
       <div class="hq-pics hq-worlds">${gallery(6,10)}</div></div>
     <div class="hq-block hq-press"><div><p class="kicker">Hidden Tomorrow Studio &nbsp; / &nbsp; PL + EN</p><h2>${t('Dla mediów',window.L26("For the press","Für die Presse","Voor de pers"))}</h2>
       <p class="hq-copy">${t('Archiwalne logo studia, dwie grafiki oraz informacje o studiu i grze Rainpunk 2091 po polsku i angielsku.',window.L26("The original studio logo, two images, and notes on the studio and Rainpunk 2091 in Polish and English.","Das ursprüngliche Studiologo, zwei Bilder und Informationen zum Studio und zu Rainpunk 2091 auf Polnisch und Englisch.","Het oorspronkelijke studiologo, twee beelden en informatie over de studio en Rainpunk 2091 in het Pools en Engels."))}</p>
-      <div class="hq-links"><a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} · ZIP ↓</a><a href="mailto:${contact}">${contact}</a></div></div>
+      <div class="hq-links"><a href="CTS-Press-Kit.zip" download>${t('Press kit · archiwum',window.L26("Press kit · archive","Pressemappe · Archiv","Persmap · archief"))} · ZIP ↓</a><a href="mailto:${contact}">${T26('Napisz do studia','Email the studio','Studio kontaktieren','Mail de studio')}</a></div></div>
       <img src="ht-share.jpg" loading="lazy" alt="Hidden Tomorrow Studio"></div>
     <div class="hq-end"><a href="#projects">${t('Wszystkie projekty',window.L26("All projects","Alle Projekte","Alle projecten"))} →</a><a href="#timeline">${title('timeline',en)} →</a></div>
     <dialog class="hq-view" aria-labelledby="hq-caption">

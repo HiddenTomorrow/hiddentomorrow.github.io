@@ -6,7 +6,9 @@
 
 Agent K’s portfolio in Polish, English, German and Dutch. Explore four animated worlds with their own soundtracks and browse the studio’s projects. The playable game and private development files live separately.
 
-## Hidden Tomorrow Studio 3.0.0
+## Hidden Tomorrow Studio 3.1.0 · Identity
+
+My HT and the apartment terminal share a local visitor profile. The fictional Agent K keypad deliberately accepts no code and grants no privileges. Only failed attempt counts and a local timeout are retained. The seven signals are separate from the original ten discoveries. On release regenerate the sw.js content hashes and byte counts for all new and changed files.
 
 The navigation uses the [HT monogram](ht-a.svg). The introduction and Showcase use the [full studio signature](ht-d.svg). The eclipse, four worlds, nine projects and existing links carry over from Hidden Tomorrow Studio. Keep the original browser storage keys so returning visitors retain their choices. The original press archive and the release notes below document previous editions.
 
@@ -26,7 +28,7 @@ Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and v
 
 Check the current production commit before branching. Preview the change locally and keep unrelated files out of the commit. After publishing, check [the live collection](https://hiddentomorrow.github.io/#projects) and one direct project link, for example [JOY](https://hiddentomorrow.github.io/#joi).
 
-[GitHub organisation](https://github.com/HiddenTomorrow) · [itch.io](https://ctshq.itch.io/) · [YouTube](https://www.youtube.com/@ctshq.studio) · [Contact](mailto:ctshq.studio@gmail.com)
+[GitHub organisation](https://github.com/HiddenTomorrow) · [itch.io](https://ctshq.itch.io/) · [YouTube](https://www.youtube.com/@HiddenTomorrowStudio) · [Contact](mailto:ctshq.studio@gmail.com)
 
 ## CTS 2.5 · Media & Timeline
 

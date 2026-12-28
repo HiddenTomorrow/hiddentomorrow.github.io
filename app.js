@@ -226,7 +226,7 @@ function showSettings(){
   <select id="qualitySelect">${qualities.map((v,i)=>`<option value="${v}" ${quality===v?'selected':''}>${['Auto',window.L26("Eco","Öko","Eco"),window.L26("Balanced","Ausgewogen","Evenwichtig"),window.L26("Cinematic","Kino","Filmisch")][i]}</option>`).join('')}</select>
   <button data-action="motion"></button><span class="reduceHelp">${motion.matches?t('Ustawienia systemu',window.L26("System setting","Systemeinstellung","Systeeminstelling")):''}</span>
   <button data-action="sound" class="musicSwitch"></button><div class="rangeRow"><input id="volume" type="range" min="0" max="100" step="1" value="${volume}" aria-label="${t('Głośność',window.L26("Volume","Lautstärke","Volume"))}"><output for="volume">${volume}%</output></div>
-  </div><button class="send-scene" data-go26="home">My HT <span aria-hidden="true">→</span></button><button class="send-scene"  data-action="share-world">${icon('share')}${t('Udostępnij świat',window.L26("Share world","Welt teilen","Wereld delen"))} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety',window.L26("Wallpapers","Hintergründe","Achtergronden"))} ${icon('download')}</span></div>`;
+  </div><button class="send-scene"  data-action="share-world">${icon('share')}${t('Udostępnij świat',window.L26("Share world","Welt teilen","Wereld delen"))} · ${worlds[theme].name}</button><div class="prefFooter"><small id="audioInfo" role="status"></small><span>${t('Tapety',window.L26("Wallpapers","Hintergründe","Achtergronden"))} ${icon('download')}</span></div>`;
   updateWallpaper();motionUI();soundUI();settings.showModal();
 }
 document.addEventListener('input',e=>{
@@ -459,6 +459,7 @@ async function changeWorld(key,automatic=false){
     try{await art.decode()}catch{return}
     if(automatic&&(tourVersion!==version||document.hidden))return;
     const stage=$('.vista'), animated=!quiet&&stage&&scrollY<100;
+    const firstManual=!automatic&&!Locale26.read('worlds',[]).includes(key);
     const before=theme;
     if(animated){
       mask.dataset.to=key;mask.dataset.from=before;mask.dataset.light=lightFor(key);
@@ -471,6 +472,7 @@ async function changeWorld(key,automatic=false){
     if(sound)audio();
     if(animated&&stage.isConnected)await passage.reveal();
     else if(!quiet)main.animate([{opacity:.63},{opacity:1}],{duration:380});
+    if(firstManual)window.Identity31?.discovered();
   }finally{
     passage?.destroy();switching=false;
     if(requested){const next=requested;requested=null;changeWorld(next)}
@@ -683,7 +685,7 @@ window.addEventListener('hashchange',()=>{if(cinema)cinematic(false);skip();$('#
 window.Deck26={
  toggle:musicChoice, get active(){return sound},get theme(){return theme},get cinema(){return cinema},
  get busy(){return switching||touring},get quality(){return quality},
- step(k){return changeWorld(k,true)},track(k){showTrack=k;if(sound)audio()},
+ chooseWorld:changeWorld, step(k){return changeWorld(k,true)},track(k){showTrack=k;if(sound)audio()},
  prepare(){const moving=cinema&&!!(document.fullscreenElement||document.webkitFullscreenElement);stopTour();if(cinema)cinematic(false,false,moving);menu(false);CTSPlayer.close();return moving},
  autoEco(){if(quality==='auto'&&!cinema){C26.eco=true;apply()}}
 };

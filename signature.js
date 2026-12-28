@@ -49,9 +49,9 @@ window.Signature=(()=>{
       </style>
       <nav aria-label="${en?window.L26("HT social media","HT in den sozialen Medien","HT op sociale media"):'Media społecznościowe HT'}">
       ${[
-        ['Instagram','https://www.instagram.com/ctshq.studio/','<rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r=".65" fill="currentColor"/>'],
-        ['Facebook','https://www.facebook.com/ctshq.studio/','<path stroke="none" fill="currentColor" d="M14 23v-10h3.5l.55-4H14V6.6C14 5.3 14.5 5 16 5h2.2V1.4C17.3 1.2 16.3 1 15 1c-3.5 0-5.4 2-5.4 5.5V9H6v4h3.6v10Z"/>'],
-        ['YouTube','https://www.youtube.com/@ctshq.studio','<rect x="1.5" y="5" width="21" height="14" rx="4.4"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke="none"/>']
+        ['Instagram','https://www.instagram.com/hiddentomorrowstudio/','<rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r=".65" fill="currentColor"/>'],
+        ['Facebook','https://www.facebook.com/hiddentomorrowstudio/','<path stroke="none" fill="currentColor" d="M14 23v-10h3.5l.55-4H14V6.6C14 5.3 14.5 5 16 5h2.2V1.4C17.3 1.2 16.3 1 15 1c-3.5 0-5.4 2-5.4 5.5V9H6v4h3.6v10Z"/>'],
+        ['YouTube','https://www.youtube.com/@HiddenTomorrowStudio','<rect x="1.5" y="5" width="21" height="14" rx="4.4"/><path d="M10 9v6l5-3Z" fill="currentColor" stroke="none"/>']
       ].map(([name,url,shape])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="HT · ${name}" title="${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${shape}</svg></a>`).join('')}
       </nav>`;
     $('.footBottom').after(bar);

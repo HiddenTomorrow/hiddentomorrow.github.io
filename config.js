@@ -3,7 +3,7 @@ window.ctsPair26 = (pl, en, de, nl) => Object.defineProperty([pl, en], 1, {
   enumerable:true, configurable:true, get(){return window.L26?.(en,de,nl) ?? en}
 });
 window.CTS = {
- version:"3.0.0",goatCode:"ctshq",brand:"Hidden Tomorrow Studio",short:"HT",author:"Agent K",logo:"",
+ version:"3.1.0",goatCode:"ctshq",brand:"Hidden Tomorrow Studio",short:"HT",author:"Agent K",logo:"",
  github:"https://github.com/HiddenTomorrow",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{

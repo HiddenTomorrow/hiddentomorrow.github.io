@@ -13,7 +13,12 @@
   const panes = (t) => ({
     archive:t('Archiwum wspomnień',window.L26("Memory archive","Erinnerungsarchiv","Herinneringenarchief")),
     projects:t('Projekty studia',window.L26("Studio projects","Studioprojekte","Studioprojecten")),
-    whoami:t('Proces twórczy',window.L26("Creative process","Kreativprozess","Creatief proces")),
+    hello:T26('Połączenie nawiązane','Connection established','Verbindung hergestellt','Verbinding gemaakt'),
+    whoami:T26('Twój profil','Your profile','Dein Profil','Je profiel'),
+    signal:T26('Źródło sygnału','Signal source','Signalquelle','Signaalbron'),
+    '0217':'Rainpunk 2091',
+    'agent k':T26('Tożsamość twórcy','Founder identity','Identität des Gründers','Identiteit van de oprichter'),
+    process:t('Proces twórczy',window.L26("Creative process","Kreativprozess","Creatief proces")),
     future:t('Sygnał z przyszłości',window.L26("Signal from the future","Signal aus der Zukunft","Signaal uit de toekomst")),
     help:t('Wpisz polecenie lub wybierz je z listy.',window.L26("Type a command or choose one from the list.","Gib einen Befehl ein oder wähle einen aus der Liste.","Typ een opdracht of kies er een uit de lijst.")),
     warsaw:t('Pierwsza Warszawa',window.L26("The first Warsaw","Warschau im ersten Entwurf","De eerste versie van Warschau")),
@@ -22,10 +27,10 @@
     scene:t('Próba sceny',window.L26("Scene study","Szenenstudie","Scènestudie")),
     eclipse:'Eclipse'
   });
-  const commands = ['archive','projects','whoami','scene','rainpunk','city','future','exit'];
+  const commands = ['hello','whoami','archive','projects','process','scene','rainpunk','city','future','agent k','exit'];
   const commandButton = (id,label=id) => `<button type="button" data-apt-cmd="${html(id)}">${label}</button>`;
   window.apartmentHTML = function apartmentHTML(en){
-    const t = translate(en), process = panes(t).whoami, studio=window.CTS.studio;
+    const t = translate(en), process = panes(t).process, studio=window.CTS.studio;
     const terminal = t('Otwórz terminal',window.L26("Open terminal","Terminal öffnen","Terminal openen"));
     const city = t('Zobacz panoramę Warszawy',window.L26("View the Warsaw skyline","Blick auf die Skyline von Warschau","Bekijk de skyline van Warschau"));
     const dismiss = t('Zamknij',window.L26("Close","Schließen","Sluiten"));
@@ -36,7 +41,7 @@
         <canvas aria-hidden="true"></canvas>
         <button type="button" class="apt-window" data-apt-cmd="city" aria-label="${city}" aria-haspopup="dialog" title="${city}"></button>
         <button type="button" class="apt-dot apt-monitor" data-apt-cmd="archive" aria-label="Monitor · ${terminal}" aria-haspopup="dialog" title="${terminal}"></button>
-        <button type="button" class="apt-dot apt-holo" data-apt-cmd="whoami" aria-label="${window.L26("Hologram","Hologramm","Hologram")} · ${process}" aria-haspopup="dialog" title="${process}"></button>
+        <button type="button" class="apt-dot apt-holo" data-apt-cmd="process" aria-label="${window.L26("Hologram","Hologramm","Hologram")} · ${process}" aria-haspopup="dialog" title="${process}"></button>
         <button type="button" class="portal" data-action="portal" aria-label="${t('Znak HT',window.L26("HT emblem","HT-Emblem","HT-embleem"))}"></button>
       </div>
       <p class="apt-clock">${t('Czas lokalny',window.L26("Local time","Ortszeit","Lokale tijd"))} <time></time></p>
@@ -52,21 +57,22 @@
         <p class="apt-intro">${html(studio.bio[+en])} <span>${html(studio.ai[+en])}</span></p>
         <div class="apt-actions">
           <button type="button" data-apt-cmd="archive" aria-haspopup="dialog">${terminal} ${ne}</button>
-          <button type="button" data-apt-cmd="whoami" aria-haspopup="dialog">${process} ${down}</button>
+          <button type="button" data-apt-cmd="process" aria-haspopup="dialog">${process} ${down}</button>
         </div>
       </div>
       <button type="button" class="apt-sound tool" data-action="sound" aria-label="${t('Muzyka',window.L26("Music","Musik","Muziek"))}"></button>
       <dialog id="apt-terminal" aria-labelledby="apt-name">
         <div class="apt-screen">
-          <header><span id="apt-name" lang="en">HT Terminal</span><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
+          <header><span id="apt-name" lang="en">HT Terminal</span><button type="button" class="apt-my31" data-apt-cmd="myht">My HT ↗</button><button type="button" aria-label="${dismiss}" data-apt-cmd="exit" autofocus>${close}</button></header>
           <div class="apt-desktop">
             <div class="apt-cli">
-              <p>${t('Witaj, Agencie K.',window.L26("Welcome, Agent K.","Willkommen, Agent K.","Welkom, Agent K."))}</p>
+              <p class="apt-greeting31"></p>
               <div role="status" aria-atomic="true"></div>
               <form autocomplete="off">
                 <input aria-label="${t('Polecenie terminala',window.L26("Terminal command","Terminalbefehl","Terminalopdracht"))}" placeholder="HELP" autocomplete="off" spellcheck="false" maxlength="40" autocapitalize="characters" enterkeyhint="go">
                 <button type="submit" aria-label="${t('Wykonaj polecenie',window.L26("Run command","Befehl ausführen","Opdracht uitvoeren"))}">${enter}</button>
               </form>
+              <aside class="apt-trail31"></aside>
             </div>
             <div class="apt-panel" role="region" aria-label="${t('Zawartość terminala',window.L26("Terminal results","Terminalausgabe","Terminaluitvoer"))}"></div>
           </div>
@@ -90,6 +96,34 @@
     const links = (id,label) => `<a href="#${id}">${label} ${ne}</a>`;
     const credit = (name,body) => `<div class="apt-credit"><strong>${name}</strong><p>${body}</p></div>`;
     switch(command) {
+      case 'hello':
+        return story('ht-guest',T26(
+          'Ktoś stoi nad jeziorem. Podnosisz rękę. Postać po drugiej stronie odpowiada, zanim zdążysz pomachać. Sprawdź, co wróci, gdy wyślesz ECHO.',
+          'Someone stands by the lake. You raise a hand. The figure on the far shore waves first. Send an ECHO and see what comes back.',
+          'Jemand steht am See. Du hebst die Hand. Die Gestalt am anderen Ufer winkt zuerst. Sende ein ECHO und warte auf die Antwort.',
+          'Er staat iemand aan het meer. Je steekt je hand op. De figuur aan de overkant zwaait als eerste. Stuur een ECHO en luister naar het antwoord.'
+        ));
+      case 'whoami':
+        return `<article class="apt-story">${photo('ht-guest')}
+          <div class="apt-credit"><strong class="apt-nick31"></strong><span>◉ ${html(window.CTS.worlds[document.body.dataset.theme]?.name)}</span></div>
+          <p>${T26('To imię zna tylko ta przeglądarka. W My HT czekają Twoja kolekcja i historia odkryć.','Only this browser knows your name. Find your collection and discoveries in My HT.','Nur dieser Browser kennt deinen Namen. In My HT findest du deine Sammlung und deine Entdeckungen.','Alleen deze browser kent je naam. In My HT vind je je verzameling en ontdekkingen.')}</p>
+          <div>${commandButton('process',titles.process)}${commandButton('myht','My HT ↗')}</div></article>`;
+      case 'signal':
+        return `<article class="apt-story"><div class="apt-sonar31">${photo('ocean')}<span>DEEP OCEAN</span></div>
+          <p>${document.body.dataset.theme==='ocean' ? T26(
+            'Pod wodą dzwoni telefon. Wyświetlacz pokazuje 02:17. Wpisz cztery cyfry bez dwukropka.',
+            'A phone rings underwater. The display reads 02:17. Enter four digits without the colon.',
+            'Unter Wasser klingelt ein Telefon. Auf dem Display steht 02:17. Gib die vier Ziffern ohne Doppelpunkt ein.',
+            'Onder water gaat een telefoon. Het scherm toont 02:17. Voer de vier cijfers zonder dubbele punt in.'
+          ):T26('Sygnał dochodzi spod powierzchni. Przejdź do Deep Ocean i odczytaj godzinę.','The signal comes from below the surface. Switch to Deep Ocean to read the time.','Das Signal kommt von unterhalb der Oberfläche. Wechsle zu Deep Ocean und lies die Uhrzeit ab.','Het signaal komt van onder het oppervlak. Ga naar Deep Ocean en lees de tijd af.')}</p>
+          <div>${back}</div></article>`;
+      case '0217':
+        return story('city',T26(
+          'Warszawa, 02:17. Odbierasz. „Nie odkładaj słuchawki. Za chwilę zrobię zdjęcie”. Telefon błyska. Na ekranie widzisz swój pokój. Jutro. Sprawdź FUTURE.',
+          'Warsaw, 02:17. You answer. “Stay on the line. I’m taking a picture.” A flash. Your room fills the screen. Tomorrow. Check FUTURE.',
+          'Warschau, 02:17. Du nimmst ab. „Bleib dran. Ich mache ein Foto.“ Ein Blitz. Dein Zimmer erscheint auf dem Display. Morgen. Prüfe FUTURE.',
+          'Warschau, 02:17. Je neemt op. ‘Blijf aan de lijn. Ik maak een foto.’ Een flits. Je kamer verschijnt op het scherm. Morgen. Bekijk FUTURE.'
+        ),links('rainpunk','Rainpunk 2091'));
       case 'echo':
         return story('horizon',t('Zdejmij czerwoną kurtkę. Powieś ją na krześle. Widzisz teraz jezioro za oknem? Dobrze. To znaczy, że już jesteś w domu. Tylko proszę, nie gaś lampy. Ktoś po drugiej stronie wciąż szuka drogi.',window.L26("Take off the red jacket. Hang it on the chair. Can you see the lake through the window now? Good. That means you’re home. Please leave the lamp on. Someone across the water is still looking for a way back.","Zieh die rote Jacke aus. Häng sie über den Stuhl. Siehst du jetzt den See vor dem Fenster? Gut. Dann bist du zu Hause. Lass bitte die Lampe an. Am anderen Ufer sucht noch jemand den Weg zurück.","Trek je rode jas uit. Hang hem over de stoel. Zie je nu het meer als je uit het raam kijkt? Mooi. Dan ben je thuis. Laat alsjeblieft de lamp aan. Aan de overkant zoekt iemand nog de weg terug.")),links('contact',t('Wróć nad jezioro',window.L26("Return to the lake","Zurück zum See","Terug naar het meer"))));
       case 'scene':
@@ -98,7 +132,7 @@
           ${credit(t('A · Odbiera',window.L26("A · Pick up","A · Sie nimmt ab","A · Ze neemt op")),t('„Podejdź do okna”. W budynku naprzeciwko gasną wszystkie światła naraz.',window.L26("“Go to the window.” Every light in the building across the street goes out at once.","„Geh zum Fenster.“ Im Haus gegenüber gehen alle Lichter gleichzeitig aus.","‘Loop naar het raam.’ In het gebouw aan de overkant gaan alle lichten tegelijk uit.")))}
           ${credit(t('B · Czeka',window.L26("B · Wait","B · Sie wartet","B · Ze wacht")),t('Dzwonek milknie. Teraz słychać go w szufladzie.',window.L26("The phone goes quiet. Now the ringing is coming from the drawer.","Das Telefon verstummt. Jetzt kommt das Klingeln aus der Schublade.","De telefoon valt stil. Nu komt het gerinkel uit de la.")))}
           <p>${t('Gdybym wybrał drugi wariant, z Astrą sprawdziłbym w prototypie, jak długo powinna trwać cisza między dzwonkami.',window.L26("If I picked the second version, I’d work with Astra on a prototype to test how long the silence between rings should last.","Würde ich die zweite Variante wählen, würde ich mit Astra in einem Prototyp testen, wie lange die Stille zwischen den Klingeltönen dauern sollte.","Als ik de tweede versie koos, zou ik met Astra in een prototype testen hoelang het stil moet blijven voordat de telefoon weer overgaat."))}</p>
-          <div>${commandButton('whoami',titles.whoami)}${links('rainpunk','Rainpunk 2091')}</div></article>`;
+          <div>${commandButton('process',titles.process)}${links('rainpunk','Rainpunk 2091')}</div></article>`;
       case 'archive':
         return `<div class="apt-memories">${tile('warsaw',0,'city')}${tile('origins',1,'horizon')}${tile('eclipse',2,'eclipse')}</div>`;
       case 'warsaw':
@@ -119,7 +153,7 @@
       }
       case 'eclipse':
         return story('eclipse',t('W czwartym świecie HT pierścień można znaleźć na niebie. Przez krótką chwilę zza tarczy przebija się światło. Dopiero wtedy widać, dokąd prowadzi droga przez góry.',window.L26("In the fourth world of HT, look to the sky for the ring. For a moment, light escapes around the rim of the eclipse and reveals the path through the mountains.","In der vierten Welt von HT findest du den Ring am Himmel. Für einen Augenblick bricht Licht am Rand der dunklen Scheibe hervor. Erst dann siehst du den Weg durch die Berge.","In de vierde wereld van HT vind je de ring aan de hemel. Heel even breekt het licht langs de rand van de donkere schijf. Pas dan zie je de weg door de bergen.")),links('home',t('Wybierz świat',window.L26("Choose a world","Welt wählen","Kies een wereld"))));
-      case 'whoami':
+      case 'process':
         return `<div>${credit(author(),t('Prowadzę jednoosobowe studio. Piszę scenariusze, układam zasady gry i wybieram kadry. Sam decyduję, co trafi do graczy.',window.L26("I run a one-person studio. I write the scripts, design the rules and choose the shots. I decide what reaches the players.","Ich leite das Studio allein. Ich schreibe die Geschichten, entwerfe die Spielregeln und wähle die Bilder aus. Ich entscheide, was die Spieler zu sehen bekommen.","Ik run de studio in mijn eentje. Ik schrijf de scenario’s, bedenk de spelregels en kies de beelden. Ik beslis wat de spelers te zien krijgen.")))}
         ${credit(window.L26("Astra · AI","Astra · KI","Astra · AI"),t('Z Astrą przekładam pomysły na kod, projektuję obrazy i pracuję nad brzmieniem każdego świata.',window.L26("With Astra I turn ideas into code, design visuals and shape the sound of each world.","Mit Astra setze ich Ideen in Code um, gestalte Bilder und entwickle den Klang jeder Welt.","Met Astra zet ik ideeën om in code, ontwerp ik beelden en geef ik elke wereld een eigen geluid.")))}
         ${credit(window.L26("Neon · AI","Neon · KI","Neon · AI"),t('Z Neonem sprawdzam inne wersje scen. Co zmieni się w historii, jeśli bohaterka nie odbierze telefonu?',window.L26("I work with Neon to explore other versions of a scene. How does the story change if the protagonist never picks up the phone?","Mit Neon probiere ich andere Fassungen einer Szene aus. Was ändert sich an der Geschichte, wenn die Hauptfigur nicht ans Telefon geht?","Met Neon verken ik andere versies van een scène. Wat verandert er aan het verhaal als de hoofdpersoon de telefoon niet opneemt?")))}<div class="apt-story">${commandButton('scene',t('Sprawdź oba warianty →',window.L26("Explore both versions →","Beide Varianten entdecken →","Ontdek beide versies →")))}</div></div>`;
@@ -160,9 +194,33 @@
     terminal.addEventListener('close',dismissRing);
     function dismissCity(){endCity?.();endCity=null}
     city.addEventListener('close',dismissCity);
-    function run(command) {
+    const trail=terminal.querySelector('.apt-trail31');
+    function updateIdentity(command) {
+      const identity=window.Identity31;
+      const name=identity?.nick()||T26('gościu','guest','Gast','gast');
+      terminal.querySelector('.apt-greeting31').textContent=T26('Witaj, ','Welcome, ','Willkommen, ','Welkom, ')+name+'.';
+      const profile=panel.querySelector('.apt-nick31');
+      if(profile)profile.textContent=name;
+      if(!identity)return;
+      const next=identity.next();
+      const direct={hello:'echo',echo:'message',signal:document.body.dataset.theme==='ocean'?'0217':'ocean', '0217':'future', future:'agent k'};
+      const key=next==='finale'?next:(Object.hasOwn(direct,command)?direct[command]:next);
+      const label=key==='ocean'?'Deep Ocean':key==='finale'?T26('Finał','Finale','Finale','Finale'):key.toUpperCase();
+      trail.innerHTML=`<span>${T26('Sekrety','Secrets','Geheimnisse','Geheimen')} · ${identity.count()}/7</span>${commandButton(key,html(label)+' →')}`;
+    }
+    function run(command='archive') {
+      const identity=window.Identity31;
+      if(identity) {
+        const transitions={'agent k':'agent',myht:'open',ocean:'ocean',finale:'finale'};
+        if(Object.hasOwn(transitions,command)){
+          if(command==='finale'&&identity.count()<7)command='help';
+          else{terminal.close();identity[transitions[command]]();return}
+        }
+        const secret={hello:1,echo:2,message:3,signal:4,'0217':5,future:6};
+        if(Object.hasOwn(secret,command))identity.award(secret[command]);
+      }
       if(C26.command(command,terminal))return;
-      if(command==='ai')command='whoami';
+      if(command==='ai')command='process';
       if(command==='status')command='projects';
       if(command==='exit') {if(city.open)city.close();else terminal.close();return}
       if(command==='city'){
@@ -174,6 +232,7 @@
       if(project){
         if(!terminal.open)terminal.showModal();
         dismissRing();
+        updateIdentity(command);
         const title=html(project.name), href=html(project.id);
         const progress=Number.isFinite(project.progress)?' · '+project.progress+'%':'';
         const label=html(project.status[+en])+progress;
@@ -194,6 +253,7 @@
       dismissRing();
       status.innerHTML=`<p>${key.toUpperCase()}</p><span>${label}</span>`;
       panel.innerHTML=terminalContent(key,t,titles,en);
+      updateIdentity(key);
       if(key==='origins'&&document.body.dataset.motion!=='off'&&document.body.dataset.quality!=='eco'){
         try{ring=window.createRing?.(panel.querySelector('canvas'),{
           color:[1,.025,.05],motion:.8,scale:1.55,speed:1,detail:false,fps:24
@@ -208,7 +268,10 @@
       const link=event.target.closest('a');
       if(link&&terminal.open&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)terminal.close();
       const button=event.target.closest('[data-apt-cmd]');
-      if(button)run(button.dataset.aptCmd);
+      if(button) {
+        if(!terminal.open)terminal.classList.toggle('apt-orb31',button.classList.contains('apt-holo'));
+        run(button.dataset.aptCmd);
+      }
     }
     function enterCommand(event) {
       event.preventDefault();
@@ -224,12 +287,15 @@
       pos=Math.min(history.length,Math.max(pos+(event.key==='ArrowUp'?-1:1),0));
       input.value=history[pos]||'';
     }
+    const open=command=>{terminal.classList.remove('apt-orb31');run(command)};
+    window.openTerminal31=open;
     root.addEventListener('click',click);
     form.addEventListener('submit',enterCommand);
     input.addEventListener('keydown',recall);
     function closeAll(){city.close();terminal.close()}
     window.addEventListener('hashchange',closeAll);
     return ()=>{
+      if(window.openTerminal31===open)delete window.openTerminal31;
       closeAll();
       dismissRing();
       dismissCity();

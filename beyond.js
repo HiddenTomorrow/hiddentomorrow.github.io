@@ -1,4 +1,4 @@
-/* HT 3.0.0 · New Identity. State lives in this browser only. */
+/* HT 3.1.0 · Identity. State lives in this browser only. */
 window.C26=(()=>{
 'use strict';
 const t=T26, {read,write}=Locale26,$=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
@@ -30,17 +30,17 @@ const labels=()=>({
 const closeLabel=()=>t('Zamknij','Close','Schließen','Sluiten');
 const nav=(k,detail='')=>`<button class="b26-choice" data-go26="${k}"><span>${labels()[k]}</span><small>${detail}</small><i>↗</i></button>`;
 const nextLabel=()=>t('Odkryj inną rzeczywistość','Explore another reality','Entdecke eine andere Realität','Ontdek een andere werkelijkheid');
-const commands={'agent k':'transmissions',message:'message',inbox:'inbox',settings:'home',favorites:'favorites',discoveries:'discoveries',showcase:'show'};
+const commands={'transmissions':'transmissions',message:'message',inbox:'inbox',settings:'home',favorites:'favorites',discoveries:'discoveries',showcase:'show'};
 const help=()=>Object.entries(commands).map(([k,v])=>`<button data-apt-cmd="${k}"><b>${k.toUpperCase()}</b> ${labels()[v]}</button>`).join('');
 function command(k,terminal){
  award(5);if(k==='archive')award(4);
  if(!Object.hasOwn(commands,k))return false;
- terminal.close();open(commands[k]);return true
+ terminal.close();open(commands[k],k==='message');return true
 }
 function pulse(){
  const v=t('światy','worlds','Welten','werelden'), l=t('języki','languages','Sprachen','talen'), n=+(document.documentElement.lang!=='pl');
  const pad=x=>String(x).padStart(2,'0');
- return `<div class="b26-pulse"><span>${pad(Object.keys(cfg.worlds).length)} ${v} &nbsp;·&nbsp; ${pad(Locale26.codes.length)} ${l}</span><a href="#timeline">27.12.2026 · HT 3.0.0 ↗</a></div>
+ return `<div class="b26-pulse"><span>${pad(Object.keys(cfg.worlds).length)} ${v} &nbsp;·&nbsp; ${pad(Locale26.codes.length)} ${l}</span><a href="#timeline">28.12.2026 · HT 3.1.0 ↗</a></div>
  <details class="pulse26-list"><summary>${pad(projects.filter(p=>['concept','research'].includes(p.phase)).length)} ${t('koncepcji, w tym badania nad NEXUS','concepts, including NEXUS research','Konzepte, inklusive NEXUS-Forschung','concepten, met inbegrip van NEXUS-onderzoek')}</summary>
  ${projects.map(p=>`<a href="#${p.id}"><strong>${p.name}</strong><span>${(p.id==='rainpunk'?p.roadmap[p.stage]:p.status)[n]}${Number.isFinite(p.progress)?' · '+p.progress+'%':''}</span></a>`).join('')}</details>`
 }
@@ -81,16 +81,17 @@ function home(){
  ${last?`<small class="b26-label">${back()}</small>${thumb(last)}`:''}
  ${ch?nav('resume','0'+(ch+1)+' / 07'):''}
  <label class="b26-choice">${Locale26.label()}<select id="lang26-select">${Locale26.options()}</select></label>
- ${nav('favorites',list('favorites').length)}${nav('discoveries',list('discoveries').length+' / 10')}
- ${['transmissions','inbox','themes','sound','experience','offline','about','privacy'].map(k=>nav(k)).join('')}
- <small class="b26-label">HT 3.0.0 &nbsp; / &nbsp; New Identity</small>`
+ ${nav('discoveries',list('discoveries').length+' / 10')}
+ ${['transmissions','inbox','sound','experience','offline','about','privacy'].filter(k=>k!=='privacy'||$('.privacy')).map(k=>nav(k)).join('')}
+ <small class="b26-label">HT 3.1.0 &nbsp; / &nbsp; Identity</small>`
 }
 function jump(ch){
  const rows=all('.hq-chapter');if(!rows[ch])return;
  const y=rows[ch].getBoundingClientRect().top+scrollY-innerHeight*(innerWidth<=720?.5:.23);
  scrollTo({top:y,behavior:'instant'});chapter(ch);
 }
-function open(k='home'){
+function open(k='home',trail=false){
+ dialog.classList.remove('profile31');
  window.Transmissions?.hide();CTSPlayer.close();
  for(const d of all('dialog[open]'))if(d!==dialog)d.close();
  if(['show','themes','sound','message','privacy','resume'].includes(k)){
@@ -98,8 +99,8 @@ function open(k='home'){
   if(k==='show'){Showcase26.open(Deck26.prepare())}
   if(k==='themes')$('#pickTheme').click();
   if(k==='sound')CTSSound.open();
-  if(k==='message')Transmissions.message();
-  if(k==='privacy'){$('.privacy').open=true;$('.privacy summary').focus();$('.privacy').scrollIntoView({block:'center'})}
+  if(k==='message')Transmissions.message(trail);
+  if(k==='privacy'&&$('.privacy')){$('.privacy').open=true;$('.privacy summary').focus();$('.privacy').scrollIntoView({block:'center'})}
   if(k==='resume'){const ch=read('chapter',0);if(location.hash!=='#timeline')location.hash='timeline';setTimeout(()=>jump(ch),120)}
   return
  }
@@ -108,12 +109,14 @@ function open(k='home'){
  if(k==='inbox')Transmissions.inbox(box);
  else if(k==='transmissions'){box.innerHTML=nav('message')+nav('inbox')+'<div></div>';Transmissions.settings(box.lastElementChild)}
  else if(k==='offline')Offline26.panel(box);
- else if(k==='about')box.innerHTML='<small>HT 3.0.0 · New Identity</small>'+message()+'<a class="b26-action" href="#timeline">'+labels().resume+' →</a>';
- else if(k==='experience')box.innerHTML=controls()+nav('themes',t('Animacje i jakość','Motion and quality','Animationen und Qualität','Animaties en kwaliteit'));
+ else if(k==='about')box.innerHTML='<small>HT 3.1.0 · Identity</small>'+message()+'<a class="b26-action" href="#timeline">'+labels().resume+' →</a>';
+ else if(k==='experience')box.innerHTML=controls();
  else if(k==='discoveries')box.innerHTML=milestones();
  else if(k==='favorites'){
   box.innerHTML=list('favorites').map(get).filter(Boolean).map(p=>'<div class="b26-fav">'+thumb(p)+fav(p)+'</div>').join('')||'<p>'+t('Na karcie projektu wybierz „Dodaj do kolekcji”.','Choose “Add to collection” on a project page.','Wähle auf einer Projektseite „Zur Sammlung“.','Kies op een projectpagina ‘Bewaar in collectie’.')+'</p><a class="b26-action" href="#projects">'+t('Projekty','Projects','Projekte','Projecten')+' →</a>'
- }else box.innerHTML=home();
+ }else if (window.Identity31) Identity31.mount(box,home());
+ else box.innerHTML=home();
+ if(trail && k==='transmissions')window.Identity31?.signalLink(box);
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;dialog.querySelector('[data-close26]').focus({preventScroll:true})
 }
