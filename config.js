@@ -4,7 +4,7 @@ window.ctsPair26 = (pl, en, de, nl) => Object.defineProperty([pl, en], 1, {
 });
 window.CTS = {
  version:"3.0.0",goatCode:"ctshq",brand:"Hidden Tomorrow Studio",short:"HT",author:"Agent K",logo:"",
- github:"https://github.com/ctshq",email:"",
+ github:"https://github.com/HiddenTomorrow",email:"",
  // Studio copy, images, world and film timings. Polish first, English second.
  studio:{
   role:window.ctsPair26('Założyciel i dyrektor kreatywny','Founder & creative director', "Gründer und Kreativdirektor", "Oprichter en creatief directeur"),

@@ -3,7 +3,7 @@
 window.Signature=(()=>{
   'use strict';
   const $=s=>document.querySelector(s), cfg=window.CTS;
-  const dialog=$('#send'), site='https://ctshq.github.io/';
+  const dialog=$('#send'), site='https://hiddentomorrow.github.io/';
   const up=document.createElement('button');
   up.className='orbit-up';up.type='button';up.inert=true;
   up.innerHTML='<svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="20" pathLength="1"/><path d="M22 30V14m-7 7 7-7 7 7" stroke-width="1.7"/></svg>';
@@ -107,7 +107,7 @@ window.Signature=(()=>{
     dialog.showModal();
   }
   // Enable only after the owner has registered and verified the private dashboard.
-  const configured=location.hostname==='ctshq.github.io'&&/^[a-z0-9][a-z0-9-]*$/.test(cfg.goatCode||'');
+  const configured=location.hostname==='hiddentomorrow.github.io'&&/^[a-z0-9][a-z0-9-]*$/.test(cfg.goatCode||'');
   let allowed=false,queue=[],loading=false;
   try{allowed=configured&&localStorage.getItem('cts:metrics')==='yes'}catch{}
   function count(hit){
