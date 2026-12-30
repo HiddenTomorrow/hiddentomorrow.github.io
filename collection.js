@@ -19,10 +19,12 @@
   }
   function card(p,i,en){
     const hue=/^#[0-9a-f]{6}$/i.test(p.color)?`style="--hue:${p.color}"`:"";
-    return `<a ${hue} data-project="${esc(p.id)}" href="#${esc(p.id)}">
+    const active=p.id===cfg.activeProject;
+    const label=window.T26('Teraz tworzymy','In focus','Im Fokus','Nu in beeld');
+    return `<a ${hue} ${active?'data-in-focus':''} data-project="${esc(p.id)}" href="#${esc(p.id)}">
       <div class="poster">
         <img loading="lazy" src="${esc(p.image)}" alt="">
-        <span class="cs-index" aria-hidden="true">${count(i+1)}</span>
+        ${active?`<span aria-hidden="true" class="cs-active-light"></span><span class="cs-active"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13 7 6 9 8 14c-2-1-2-3-2-4C0 18 7 23 12 23s9-4 9-9c0-4-3-8-6-10 2 4 0 6 0 6C15 6 14 3 12 1Z"/><path fill="#582811" d="M12 12c.5 2-3 4-3 6a3 3 0 0 0 6 0c0-2-1-4-3-6Z"/></svg>${esc(label)}</span>`:`<span class="cs-index" aria-hidden="true">${count(i+1)}</span>`}
         <span class="launch">${arrow}</span>
         <h3>${esc(p.name)}</h3>
         <div class="cs-reveal"><p>${tr(p.hook,en)}</p><strong>${en?window.L26("Explore project","Zum Projekt","Bekijk het project"):'Odkryj projekt'} ${arrow}</strong></div>
@@ -66,7 +68,7 @@
   window.projectRoadmap = (p,en) => {
     if(!p.roadmap?.length)return '';
     const value=percent(p);
-    return `<details class="cs-road" data-project="${esc(p.id)}">
+    return `<details class="cs-road" ${p.id===cfg.activeProject?'open':''} data-project="${esc(p.id)}">
       <summary><strong>${en?window.L26("Project roadmap","Projektphasen","Projectfasen"):'Etapy projektu'}</strong><span>${label(p,en)}${value===null?'':' · '+value+'%'}</span></summary>
       <div class="cs-road-body">
         <div>${progress(p,en)}<small>${value===null?tr(p.status,en):en?window.L26("Estimated progress, set by the studio.","Fortschritt nach Einschätzung des Studios.","Voortgang volgens de inschatting van de studio."):'Postęp szacowany przez studio.'}</small></div>

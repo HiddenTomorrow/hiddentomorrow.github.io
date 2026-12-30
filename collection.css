@@ -149,3 +149,36 @@ button.pulse:hover:after{rotate:90deg}
   .collection .covers *{animation:none!important;transition:none!important}
   #projects .collection a .poster{translate:none}
 }
+
+/* Current work. A static edge and text remain in quiet and reduced-motion modes. */
+#projects .covers [data-in-focus] .poster {
+  outline:1.5px solid #ffa555;outline-offset:-1px;
+  box-shadow:0 6px 26px -8px #f4731f93,0 1px 5px #ff8c345c;
+}
+#projects .covers [data-in-focus] .poster:is(:hover,:focus-within) {box-shadow:0 10px 38px -7px #ff872c9c}
+#projects .covers .cs-active {
+  position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.45em;left:5%;top:5%;
+  font-size:clamp(10px,.82vw,16px);font-weight:700;letter-spacing:.025em;line-height:1.15;
+  color:#ffd7a3;background:#221305ef;border:1px solid #f9a35496;
+  border-radius:99px;padding:.52em .87em .52em .64em;
+}
+.cs-active svg{width:1.35em;height:1.35em;color:#ff9e43}
+.cs-active::after {
+  content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
+  box-shadow:0 0 16px #ff872d88,0 0 5px #ffac5c90 inset;
+}
+#projects .covers .cs-active-light{
+  display:block;position:absolute;z-index:1;inset:0;
+  pointer-events:none;box-shadow:inset 0 0 29px 3px #ff882b79,inset 0 0 5px #ffb765;opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body[data-motion=on]:not([data-quality=eco]) #projects .covers .cs-active-light,
+  body[data-motion=on]:not([data-quality=eco]) .cs-active::after {
+    animation:ht-studio-pulse 3.6s ease-in-out infinite;
+  }
+}
+@keyframes ht-studio-pulse{0%,100%{opacity:.08}50%{opacity:.92}}
+@media(max-width:580px){
+  #projects .covers .cs-active{font-size:clamp(9px,2.52vw,12px);padding:.56em .7em;gap:.32em}
+  #projects .covers [data-in-focus] .poster .launch{display:none}
+}

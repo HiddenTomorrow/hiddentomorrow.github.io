@@ -41,7 +41,7 @@ function pulse(){
  const v=t('światy','worlds','Welten','werelden'), l=t('języki','languages','Sprachen','talen'), n=+(document.documentElement.lang!=='pl');
  const pad=x=>String(x).padStart(2,'0');
  return `<div class="b26-pulse"><span>${pad(Object.keys(cfg.worlds).length)} ${v} &nbsp;·&nbsp; ${pad(Locale26.codes.length)} ${l}</span><a href="#timeline">28.12.2026 · HT 3.1.0 ↗</a></div>
- <details class="pulse26-list"><summary>${pad(projects.filter(p=>['concept','research'].includes(p.phase)).length)} ${t('koncepcji, w tym badania nad NEXUS','concepts, including NEXUS research','Konzepte, inklusive NEXUS-Forschung','concepten, met inbegrip van NEXUS-onderzoek')}</summary>
+ <details class="pulse26-list"><summary>${t('Postępy projektów','Project progress','Projektfortschritt','Voortgang per project')} · ${pad(projects.length)}</summary>
  ${projects.map(p=>`<a href="#${p.id}"><strong>${p.name}</strong><span>${(p.id==='rainpunk'?p.roadmap[p.stage]:p.status)[n]}${Number.isFinite(p.progress)?' · '+p.progress+'%':''}</span></a>`).join('')}</details>`
 }
 const letter=()=>t(

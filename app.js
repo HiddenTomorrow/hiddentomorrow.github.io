@@ -144,7 +144,7 @@ function home(){
   ${apartmentHTML(en)}
   <section id="journal"><div class="kicker logLabel">03 &nbsp; / &nbsp; ${t("Zapiski ze studia",window.L26("Studio notes","Notizen aus dem Studio","Notities uit de studio"))}</div><div class="sectionHead"><h2>${t('Dziennik',window.L26("Journal","Tagebuch","Dagboek"))}<span>.</span></h2><button class="pulse" data-pulse aria-haspopup="dialog"><i></i>Studio Pulse</button></div>
   <div class="columns"><div class="notes">${cfg.notes.map(n=>`<details><summary><span class="kicker"><time datetime="${n.date}">${n.date.split('-').reverse().join('.')}</time> &nbsp; / &nbsp; ${esc(n.category)}</span><strong>${tr(n.title)}</strong>${icon('chevron')}</summary><p>${tr(n.body)}</p><a class="explore" href="#${n.link}">${t('Zobacz',window.L26("Explore","Entdecken","Ontdek meer"))} ${icon('up')}</a></details>`).join('')}<a class="explore hq-log" href="#timeline">${t('Historia studia',window.L26("Studio timeline","Studiogeschichte","Studiogeschiedenis"))} ${icon('up')}</a></div>
-  <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji',window.L26("In development","In Entwicklung","In ontwikkeling")):tr(p.status)}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
+  <div class="statusList">${projects.map(p=>`<a href="#${esc(p.id)}"><strong>${esc(p.name)}</strong><span>${p===game?t('W produkcji',window.L26("In development","In Entwicklung","In ontwikkeling")):tr(p.status)}${Number.isFinite(p.progress)?' · '+p.progress+'%':''}</span>${icon('up')}</a>`).join('')}</div></div></section>`;
 }
 function startHome(){
   const vista=$('.vista'), art=$('.sceneArt'), hit=$('.vista .portal');
